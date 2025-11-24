@@ -9,8 +9,9 @@ Begin VB.Form frmMessage
    Icon            =   "message.frx":0000
    LinkTopic       =   "Form1"
    PaletteMode     =   1  'UseZOrder
-   ScaleHeight     =   2100
-   ScaleWidth      =   5985
+   ScaleHeight     =   2565
+   ScaleMode       =   0  'User
+   ScaleWidth      =   6105
    StartUpPosition =   1  'CenterOwner
    Begin VB.Frame fraMessage 
       BackColor       =   &H00FFFFFF&
@@ -74,17 +75,17 @@ Begin VB.Form frmMessage
    Begin VB.CommandButton btnButtonTwo 
       Caption         =   "&No"
       Height          =   372
-      Left            =   4980
+      Left            =   4800
       TabIndex        =   1
-      Top             =   1620
+      Top             =   1619
       Width           =   972
    End
    Begin VB.CommandButton btnButtonOne 
       Caption         =   "&Yes"
       Height          =   372
-      Left            =   3885
+      Left            =   3735
       TabIndex        =   0
-      Top             =   1620
+      Top             =   1619
       Width           =   972
    End
    Begin VB.CheckBox chkShowAgain 
@@ -140,11 +141,11 @@ Private Sub Form_Activate()
 
    On Error GoTo Form_Activate_Error
 
-    gblMessageAHeightTwips = fGetINISetting("Software\TenShillings", "messageAHeightTwips", gblSettingsFile)
-    gblMessageAWidthTwips = fGetINISetting("Software\TenShillings", "messageAWidthTwips ", gblSettingsFile)
+    gsMessageAHeightTwips = fGetINISetting("Software\TenShillings", "messageAHeightTwips", gsSettingsFile)
+    gsMessageAWidthTwips = fGetINISetting("Software\TenShillings", "messageAWidthTwips ", gsSettingsFile)
     
-    frmMessage.Height = Val(gblMessageAHeightTwips)
-    frmMessage.Width = Val(gblMessageAWidthTwips)
+    frmMessage.Height = Val(gsMessageAHeightTwips)
+    frmMessage.Width = Val(gsMessageAWidthTwips)
 
    On Error GoTo 0
    Exit Sub
@@ -166,22 +167,22 @@ Private Sub Form_Load()
 
     On Error GoTo Form_Load_Error
     
-    If gblMessageAHeightTwips = "" Then gblMessageAHeightTwips = gblPhysicalScreenHeightTwips / 5.5
+    If gsMessageAHeightTwips = "" Then gsMessageAHeightTwips = glPhysicalScreenHeightTwips / 5.5
     
-    msgBoxACurrentWidth = Val(gblMessageAWidthTwips)
-    msgBoxACurrentHeight = Val(gblMessageAHeightTwips)
+    gdMsgBoxACurrentWidth = CDbl(gsMessageAWidthTwips)
+    gdMsgBoxACurrentHeight = CDbl(gsMessageAHeightTwips)
         
     ' save the initial positions of ALL the controls on the msgbox form
-    Call SaveSizes(Me, msgBoxAControlPositions(), msgBoxACurrentWidth, msgBoxACurrentHeight)
+    Call SaveSizes(Me, gMsgBoxAControlPositions(), gdMsgBoxACurrentWidth, gdMsgBoxACurrentHeight)
         
     For Each Ctrl In Me.Controls
          If (TypeOf Ctrl Is CommandButton) Or (TypeOf Ctrl Is textBox) Or (TypeOf Ctrl Is FileListBox) Or (TypeOf Ctrl Is Label) Or (TypeOf Ctrl Is ComboBox) Or (TypeOf Ctrl Is CheckBox) Or (TypeOf Ctrl Is OptionButton) Or (TypeOf Ctrl Is Frame) Or (TypeOf Ctrl Is ListBox) Then
-            If gblPrefsFont <> "" Then Ctrl.Font.Name = gblPrefsFont
+            If gsPrefsFont <> "" Then Ctrl.Font.Name = gsPrefsFont
            
-            If gblDpiAwareness = "1" Then
-                If Val(Abs(gblPrefsFontSizeHighDPI)) > 0 Then Ctrl.Font.Size = Val(Abs(gblPrefsFontSizeHighDPI))
+            If gsDpiAwareness = "1" Then
+                If Val(Abs(gsPrefsFontSizeHighDPI)) > 0 Then Ctrl.Font.Size = Val(Abs(gsPrefsFontSizeHighDPI))
             Else
-                If Val(Abs(gblPrefsFontSizeLowDPI)) > 0 Then Ctrl.Font.Size = Val(Abs(gblPrefsFontSizeLowDPI))
+                If Val(Abs(gsPrefsFontSizeLowDPI)) > 0 Then Ctrl.Font.Size = Val(Abs(gsPrefsFontSizeLowDPI))
             End If
         End If
     Next
@@ -213,24 +214,24 @@ Private Sub Form_Resize()
     If Me.WindowState = vbMinimized Then Exit Sub
 
     ratio = cMsgBoxAFormHeight / cMsgBoxAFormWidth
-    If gblDpiAwareness = "1" Then
-        currentFont = Val(gblPrefsFontSizeHighDPI)
+    If gsDpiAwareness = "1" Then
+        currentFont = CLng(gsPrefsFontSizeHighDPI)
     Else
-        currentFont = Val(gblPrefsFontSizeLowDPI)
+        currentFont = CLng(gsPrefsFontSizeLowDPI)
     End If
     
-    If gblMsgBoxADynamicSizingFlg = True Then
+'    If gblMsgBoxADynamicSizingFlg = True Then
         Call setMessageIconImagesLight(1920)
-        Call resizeControls(Me, msgBoxAControlPositions(), msgBoxACurrentWidth, msgBoxACurrentHeight, currentFont)
+        Call resizeControls(Me, gMsgBoxAControlPositions(), gdMsgBoxACurrentWidth, gdMsgBoxACurrentHeight, currentFont)
         Me.Width = Me.Height / ratio ' maintain the aspect ratio
-    Else
-        Call setMessageIconImagesLight(600)
-    End If
+'    Else
+'        Call setMessageIconImagesLight(600)
+'    End If
     
-    gblMessageAHeightTwips = Trim$(CStr(frmMessage.Height))
-    gblMessageAWidthTwips = Trim$(CStr(frmMessage.Width))
-    sPutINISetting "Software\TenShillings", "messageAHeightTwips", gblMessageAHeightTwips, gblSettingsFile
-    sPutINISetting "Software\TenShillings", "messageAWidthTwips", gblMessageAWidthTwips, gblSettingsFile
+    gsMessageAHeightTwips = CStr(frmMessage.Height)
+    gsMessageAWidthTwips = CStr(frmMessage.Width)
+    sPutINISetting "Software\TenShillings", "messageAHeightTwips", gsMessageAHeightTwips, gsSettingsFile
+    sPutINISetting "Software\TenShillings", "messageAWidthTwips", gsMessageAWidthTwips, gsSettingsFile
     
    On Error GoTo 0
    Exit Sub
@@ -341,12 +342,12 @@ Public Property Let propMessage(ByVal newValue As String)
     
     ' Expand the form and move the other controls if the message is too long to show.
           
-    If gblMsgBoxADynamicSizingFlg = True Then
-        ' this causes a resize event
-        ' Me.Height = (gblPhysicalScreenHeightTwips / 5.5) '+ intDiff
-    Else
+'    If gblMsgBoxADynamicSizingFlg = True Then
+'        ' this causes a resize event
+'        ' Me.Height = (glPhysicalScreenHeightTwips / 5.5) '+ intDiff
+'    Else
         fraPicVB.Top = 285
-    End If
+'    End If
    
    On Error GoTo 0
    Exit Property
@@ -390,7 +391,7 @@ Public Property Let propTitle(ByVal newValue As String)
     If mPropTitle <> newValue Then mPropTitle = newValue Else Exit Property
 
     If mPropTitle = "" Then
-        Me.Caption = "TenShillings-" & gblRichClientEnvironment & "-Widget-" & gblCodingEnvironment & " Message."
+        Me.Caption = "TenShillings-" & gsCodingEnvironment & " Message."
     Else
         Me.Caption = mPropTitle
     End If
@@ -717,4 +718,5 @@ IsVisible_Error:
           End If
     End With
 End Property
+
 

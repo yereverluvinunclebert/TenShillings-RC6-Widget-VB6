@@ -367,18 +367,18 @@ Private Sub Draw(ByRef CC As cCairoContext, ByVal dx As Single, ByVal dy As Sing
     W.FontSize = 10
     W.SelectFontSettingsInto CC
    
-    CC.DrawText 48, -235, dx, dy, "Licence Agreement " & gblWidgetName, , , 2, True, , 1
+    CC.DrawText 48, -235, dx, dy, "Licence Agreement " & gsWidgetName, , , 2, True, , 1
 
     CC.ScaleDrawings mZoom, mZoom
 
-    If gblRichClientEnvironment = "RC6" Then
-        ' Widgets are refreshed "from the ground up" in RC5 and not so in RC6
-        ' extra code NOT needed when using RC5 but now required in RC6 - starts
-        CC.Operator = CAIRO_OPERATOR_CLEAR
-        CC.Paint 'clear the whole background of this Widgets underlying Surface via Clear-Operator
-        CC.Operator = CAIRO_OPERATOR_OVER 'switch back to the default-Operator
-        ' extra code not needed when using RC5 but now required in RC6 - ends
-    End If
+'    If gsRichClientEnvironment = "RC6" Then
+'        ' Widgets are refreshed "from the ground up" in RC5 and not so in RC6
+'        ' extra code NOT needed when using RC5 but now required in RC6 - starts
+'        CC.Operator = CAIRO_OPERATOR_CLEAR
+'        CC.Paint 'clear the whole background of this Widgets underlying Surface via Clear-Operator
+'        CC.Operator = CAIRO_OPERATOR_OVER 'switch back to the default-Operator
+'        ' extra code not needed when using RC5 but now required in RC6 - ends
+'    End If
     
     CC.RenderSurfaceContent "licence", licencexo, licenceyo, , , , mMyOpacity
 
@@ -398,4 +398,4 @@ End Sub
 ' to have multiple instances running so it does not really matter. If you want to convert each of these to property GET/LETs
 ' then please feel free to work your way through this list.
 
-' gblWidgetName
+' gsWidgetName

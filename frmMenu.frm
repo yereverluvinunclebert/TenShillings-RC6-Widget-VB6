@@ -144,7 +144,7 @@ End Sub
 ' Author    : beededea
 ' Date      : 07/04/2020
 ' Purpose   : We have a separate form for the right click menu. We do not need an on-form menu for the
-'               various RC6 forms so a native VB6 menu will do. It looks good in any case as it is
+'               various RichClient forms so a native VB6 menu will do. It looks good in any case as it is
 '               merely replicating the Yahoo widget menu.
 '---------------------------------------------------------------------------------------
 '
@@ -176,17 +176,18 @@ End Sub
 '---------------------------------------------------------------------------------------
 '
 Private Sub menuReload_Click()
-    Dim answer As VbMsgBoxResult: answer = vbNo
+'    Dim answer As VbMsgBoxResult: answer = vbNo
     Dim answerMsg As String: answerMsg = vbNullString
 
     On Error GoTo menuReload_Click_Error
     
-    answer = vbYes
+    'answer = vbYes
     answerMsg = "Performing a hard restart now, press OK."
         
-    If gblSHIFT_1 = True Then
-        gblSHIFT_1 = False
-        answer = msgBoxA(answerMsg, vbExclamation + vbOK, "Performing a hard restart", True, "menuReloadClick")
+    If gbSHIFT_1 = True Then
+        gbSHIFT_1 = False
+        'answer =
+        msgBoxA answerMsg, vbExclamation + vbOK, "Performing a hard restart", True, "menuReloadClick"
         
         Call hardRestart
     Else
@@ -213,26 +214,26 @@ End Sub
 ' Author: beededea
 ' Date: 15/01/2024
 ' ----------------------------------------------------------------
-Private Sub menuSpawn_Click()
-    On Error GoTo menuSpawn_Click_Error
-    Dim thisCommand As String: thisCommand = vbNullString
-
-    thisCommand = App.Path & "\" & App.EXEName & ".exe"
-    
-    If fFExists(thisCommand) Then
-        Call Shell(thisCommand, vbNormalFocus)
-    Else
-        MsgBox "Having a bit of a problem opening the path for this widget - " & thisCommand & " It doesn't seem to exist or is inaccessible."
-    End If
-    
-    On Error GoTo 0
-    Exit Sub
-
-menuSpawn_Click_Error:
-
-    MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure menuSpawn_Click, line " & Erl & "."
-
-End Sub
+'Private Sub menuSpawn_Click()
+'    On Error GoTo menuSpawn_Click_Error
+'    Dim thisCommand As String: thisCommand = vbNullString
+'
+'    thisCommand = App.Path & "\" & App.EXEName & ".exe"
+'
+'    If fFExists(thisCommand) Then
+'        Call Shell(thisCommand, vbNormalFocus)
+'    Else
+'        MsgBox "Having a bit of a problem opening the path for this widget - " & thisCommand & " It doesn't seem to exist or is inaccessible."
+'    End If
+'
+'    On Error GoTo 0
+'    Exit Sub
+'
+'menuSpawn_Click_Error:
+'
+'    MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure menuSpawn_Click, line " & Erl & "."
+'
+'End Sub
 
 '---------------------------------------------------------------------------------------
 ' Procedure : mnuAppFolder_Click
@@ -282,13 +283,13 @@ Private Sub mnuEditWidget_Click()
    On Error GoTo mnuEditWidget_Click_Error
 
     #If TWINBASIC Then
-        editorPath = gblDefaultTBEditor
+        editorPath = gsDefaultTBEditor
     #Else
-        editorPath = gblDefaultVB6Editor
+        editorPath = gsDefaultVB6Editor
     #End If
     
     If fFExists(editorPath) Then ' if it is a folder already
-        '''If gblDebugFlg = 1  Then msgBox "ShellExecute " & sCommand
+        '''If giDebugFlg = 1  Then msgBox "ShellExecute " & sCommand
         
         ' run the selected program
         execStatus = ShellExecute(Me.hWnd, "open", editorPath, vbNullString, vbNullString, 1)
@@ -329,7 +330,7 @@ Public Sub mnuGithubHome_Click()
     answer = msgBoxA(answerMsg, vbExclamation + vbYesNo, "Request to Upgrade", True, "mnuGithubHomeClick")
 
     If answer = vbYes Then
-        Call ShellExecute(Me.hWnd, "Open", "https://github.com/yereverluvinunclebert/TenShillings-" & gblRichClientEnvironment & "-Widget-" & gblCodingEnvironment, vbNullString, App.Path, 1)
+        Call ShellExecute(Me.hWnd, "Open", "https://github.com/yereverluvinunclebert/TenShillings-" & gsRichClientEnvironment & "-Widget-" & gsCodingEnvironment, vbNullString, App.Path, 1)
     End If
 
    On Error GoTo 0
@@ -407,9 +408,9 @@ Private Sub mnuHideWidget_Click()
     'TenShillingsWidget.Hidden = True
     TenShillingsWidget.Hidden = True
     frmTimer.revealWidgetTimer.Enabled = True
-    gblWidgetHidden = "1"
+    gsWidgetHidden = "1"
     ' we have to save the value here
-    sPutINISetting "Software\TenShillings", "widgetHidden", gblWidgetHidden, gblSettingsFile
+    sPutINISetting "Software\TenShillings", "widgetHidden", gsWidgetHidden, gsSettingsFile
 
    On Error GoTo 0
    Exit Sub
@@ -558,7 +559,7 @@ Public Sub mnuLatest_Click()
     Dim answerMsg As String: answerMsg = vbNullString
 
     On Error GoTo mnuLatest_Click_Error
-    '''If gblDebugFlg = 1  Then msgBox "%" & "mnuLatest_Click"
+    '''If giDebugFlg = 1  Then msgBox "%" & "mnuLatest_Click"
     
     answer = vbYes
 
@@ -566,7 +567,7 @@ Public Sub mnuLatest_Click()
     answer = msgBoxA(answerMsg, vbExclamation + vbYesNo, "Request to Upgrade", True, "mnuLatestClick")
 
     If answer = vbYes Then
-        Call ShellExecute(Me.hWnd, "Open", "https://github.com/yereverluvinunclebert/TenShillings-" & gblRichClientEnvironment & "-Widget-" & gblCodingEnvironment & "/releases", vbNullString, App.Path, 1)
+        Call ShellExecute(Me.hWnd, "Open", "https://github.com/yereverluvinunclebert/TenShillings-" & gsRichClientEnvironment & "-Widget-" & gsCodingEnvironment & "/releases", vbNullString, App.Path, 1)
     End If
 
 

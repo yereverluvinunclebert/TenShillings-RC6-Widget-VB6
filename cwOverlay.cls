@@ -22,8 +22,8 @@ Attribute VB_Exposed = False
 
 Option Explicit
 
-Private TenShillingsxo As Integer
-Private TenShillingsyo  As Integer
+'Private TenShillingsxo As Integer
+'Private TenShillingsyo  As Integer
 
 Private WithEvents W As cWidgetBase
 Attribute W.VB_VarHelpID = -1
@@ -52,7 +52,7 @@ Private Sub initialisePrivateVars()
 
    On Error GoTo initialisePrivateVars_Error
    
-    TenShillingsxo = 0: TenShillingsyo = 0
+    'TenShillingsxo = 0: TenShillingsyo = 0
 
    On Error GoTo 0
    Exit Sub
@@ -70,7 +70,7 @@ End Sub
 '---------------------------------------------------------------------------------------
 '
 Private Sub Class_Initialize()
-    Dim intervalValue As Integer: intervalValue = 0
+    'Dim intervalValue As Integer: intervalValue = 0
     
     On Error GoTo Class_Initialize_Error
     
@@ -78,11 +78,11 @@ Private Sub Class_Initialize()
     
     mZoom = 0
 
-    TenShillingsxo = 15: TenShillingsyo = 27
+    'TenShillingsxo = 15: TenShillingsyo = 27
 
     Set W = Cairo.WidgetBase
         W.BackColor = -1  'we don't use any BackColor here, transparent
-        W.ImplementsWheelMessages = True ' enables gblPlivate Sub W_MouseWheel
+        W.ImplementsWheelMessages = True ' enables private Sub W_MouseWheel
         
         mZoom = 1 ' the TenShillings size initially very small
         ZoomDirection = mZoomDirection
@@ -391,6 +391,7 @@ HiddenLet_Error:
     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in Property Hidden of Class Module cwTenShillings"
 End Property
 
+
 '---------------------------------------------------------------------------------------
 ' Property  : imageWidth
 ' Author    : beededea
@@ -430,7 +431,7 @@ imageHeightLet_Error:
 
     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in Property imageHeight of Class Module cwTenShillings"
 End Property
-
+    
 '---------------------------------------------------------------------------------------
 ' Procedure : W_MouseWheel
 ' Author    : beededea
@@ -441,7 +442,7 @@ End Property
 Private Sub W_MouseWheel(ByVal MouseKeys As Long, ByVal Rotation As Long, ByVal LineOffset As Long, ByVal xAbs As Single, ByVal yAbs As Single)
    On Error GoTo W_MouseWheel_Error
 
-    If gblIgnoreMouse = "1" Then Exit Sub
+    If gsIgnoreMouse = "1" Then Exit Sub
 
     Select Case MouseKeys
     Case 8 'change the Zoom only, when the Ctrl-Key is down
@@ -451,11 +452,14 @@ Private Sub W_MouseWheel(ByVal MouseKeys As Long, ByVal Rotation As Long, ByVal 
         Else
             Me.Zoom = Me.Zoom + 0.02 * LineOffset
         End If
-        gblWidgetSize = CStr(TenShillingsWidget.Zoom * 100) ' store the value dynamically
-        sPutINISetting "Software\TenShillings", "widgetSize", gblWidgetSize, gblSettingsFile
+        gsWidgetSize = CStr(TenShillingsWidget.Zoom * 100) ' store the value dynamically
+        sPutINISetting "Software\TenShillings", "widgetSize", gsWidgetSize, gsSettingsFile
+        
+        ' saves the current ratios for the RC form
+        Call saveRCFormCurrentSizeRatios
         
         If widgetPrefs.IsVisible = True Then
-            widgetPrefs.sliWidgetSize.Value = Val(gblWidgetSize)
+            widgetPrefs.sliWidgetSize.Value = Val(gsWidgetSize)
         End If
         W.Refresh
         
@@ -465,11 +469,11 @@ Private Sub W_MouseWheel(ByVal MouseKeys As Long, ByVal Rotation As Long, ByVal 
         If SkewDegrees > 360 Then SkewDegrees = SkewDegrees - 360
         If SkewDegrees < 0 Then SkewDegrees = SkewDegrees + 360
          
-        gblSkewDegrees = CStr(TenShillingsWidget.SkewDegrees) ' store the value dynamically
-        sPutINISetting "Software\TenShillings", "skewDegrees", gblSkewDegrees, gblSettingsFile
+        gsSkewDegrees = CStr(TenShillingsWidget.SkewDegrees) ' store the value dynamically
+        sPutINISetting "Software\TenShillings", "skewDegrees", gsSkewDegrees, gsSettingsFile
         
         If widgetPrefs.IsVisible = True Then
-            widgetPrefs.sliSkewDegrees.Value = Val(gblSkewDegrees)
+            widgetPrefs.sliSkewDegrees.Value = Val(gsSkewDegrees)
         End If
     End Select
 
@@ -495,7 +499,7 @@ Private Sub W_MouseDown(Button As Integer, Shift As Integer, ByVal x As Single, 
     If Button = vbRightButton Then
         Call menuForm.PopupMenu(menuForm.mnuMainMenu)
     Else
-        If gblIgnoreMouse = "1" Then Exit Sub
+        If gsIgnoreMouse = "1" Then Exit Sub
         ' do whatever you want with a mouseDown here, not doing anything at the moment but we will...
     End If
 
@@ -519,18 +523,14 @@ End Sub
 Private Sub W_Paint(CC As RC6.cCairoContext, ByVal xAbs As Single, ByVal yAbs As Single, ByVal dx_Aligned As Single, ByVal dy_Aligned As Single, UserObj As Object)
     Dim reverseOrigin As Long: reverseOrigin = 0
     
+    On Error GoTo W_Paint_Error
+ 
     reverseOrigin = (mImageHeight / 2) - (mImageHeight)
     
-    If gblRichClientEnvironment = "RC6" Then
-        ' Widgets are refreshed "from the ground up" in RC5 and not so in RC6
-        ' extra code NOT needed when using RC5 but now required in RC6 - starts
-        CC.Operator = CAIRO_OPERATOR_CLEAR
-        CC.Paint 'clear the whole background of this Widgets underlying Surface via Clear-Operator
-        CC.Operator = CAIRO_OPERATOR_OVER 'switch back to the default-Operator
-        ' extra code not needed when using RC5 but now required in RC6 - ends
-    End If
-    
     ' note: default origin point is always top left, needs to be adjusted
+    
+    ' move the image into the form a little to prevent cropping when rotating
+    CC.TranslateDrawings 150, 150
 
     ' set the origin point prior to rotation
     CC.TranslateDrawings mImageHeight, mImageHeight
@@ -552,7 +552,6 @@ Private Sub W_Paint(CC As RC6.cCairoContext, ByVal xAbs As Single, ByVal yAbs As
     
     ' restores to the state saved by a preceding call to CC.Save
     CC.Restore
-    
     
     On Error GoTo 0
    Exit Sub

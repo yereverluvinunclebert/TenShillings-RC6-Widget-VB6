@@ -17,13 +17,19 @@ Public Type ControlPositionType
     FontSize As Single
 End Type
 
-Public prefsControlPositions() As ControlPositionType
-Public gblPrefsStartWidth As Double
-Public gblPrefsStartHeight As Double
+Public gcPrefsControlPositions() As ControlPositionType
+Public gMsgBoxAControlPositions() As ControlPositionType
 
-Public msgBoxAControlPositions() As ControlPositionType
-Public msgBoxACurrentWidth As Double
-Public msgBoxACurrentHeight As Double
+' private property declarations replacing globals - see property LET/GETs at end.
+Private m_dgdPrefsStartWidth As Double
+Private m_dgdPrefsStartHeight As Double
+
+'Private m_dgdMsgBoxACurrentWidth As Double
+'Private m_dgdMsgBoxACurrentHeight As Double
+
+
+Public gdMsgBoxACurrentWidth As Double ' don't change this to a property
+Public gdMsgBoxACurrentHeight As Double ' don't change this to a property
 
 '---------------------------------------------------------------------------------------
 ' Procedure : ResizeControls
@@ -61,6 +67,8 @@ Public Sub resizeControls(ByRef thisForm As Form, ByRef m_ControlPositions() As 
 
                     Ctrl.Refresh
                 Else
+                    Dim a As String
+                    a = Ctrl.Name
                     Ctrl.Left = x_scale * .Left
                     Ctrl.Top = y_scale * .Top
                     Ctrl.Width = x_scale * .Width
@@ -134,3 +142,179 @@ SaveSizes_Error:
 
     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure SaveSizes of Form formSoftwareList"
 End Sub
+
+'---------------------------------------------------------------------------------------
+' Procedure : gdPrefsStartWidth
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gdPrefsStartWidth() As Double
+
+    On Error GoTo gdPrefsStartWidth_Error
+
+    gdPrefsStartWidth = m_dgdPrefsStartWidth
+
+    On Error GoTo 0
+    Exit Property
+
+gdPrefsStartWidth_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gdPrefsStartWidth of Module modResize"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gdPrefsStartWidth
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gdPrefsStartWidth(ByVal dgdPrefsStartWidth As Double)
+
+    On Error GoTo gdPrefsStartWidth_Error
+
+    m_dgdPrefsStartWidth = dgdPrefsStartWidth
+
+    On Error GoTo 0
+    Exit Property
+
+gdPrefsStartWidth_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gdPrefsStartWidth of Module modResize"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gdPrefsStartHeight
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gdPrefsStartHeight() As Double
+
+    On Error GoTo gdPrefsStartHeight_Error
+
+    gdPrefsStartHeight = m_dgdPrefsStartHeight
+
+    On Error GoTo 0
+    Exit Property
+
+gdPrefsStartHeight_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gdPrefsStartHeight of Module modResize"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gdPrefsStartHeight
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gdPrefsStartHeight(ByVal dgdPrefsStartHeight As Double)
+
+    On Error GoTo gdPrefsStartHeight_Error
+
+    m_dgdPrefsStartHeight = dgdPrefsStartHeight
+
+    On Error GoTo 0
+    Exit Property
+
+gdPrefsStartHeight_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gdPrefsStartHeight of Module modResize"
+
+End Property
+
+''---------------------------------------------------------------------------------------
+'' Procedure : gdMsgBoxACurrentWidth
+'' Author    : beededea
+'' Date      : 08/10/2025
+'' Purpose   :
+''---------------------------------------------------------------------------------------
+''
+'Public Property Get gdMsgBoxACurrentWidth() As Double
+'
+'    On Error GoTo gdMsgBoxACurrentWidth_Error
+'
+'    gdMsgBoxACurrentWidth = m_dgdMsgBoxACurrentWidth
+'
+'    On Error GoTo 0
+'    Exit Property
+'
+'gdMsgBoxACurrentWidth_Error:
+'
+'     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gdMsgBoxACurrentWidth of Module modResize"
+'
+'End Property
+'
+''---------------------------------------------------------------------------------------
+'' Procedure : gdMsgBoxACurrentWidth
+'' Author    : beededea
+'' Date      : 08/10/2025
+'' Purpose   :
+''---------------------------------------------------------------------------------------
+''
+'Public Property Let gdMsgBoxACurrentWidth(ByVal dgdMsgBoxACurrentWidth As Double)
+'
+'    On Error GoTo gdMsgBoxACurrentWidth_Error
+'
+'    m_dgdMsgBoxACurrentWidth = dgdMsgBoxACurrentWidth
+'
+'    On Error GoTo 0
+'    Exit Property
+'
+'gdMsgBoxACurrentWidth_Error:
+'
+'     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gdMsgBoxACurrentWidth of Module modResize"
+'
+'End Property
+'
+''---------------------------------------------------------------------------------------
+'' Procedure : gdMsgBoxACurrentHeight
+'' Author    : beededea
+'' Date      : 08/10/2025
+'' Purpose   :
+''---------------------------------------------------------------------------------------
+''
+'Public Property Get gdMsgBoxACurrentHeight() As Double
+'
+'    On Error GoTo gdMsgBoxACurrentHeight_Error
+'
+'    gdMsgBoxACurrentHeight = m_dgdMsgBoxACurrentHeight
+'
+'    On Error GoTo 0
+'    Exit Property
+'
+'gdMsgBoxACurrentHeight_Error:
+'
+'     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gdMsgBoxACurrentHeight of Module modResize"
+'
+'End Property
+'
+''---------------------------------------------------------------------------------------
+'' Procedure : gdMsgBoxACurrentHeight
+'' Author    : beededea
+'' Date      : 08/10/2025
+'' Purpose   :
+''---------------------------------------------------------------------------------------
+''
+'Public Property Let gdMsgBoxACurrentHeight(ByVal dgdMsgBoxACurrentHeight As Double)
+'
+'    On Error GoTo gdMsgBoxACurrentHeight_Error
+'
+'    m_dgdMsgBoxACurrentHeight = dgdMsgBoxACurrentHeight
+'
+'    On Error GoTo 0
+'    Exit Property
+'
+'gdMsgBoxACurrentHeight_Error:
+'
+'     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gdMsgBoxACurrentHeight of Module modResize"
+'
+'End Property

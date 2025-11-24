@@ -65,21 +65,22 @@ Private Type FONTSTRUC
   nSizeMax As Long
 End Type
 
-Private Type ChooseColorStruct
-    lStructSize As Long
-    hwndOwner As Long
-    hInstance As Long
-    rgbResult As Long
-    lpCustColors As Long
-    flags As Long
-    lCustData As Long
-    lpfnHook As Long
-    lpTemplateName As String
-End Type
+'Private Type ChooseColorStruct
+'    lStructSize As Long
+'    hwndOwner As Long
+'    hInstance As Long
+'    rgbResult As Long
+'    lpCustColors As Long
+'    flags As Long
+'    lCustData As Long
+'    lpfnHook As Long
+'    lpTemplateName As String
+'End Type
 '------------------------------------------------------ ENDS
 
 
 '------------------------------------------------------ STARTS
+
 'APIs used to choose a font via the system dialog window
 Private Declare Function ChooseFont Lib "comdlg32.dll" Alias "ChooseFontA" (pChoosefont As FONTSTRUC) As Long
 Private Declare Function GlobalLock Lib "kernel32" (ByVal hMem As Long) As Long
@@ -180,10 +181,6 @@ Private Declare Function RegCreateKey Lib "advapi32.dll" Alias "RegCreateKeyA" (
 Private Declare Function RegSetValueEx Lib "advapi32.dll" Alias "RegSetValueExA" (ByVal hKey As Long, ByVal lpValueName As String, ByVal Reserved As Long, ByVal dwType As Long, ByRef lpData As Any, ByVal cbData As Long) As Long
 '------------------------------------------------------ ENDS
 
-
-
-
-
 '------------------------------------------------------ STARTS
 ' Enums defined for opening a common dialog box to select files without OCX dependencies
 Private Enum FileOpenConstants
@@ -230,16 +227,16 @@ Private Type OPENFILENAME
     lpTemplateName As String     'A string that contains a dialog template resource name. Only used with the hook procedure.
 End Type
 
-Private Type BROWSEINFO
-    hwndOwner As Long
-    pidlRoot As Long 'LPCITEMIDLIST
-    pszDisplayName As String
-    lpszTitle As String
-    ulFlags As Long
-    lpfn As Long  'BFFCALLBACK
-    lParam As Long
-    iImage As Long
-End Type
+'Private Type BROWSEINFO
+'    hwndOwner As Long
+'    pidlRoot As Long 'LPCITEMIDLIST
+'    pszDisplayName As String
+'    lpszTitle As String
+'    ulFlags As Long
+'    lpfn As Long  'BFFCALLBACK
+'    lParam As Long
+'    iImage As Long
+'End Type
 
 ' vars defined for opening a common dialog box to select files without OCX dependencies
 Private x_OpenFilename As OPENFILENAME
@@ -290,204 +287,165 @@ Private Declare Function PathFileExists Lib "shlwapi" Alias "PathFileExistsA" (B
 Private Declare Function PathIsDirectory Lib "shlwapi" Alias "PathIsDirectoryA" (ByVal pszPath As String) As Long
 '------------------------------------------------------ ENDS
              
-
 '------------------------------------------------------ STARTS
-' Stored vars read from settings.ini
-' There are so many global vars because the old YWE javascript version of this program used global vars, this was a conversion.
-'
-' general
- 
-Public gblStartup As String
-Public gblWidgetFunctions As String
-Public gblSmoothSecondHand As String
+' private variables used within properties replacing global variables
+'   avoids breaking encapsulation
+'   allows validation during let
+'   allows addition of logic to provide potential constraint of values during each LET
 
-Public gblPointerAnimate As String
-Public gblSamplingInterval As String
+' general
+
+Private m_sgsMultiCoreEnable As String
+Private m_sWidgetSize As String
+Private m_sgsStartup As String
+Private m_sgsWidgetFunctions As String
+Private m_sgsPointerAnimate As String
+Private m_sgsSamplingInterval As String
 
 ' config
 
-Public gblWidgetTooltips As String
-Public gblPrefsTooltips As String
-Public gblShowTaskbar As String
-Public gblShowHelp As String
-
-Public gblDpiAwareness As String
-Private m_sgblWidgetSize As String
-Public gblSkewDegrees As String
-
-Public gblScrollWheelDirection As String
-
-
-' position
-
-Public gblAspectHidden As String
-Public gblWidgetPosition As String
-Public gblWidgetLandscape As String
-Public gblWidgetPortrait As String
-Public gblLandscapeFormHoffset As String
-Public gblLandscapeFormVoffset As String
-Public gblPortraitHoffset As String
-Public gblPortraitYoffset As String
-Public gblvLocationPercPrefValue As String
-Public gblhLocationPercPrefValue As String
-
-' sounds
-
-Public gblEnableSounds  As String
-'Public gblEnableTicks  As String
-'Public gblEnableChimes  As String
-'Public gblEnableAlarms  As String
-'Public gblVolumeBoost  As String
-
-' development
-
-Public gblDebug As String
-Public gblDblClickCommand As String
-Public gblOpenFile As String
-Public gblDefaultVB6Editor As String
-Public gblDefaultTBEditor As String
+Private m_sgsSkewDegrees As String ' unique to the rotating widgets
+Private m_sgsWidgetTooltips As String
+Private m_sgsPrefsTooltips As String
+Private m_sgsShowTaskbar As String
+Private m_sgsShowHelp As String
+Private m_sgsDpiAwareness As String
+'Public gsWidgetSize As String ' not used in the single-image widgets
+Private m_sgsScrollWheelDirection As String
+Private m_sgsWidgetHighDpiXPos As String
+Private m_sgsWidgetHighDpiYPos As String
+Private m_sgsWidgetLowDpiXPos As String
+Private m_sgsWidgetLowDpiYPos As String
        
 ' font
 
-Public gblClockFont As String
-Public gblWidgetFont As String
-Public gblPrefsFont As String
-Public gblPrefsFontSizeHighDPI As String
-Public gblPrefsFontSizeLowDPI As String
-Public gblPrefsFontItalics  As String
-Public gblPrefsFontColour  As String
+Private m_sgsClockFont As String
+Private m_sgsWidgetFont As String
+Private m_sgsPrefsFont As String
+Private m_sgsPrefsFontSizeHighDPI As String
+Private m_sgsPrefsFontSizeLowDPI As String
+Private m_sgsPrefsFontItalics As String
+Private m_sgsPrefsFontColour As String
+Private m_sgsDisplayScreenFont As String
+Private m_sgsDisplayScreenFontSize As String
+Private m_sgsDisplayScreenFontItalics As String
+Private m_sgsDisplayScreenFontColour As String
 
-Public gblDisplayScreenFont As String
-Public gblDisplayScreenFontSize As String
-Public gblDisplayScreenFontItalics As String
-Public gblDisplayScreenFontColour As String
+' sounds
+
+Private m_sgsEnableSounds As String
+
+' position
+
+Private m_sgsAspectRatio As String
+Private m_sgsAspectHidden As String
+Private m_sgsWidgetPosition As String
+Private m_sgsWidgetLandscape As String
+Private m_sgsWidgetPortrait As String
+Private m_sgsLandscapeFormHoffset As String
+Private m_sgsLandscapeFormVoffset As String
+Private m_sgsPortraitHoffset As String
+Private m_sgsPortraitYoffset As String
+Private m_sgsVLocationPercPrefValue As String
+Private m_sgsHLocationPercPrefValue As String
+
+' development
+
+Private m_sgsDebug As String
+Private m_sgsDblClickCommand As String
+Private m_sgsOpenFile As String
+Private m_sgsDefaultVB6Editor As String
+Private m_sgsDefaultTBEditor As String
+Private m_sgsCodingEnvironment As String
+Private m_sgsRichClientEnvironment As String
 
 ' window
 
-Public gblWindowLevel As String
-Public gblPreventDragging As String
-Public gblOpacity  As String
-Public gblWidgetHidden  As String
-Public gblHidingTime  As String
-Public gblIgnoreMouse  As String
-Public gblMenuOccurred As Boolean ' bool
-Public gblFirstTimeRun  As String
-Public gblMultiMonitorResize  As String
+Private m_sgsFormVisible As String ' unique to the rotating widgets
+Private m_igiMinutesToHide As Integer
+Private m_bgbWindowLevelWasChanged As Boolean
+Private m_sgsWindowLevel As String
+Private m_sgsPreventDragging As String
+Private m_sgsOpacity As String
+Private m_sgsWidgetHidden As String
+Private m_sgsHidingTime As String
+Private m_sgsIgnoreMouse As String
+Private m_bgbMenuOccurred As Boolean
+Private m_sgsFirstTimeRun As String
+Private m_sgsMultiMonitorResize As String
 
-' General storage variables declared
+' vars to obtain actual correct screen width (to correct VB6 bug) twips
 
-Public gblSettingsDir As String
-Public gblSettingsFile As String
+Private m_lglPhysicalScreenWidthTwips As Long
+Private m_lglPhysicalScreenHeightTwips As Long
+Private m_lglPhysicalScreenHeightPixels As Long ' pixels
+Private m_lglPhysicalScreenWidthPixels As Long
 
-Public gblTrinketsDir      As String
-Public gblTrinketsFile      As String
+Private m_lglOldPhysicalScreenHeightPixels As Long
+Private m_lglOldPhysicalScreenWidthPixels As Long
 
-Public gblWidgetHighDpiXPos As String
-Public gblWidgetHighDpiYPos As String
-Public gblWidgetLowDpiXPos As String
-Public gblWidgetLowDpiYPos As String
-Public gblLastSelectedTab As String
-Public gblSkinTheme As String
-Public gblUnhide As String
+' vars to obtain the virtual (multi-monitor) width
 
-
-' global properties for the state of each UI element, read at startup
-
+Private m_lglVirtualScreenHeightPixels As Long
+Private m_lglVirtualScreenWidthPixels As Long
+Private m_lglVirtualScreenHeightTwips As Long ' twips
+Private m_lglVirtualScreenWidthTwips As Long
 
 ' vars stored for positioning the prefs form
 
-Public gblPrefsHighDpiXPosTwips As String
-Public gblPrefsHighDpiYPosTwips As String
+Private m_lglWidgetPrefsOldHeightTwips As Long
+Private m_lglWidgetPrefsOldWidthTwips As Long
+Private m_sgsPrefsHighDpiXPosTwips As String
+Private m_sgsPrefsHighDpiYPosTwips As String
+Private m_sgsPrefsLowDpiXPosTwips As String
+Private m_sgsPrefsLowDpiYPosTwips As String
+Private m_sgsPrefsPrimaryHeightTwips As String
+Private m_sgsPrefsSecondaryHeightTwips As String
+Private m_sgsWidgetPrimaryHeightRatio As String
+Private m_sgsWidgetSecondaryHeightRatio As String
 
-Public gblPrefsLowDpiXPosTwips As String
-Public gblPrefsLowDpiYPosTwips As String
+Private m_lglMonitorCount As Long
+Private m_lglOldPrefsFormMonitorPrimary As Long
+Private m_lglOldWidgetFormMonitorPrimary As Long
 
-Public gblPrefsPrimaryHeightTwips As String
-Public gblPrefsSecondaryHeightTwips As String
-Public gblWidgetPrimaryHeightRatio As String
-Public gblWidgetSecondaryHeightRatio As String
+'Private m_bgbMsgBoxADynamicSizingFlg As Boolean
+Private m_bgbPrefsFormResizedInCode As Boolean
 
-Public gblMessageAHeightTwips  As String
-Public gblMessageAWidthTwips   As String
-
-'------------------------------------------------------ ENDS
-
-
-'------------------------------------------------------ STARTS
 ' General variables declared
 
-Public gblClassicThemeCapable As Boolean
-Public gblStoreThemeColour As Long
+Private m_sgsSettingsDir As String
+Private m_sgsSettingsFile As String
+Private m_sgsTrinketsDir As String
+Private m_sgsTrinketsFile As String
 
-' vars to obtain actual correct screen width (to correct VB6 bug) twips
-Public gblPhysicalScreenWidthTwips As Long
-Public gblPhysicalScreenHeightTwips As Long
+Private m_sgsMessageAHeightTwips As String
+Private m_sgsMessageAWidthTwips As String
 
-' pixels
-Public gblPhysicalScreenHeightPixels As Long
-Public gblPhysicalScreenWidthPixels As Long
+Private m_sgsMulticoreXPosTwips As String
+Private m_sgsMulticoreYPosTwips As String
 
-' vars to obtain the virtual (multi-monitor) width twips
-Public gblVirtualScreenHeightTwips As Long
-Public gblVirtualScreenWidthTwips As Long
+' General variables declared
 
-' pixels
-Public gblVirtualScreenHeightPixels As Long
-Public gblVirtualScreenWidthPixels As Long
-
-Public gblOldPhysicalScreenHeightPixels As Long
-Public gblOldPhysicalScreenWidthPixels As Long
+Private m_sgsLastSelectedTab As String
+Private m_sgsSkinTheme As String
+Private m_sgsUnhide As String
+Private m_bgbClassicThemeCapable As Boolean
+Private m_lglStoreThemeColour As Long
 
 ' key presses
-Public gblCTRL_1 As Boolean
-Public gblSHIFT_1 As Boolean
-
-' other globals
-Public gblMinutesToHide As Integer
-Public gblAspectRatio As String
-Public gblOldSettingsModificationTime  As Date
-Public gblWindowLevelWasChanged As Boolean
-
-' Flag for debug mode '.06 DAEB 19/04/2021 common.bas moved to the common area so that it can be used by each of the utilities
-Private pvtDebugMode As Boolean ' .30 DAEB 03/03/2021 frmMain.frm replaced the inIDE function that used a variant to one without
-
-Public gblDebugFlg As Integer
-
-Public gblStartupFlg As Boolean
-Public gblMsgBoxADynamicSizingFlg As Boolean
-Public gblMonitorCount As Long
-
-
-Public gblOldPrefsFormMonitorPrimary As Long
-Public gblOldwidgetFormMonitorPrimary As Long
-Public gblPrefsFormResizedInCode As Boolean
-
-Public gblTenShillingsWidgetAvailable As Boolean
-
-Public gblCodingEnvironment As String
-Public gblRichClientEnvironment As String
-
-Public widgetPrefsOldHeight As Long
-Public widgetPrefsOldWidth As Long
-
-Public tzDelta As Long
-Public tzDelta1 As Long
-
-Public msgBoxADynamicSizingFlg As Boolean
-
-
-'
-
-
-
-
+Private m_bgbCTRL_1 As Boolean
+Private m_bgbSHIFT_1 As Boolean
+Private m_igiDebugFlg As Integer
+Private m_bgbStartupFlg As Boolean
+Private m_bgbThisWidgetAvailable As Boolean
+Private m_bgbReload As Boolean
 
 '------------------------------------------------------ ENDS
 
+' General private variables declared
+Private pbDebugMode As Boolean ' .30 DAEB 03/03/2021 frmMain.frm replaced the inIDE function that used a variant to one without
 
-
-
-
+'Public gblMsgBoxADynamicSizingFlg As Boolean
 
 '---------------------------------------------------------------------------------------
 ' Procedure : fFExists
@@ -554,12 +512,12 @@ Public Function fLicenceState() As Integer
     Dim slicence As String: slicence = "0"
     
     On Error GoTo fLicenceState_Error
-    ''If gblDebugFlg = 1  Then DebugPrint "%" & "fLicenceState"
+    ''If giDebugFlg = 1  Then DebugPrint "%" & "fLicenceState"
     
     fLicenceState = 0
     ' read the tool's own settings file
-    If fFExists(gblSettingsFile) Then ' does the tool's own settings.ini exist?
-        slicence = fGetINISetting("Software\TenShillings", "licence", gblSettingsFile)
+    If fFExists(gsSettingsFile) Then ' does the tool's own settings.ini exist?
+        slicence = fGetINISetting("Software\TenShillings", "licence", gsSettingsFile)
         ' if the licence state is not already accepted then display the licence form
         If slicence = "1" Then fLicenceState = 1
     End If
@@ -580,9 +538,9 @@ End Function
 '---------------------------------------------------------------------------------------
 '
 Public Sub showLicence(ByVal licenceState As Integer)
-    Dim slicence As String: slicence = "0"
+    'Dim slicence As String: slicence = "0"
     On Error GoTo showLicence_Error
-    ''If gblDebugFlg = 1  Then DebugPrint "%" & "showLicence"
+    ''If giDebugFlg = 1  Then DebugPrint "%" & "showLicence"
     
     ' if the licence state is not already accepted then display the licence form
     If licenceState = 0 Then
@@ -611,14 +569,11 @@ End Sub
 '
 Public Sub setDPIaware()
     On Error GoTo setDPIaware_Error
-    
-'    Cairo.SetDPIAwareness ' for debugging
-'    gblMsgBoxADynamicSizingFlg = True
-    
-    If gblDpiAwareness = "1" Then
+       
+    If gsDpiAwareness = "1" Then
         If Not InIDE Then
             Cairo.SetDPIAwareness ' this way avoids the VB6 IDE shrinking (sadly, VB6 has a high DPI unaware IDE)
-            gblMsgBoxADynamicSizingFlg = True
+            'gbMsgBoxADynamicSizingFlg = True
         End If
     End If
 
@@ -643,8 +598,8 @@ Public Sub testDPIAndSetInitialAwareness()
 
     'If fPixelsPerInchX() > 96 Then ' always seems to provide 96, no matter what I do.
     
-     If gblPhysicalScreenWidthPixels > 1960 Then
-        gblDpiAwareness = "1"
+     If glPhysicalScreenWidthPixels > 1960 Then
+        gsDpiAwareness = "1"
         Call setDPIaware
     End If
 
@@ -674,7 +629,7 @@ Public Sub LoadFileToTB(ByVal TxtBox As Object, ByVal FilePath As String, Option
     
     On Error GoTo LoadFileToTB_Error
 
-   ''If gblDebugFlg = 1  Then msgbox "%" & LoadFileToTB
+   ''If giDebugFlg = 1  Then msgbox "%" & LoadFileToTB
 
     If Dir$(FilePath) = vbNullString Then Exit Sub
     
@@ -819,7 +774,7 @@ Public Sub addTargetFile(ByVal fieldValue As String, ByRef retFileName As String
     Dim retfileTitle As String: retfileTitle = vbNullString
     Const x_MaxBuffer As Integer = 256
     
-    ''If gblDebugFlg = 1  Then Debug.Print "%" & "addTargetfile"
+    ''If giDebugFlg = 1  Then Debug.Print "%" & "addTargetfile"
     
     On Error Resume Next
     
@@ -874,7 +829,7 @@ End Sub
 Public Function fGetDirectory(ByRef Path As String) As String
 
    On Error GoTo fGetDirectory_Error
-   ''If gblDebugFlg = 1  Then DebugPrint "%" & "fnGetDirectory"
+   ''If giDebugFlg = 1  Then DebugPrint "%" & "fnGetDirectory"
 
     If InStrRev(Path, "\") = 0 Then
         fGetDirectory = vbNullString
@@ -899,7 +854,7 @@ End Function
 '
 Public Sub obtainOpenFileName(ByRef retFileName As String, ByRef retfileTitle As String)
    On Error GoTo obtainOpenFileName_Error
-   ''If gblDebugFlg = 1  Then Debug.Print "%obtainOpenFileName"
+   ''If giDebugFlg = 1  Then Debug.Print "%obtainOpenFileName"
 
   If GetOpenFileName(x_OpenFilename) <> 0 Then
 '    If x_OpenFilename.lpstrFile = "*.*" Then
@@ -1138,7 +1093,7 @@ Public Sub changeFont(ByVal frm As Form, ByVal fntNow As Boolean, ByRef fntFont 
     'fntUnderline = False
     fntFontResult = False
     
-    'If gblDebugFlg = 1  Then Debug.Print "%mnuFont_Click"
+    'If giDebugFlg = 1  Then Debug.Print "%mnuFont_Click"
 
     displayFontSelector fntFont, fntSize, fntWeight, fntStyle, fntColour, fntItalics, fntUnderline, fntFontResult
     If fntFontResult = False Then Exit Sub
@@ -1429,21 +1384,21 @@ Public Sub aboutClickEvent()
     Dim fileToPlay As String: fileToPlay = vbNullString
 
     On Error GoTo aboutClickEvent_Error
-'    If gblVolumeBoost = "1" Then
+'    If gsVolumeBoost = "1" Then
 '        fileToPlay = "till.wav"
 '    Else
 '        fileToPlay = "till-quiet.wav"
 '    End If
     
 
-    If gblEnableSounds = "1" And fFExists(App.Path & "\resources\sounds\" & fileToPlay) Then
+    If gsEnableSounds = "1" And fFExists(App.Path & "\resources\sounds\" & fileToPlay) Then
         playSound App.Path & "\resources\sounds\" & fileToPlay, ByVal 0&, SND_FILENAME Or SND_ASYNC
     End If
     
     ' The RC forms are measured in pixels so the positioning needs to pre-convert the twips into pixels
    
-    fMain.aboutForm.Top = (gblPhysicalScreenHeightPixels / 2) - (fMain.aboutForm.Height / 2)
-    fMain.aboutForm.Left = (gblPhysicalScreenWidthPixels / 2) - (fMain.aboutForm.Width / 2)
+    fMain.aboutForm.Top = (glPhysicalScreenHeightPixels / 2) - (fMain.aboutForm.Height / 2)
+    fMain.aboutForm.Left = (glPhysicalScreenWidthPixels / 2) - (fMain.aboutForm.Width / 2)
      
     fMain.aboutForm.Load
     fMain.aboutForm.Show
@@ -1481,12 +1436,12 @@ Public Sub helpSplash()
     On Error GoTo helpSplash_Error
 
     fileToPlay = "till.wav"
-    If gblEnableSounds = "1" And fFExists(App.Path & "\resources\sounds\" & fileToPlay) Then
+    If gsEnableSounds = "1" And fFExists(App.Path & "\resources\sounds\" & fileToPlay) Then
         playSound App.Path & "\resources\sounds\" & fileToPlay, ByVal 0&, SND_FILENAME Or SND_ASYNC
     End If
 
-    fMain.helpForm.Top = (gblPhysicalScreenHeightPixels / 2) - (fMain.helpForm.Height / 2)
-    fMain.helpForm.Left = (gblPhysicalScreenWidthPixels / 2) - (fMain.helpForm.Width / 2)
+    fMain.helpForm.Top = (glPhysicalScreenHeightPixels / 2) - (fMain.helpForm.Height / 2)
+    fMain.helpForm.Left = (glPhysicalScreenWidthPixels / 2) - (fMain.helpForm.Width / 2)
      
     'helpWidget.MyOpacity = 0
     helpWidget.ShowMe = True
@@ -1520,19 +1475,19 @@ Public Sub licenceSplash()
 
     On Error GoTo licenceSplash_Error
 
-'    If gblVolumeBoost = "1" Then
+'    If gsVolumeBoost = "1" Then
         fileToPlay = "till.wav"
 '    Else
 '        fileToPlay = "till-quiet.wav"
 '    End If
     
-    If gblEnableSounds = "1" And fFExists(App.Path & "\resources\sounds\" & fileToPlay) Then
+    If gsEnableSounds = "1" And fFExists(App.Path & "\resources\sounds\" & fileToPlay) Then
         playSound App.Path & "\resources\sounds\" & fileToPlay, ByVal 0&, SND_FILENAME Or SND_ASYNC
     End If
     
     
-    fMain.licenceForm.Top = (gblPhysicalScreenHeightPixels / 2) - (fMain.licenceForm.Height / 2)
-    fMain.licenceForm.Left = (gblPhysicalScreenWidthPixels / 2) - (fMain.licenceForm.Width / 2)
+    fMain.licenceForm.Top = (glPhysicalScreenHeightPixels / 2) - (fMain.licenceForm.Height / 2)
+    fMain.licenceForm.Left = (glPhysicalScreenWidthPixels / 2) - (fMain.licenceForm.Width / 2)
      
     'licenceWidget.opacity = 0
     'opacityflag = 0
@@ -1605,7 +1560,7 @@ Public Sub mnuSupport_ClickEvent()
     answer = msgBoxA(answerMsg, vbExclamation + vbYesNo, "Request to Contact Support", True, "mnuSupportClickEvent")
 
     If answer = vbYes Then
-        Call ShellExecute(menuForm.hWnd, "Open", "https://github.com/yereverluvinunclebert/TenShillings-" & gblRichClientEnvironment & "-Widget-" & gblCodingEnvironment & "/issues", vbNullString, App.Path, 1)
+        Call ShellExecute(menuForm.hWnd, "Open", "https://github.com/yereverluvinunclebert/TenShillings-" & gsRichClientEnvironment & "-Widget-" & gsCodingEnvironment & "/issues", vbNullString, App.Path, 1)
     End If
 
    On Error GoTo 0
@@ -1648,7 +1603,7 @@ End Sub
 Public Sub setRichClientTooltips()
    On Error GoTo setRichClientTooltips_Error
 
-    If gblWidgetTooltips = "1" Then
+    If gsWidgetTooltips = "1" Then
         TenShillingsWidget.Widget.ToolTip = "Use Mouse scrollwheel UP/DOWN to rotate, press CTRL at same time to resize. "
         aboutWidget.Widget.ToolTip = "Click on me to make me go away."
     Else
@@ -1678,8 +1633,8 @@ Public Sub ChangeToolTipWidgetDefaultSettings(ByRef My_Widget As cWidgetBase)
 
     With My_Widget
     
-        .FontName = gblWidgetFont
-        .FontSize = Val(gblPrefsFontSizeLowDPI)
+        .FontName = gsWidgetFont
+        .FontSize = Val(gsPrefsFontSizeLowDPI)
     
     End With
 
@@ -1709,23 +1664,23 @@ Public Sub makeVisibleFormElements()
 
     'NOTE that when you position a widget you are positioning the form it is drawn upon.
 
-    If gblDpiAwareness = "1" Then
-        formLeftPixels = Val(gblWidgetHighDpiXPos)
-        formTopPixels = Val(gblWidgetHighDpiYPos)
+    If gsDpiAwareness = "1" Then
+        formLeftPixels = Val(gsWidgetHighDpiXPos)
+        formTopPixels = Val(gsWidgetHighDpiYPos)
     Else
-        formLeftPixels = Val(gblWidgetLowDpiXPos)
-        formTopPixels = Val(gblWidgetLowDpiYPos)
+        formLeftPixels = Val(gsWidgetLowDpiXPos)
+        formTopPixels = Val(gsWidgetLowDpiYPos)
     End If
     
     ' The RC forms are measured in pixels, whereas the native forms are in twips, do remember that...
 
-    gblMonitorCount = fGetMonitorCount
-    If gblMonitorCount > 1 Then
-        Call SetFormOnMonitor(fMain.TenShillingsForm.hWnd, formLeftPixels, formTopPixels)
-    Else
+    glMonitorCount = fGetMonitorCount
+'    If glMonitorCount > 1 Then
+'        Call SetFormOnMonitor(fMain.TenShillingsForm.hWnd, formLeftPixels, formTopPixels)
+'    Else
         fMain.TenShillingsForm.Left = formLeftPixels
         fMain.TenShillingsForm.Top = formTopPixels
-    End If
+'    End If
     
     fMain.TenShillingsForm.Show
 
@@ -1752,33 +1707,34 @@ End Sub
 '---------------------------------------------------------------------------------------
 '
 Public Sub getKeyPress(ByVal KeyCode As Integer, ByVal Shift As Integer)
-    Dim answer As VbMsgBoxResult: answer = vbNo
+    'Dim answer As VbMsgBoxResult: answer = vbNo
     Dim answerMsg As String: answerMsg = vbNullString
    
     On Error GoTo getkeypress_Error
 
-    If gblCTRL_1 Or gblSHIFT_1 Then
-        gblCTRL_1 = False
-        gblSHIFT_1 = False
+    If gbCTRL_1 Or gbSHIFT_1 Then
+        gbCTRL_1 = False
+        gbSHIFT_1 = False
     End If
     
     If Shift Then
-        gblSHIFT_1 = True
+        gbSHIFT_1 = True
     End If
 
     Select Case KeyCode
         Case vbKeyControl
-            gblCTRL_1 = True
+            gbCTRL_1 = True
         Case vbKeyShift
-            gblSHIFT_1 = True
+            gbSHIFT_1 = True
         Case 82 ' R
             If Shift = 1 Then Call hardRestart
 
         Case 116 ' Performing a hard restart message box shift+F5
             If Shift = 1 Then
-                answer = vbYes
+                'answer = vbYes
                 answerMsg = "Performing a hard restart now, press OK."
-                answer = msgBoxA(answerMsg, vbExclamation + vbOK, "Performing a hard restart", True, "getKeypressHardRestart1")
+                'answer =
+                msgBoxA answerMsg, vbExclamation + vbOK, "Performing a hard restart", True, "getKeypressHardRestart1"
                 Call hardRestart
             Else
                 Call reloadProgram 'f5 refresh button as per all browsers
@@ -1808,26 +1764,26 @@ Public Sub determineScreenDimensions()
 
    On Error GoTo determineScreenDimensions_Error
    
-    'If gblDebugFlg = 1 Then msgbox "% sub determineScreenDimensions"
+    'If giDebugFlg = 1 Then msgbox "% sub determineScreenDimensions"
 
     ' only calling TwipsPerPixelX/Y functions once on startup
-    gblScreenTwipsPerPixelY = fTwipsPerPixelY
-    gblScreenTwipsPerPixelX = fTwipsPerPixelX
+    glScreenTwipsPerPixelY = fTwipsPerPixelY
+    glScreenTwipsPerPixelX = fTwipsPerPixelX
     
-    gblPhysicalScreenHeightPixels = GetDeviceCaps(menuForm.hDC, VERTRES) ' we use the name of any form that we don't mind being loaded at this point
-    gblPhysicalScreenWidthPixels = GetDeviceCaps(menuForm.hDC, HORZRES)
+    glPhysicalScreenHeightPixels = GetDeviceCaps(menuForm.hDC, VERTRES) ' we use the name of any form that we don't mind being loaded at this point
+    glPhysicalScreenWidthPixels = GetDeviceCaps(menuForm.hDC, HORZRES)
 
-    gblPhysicalScreenHeightTwips = gblPhysicalScreenHeightPixels * gblScreenTwipsPerPixelY
-    gblPhysicalScreenWidthTwips = gblPhysicalScreenWidthPixels * gblScreenTwipsPerPixelX
+    glPhysicalScreenHeightTwips = glPhysicalScreenHeightPixels * glScreenTwipsPerPixelY
+    glPhysicalScreenWidthTwips = glPhysicalScreenWidthPixels * glScreenTwipsPerPixelX
     
-    gblVirtualScreenHeightPixels = fVirtualScreenHeight(True)
-    gblVirtualScreenWidthPixels = fVirtualScreenWidth(True)
+    glVirtualScreenHeightPixels = fVirtualScreenHeight(True)
+    glVirtualScreenWidthPixels = fVirtualScreenWidth(True)
 
-    gblVirtualScreenHeightTwips = fVirtualScreenHeight(False)
-    gblVirtualScreenWidthTwips = fVirtualScreenWidth(False)
+    glVirtualScreenHeightTwips = fVirtualScreenHeight(False)
+    glVirtualScreenWidthTwips = fVirtualScreenWidth(False)
     
-    gblOldPhysicalScreenHeightPixels = gblPhysicalScreenHeightPixels ' will be used to check for orientation changes
-    gblOldPhysicalScreenWidthPixels = gblPhysicalScreenWidthPixels
+    glOldPhysicalScreenHeightPixels = glPhysicalScreenHeightPixels ' will be used to check for orientation changes
+    glOldPhysicalScreenWidthPixels = glPhysicalScreenWidthPixels
     
    On Error GoTo 0
    Exit Sub
@@ -1838,72 +1794,70 @@ determineScreenDimensions_Error:
 End Sub
 
 
+
 '---------------------------------------------------------------------------------------
 ' Procedure : mainScreen
 ' Author    : beededea
 ' Date      : 04/05/2023
-' Purpose   : Function to move the main_window onto the main screen if it has been accidentally moved off - an accident that is possible by user positioning
+' Purpose   : Function to move the widget itself onto the main screen if it has been moved off so far it cannot be seen - an accident that is possible by user positioning
 '             calculate the current hlocation in % of the screen
 '             - called on startup and by timer
 '---------------------------------------------------------------------------------------
 '
 Public Sub mainScreen()
-   On Error GoTo mainScreen_Error
+
+    On Error GoTo mainScreen_Error
 
     ' check for aspect ratio and determine whether it is in portrait or landscape mode
-    If gblPhysicalScreenWidthPixels > gblPhysicalScreenHeightPixels Then
-        gblAspectRatio = "landscape"
+    If glPhysicalScreenWidthPixels > glPhysicalScreenHeightPixels Then
+        gsAspectRatio = "landscape"
     Else
-        gblAspectRatio = "portrait"
+        gsAspectRatio = "portrait"
     End If
     
     ' check if the widget has a lock for the screen type.
-    If gblAspectRatio = "landscape" Then
-        If gblWidgetLandscape = "1" Then
-            If gblLandscapeFormHoffset <> vbNullString Then
-                fMain.TenShillingsForm.Left = Val(gblLandscapeFormHoffset)
-                fMain.TenShillingsForm.Top = Val(gblLandscapeFormVoffset)
+    If gsAspectRatio = "landscape" Then
+        If gsWidgetLandscape = "1" Then
+            If gsLandscapeFormHoffset <> vbNullString Then
+                fMain.TenShillingsForm.Left = Val(gsLandscapeFormHoffset)
+                fMain.TenShillingsForm.Top = Val(gsLandscapeFormVoffset)
             End If
         End If
-        If gblAspectHidden = "2" Then
+        If gsAspectHidden = "2" Then
             Debug.Print "Hiding the widget for landscape mode"
             fMain.TenShillingsForm.Visible = False
         End If
     End If
     
     ' check if the widget has a lock for the screen type.
-    If gblAspectRatio = "portrait" Then
-        If gblWidgetPortrait = "1" Then
-            fMain.TenShillingsForm.Left = Val(gblPortraitHoffset)
-            fMain.TenShillingsForm.Top = Val(gblPortraitYoffset)
+    If gsAspectRatio = "portrait" Then
+        If gsWidgetPortrait = "1" Then
+            fMain.TenShillingsForm.Left = Val(gsPortraitHoffset)
+            fMain.TenShillingsForm.Top = Val(gsPortraitYoffset)
         End If
-        If gblAspectHidden = "1" Then
+        If gsAspectHidden = "1" Then
             Debug.Print "Hiding the widget for portrait mode"
             fMain.TenShillingsForm.Visible = False
         End If
     End If
+    
+    ' calculate the on screen widget's solid visible portion's X position in relation to the left screen edge
+    Call checkScreenEdgeLeft
+    
+    ' calculate the on screen widget's solid visible portion's Y position in relation to the top screen edge
+    Call checkScreenEdgeTop
+            
+    ' calculate the on screen widget's solid visible portion's X position in relation to the right screen edge
+    Call checkScreenEdgeRight
 
-    ' calculate the on screen widget position
-    If fMain.TenShillingsForm.Left < 0 Then
-        fMain.TenShillingsForm.Left = 10
-    End If
-    If fMain.TenShillingsForm.Top < 0 Then
-        fMain.TenShillingsForm.Top = 0
-    End If
-    
-    
-    If fMain.TenShillingsForm.Left > gblVirtualScreenWidthPixels - 50 Then
-        fMain.TenShillingsForm.Left = gblVirtualScreenWidthPixels - 150
-    End If
-    If fMain.TenShillingsForm.Top > gblVirtualScreenHeightPixels - 50 Then
-        fMain.TenShillingsForm.Top = gblVirtualScreenHeightPixels - 150
-    End If
-'
+    ' calculate the on screen widget's solid visible portion's X position in relation to the bottom screen edge
+    Call checkScreenEdgeBottom
+
     ' calculate the current hlocation in % of the screen
     ' store the current hlocation in % of the screen
-    If gblWidgetPosition = "1" Then
-        gblhLocationPercPrefValue = CStr(fMain.TenShillingsForm.Left / gblVirtualScreenWidthPixels * 100)
-        gblvLocationPercPrefValue = CStr(fMain.TenShillingsForm.Top / gblVirtualScreenHeightPixels * 100)
+    If gsWidgetPosition = "1" Then
+        gsHLocationPercPrefValue = CStr(fMain.TenShillingsForm.Left / glVirtualScreenWidthPixels * 100)
+        gsVLocationPercPrefValue = CStr(fMain.TenShillingsForm.Top / glVirtualScreenHeightPixels * 100)
     End If
 
    On Error GoTo 0
@@ -1914,6 +1868,162 @@ mainScreen_Error:
     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure mainScreen of Module Module1"
 
 End Sub
+
+'
+'---------------------------------------------------------------------------------------
+' Procedure : checkScreenEdgeBottom
+' Author    : beededea
+' Date      : 14/09/2025
+' Purpose   : calculate the on screen widget's solid visible portion's X position in relation to the bottom screen edge
+'---------------------------------------------------------------------------------------
+'
+Private Sub checkScreenEdgeBottom()
+
+    Dim widgetCurrentHeightPx As Long: widgetCurrentHeightPx = 0
+    Dim formMidPointY As Long: formMidPointY = 0
+    Dim widgetTopY As Long: widgetTopY = 0
+    'Dim widgetLeftX As Long: widgetLeftX = 0
+    Dim screenEdge As Long: screenEdge = 0
+    
+    On Error GoTo checkScreenEdgeBottom_Error
+
+    If (fMain.TenShillingsForm.Top + fMain.TenShillingsForm.Height) > glVirtualScreenHeightPixels Then  ' if any part of the form is off screen
+        ' the widget height is divided by two as it is doubled earlier
+        widgetCurrentHeightPx = (TenShillingsWidget.Widget.Height / 2 * TenShillingsWidget.Zoom) ' pixels
+        formMidPointY = (fMain.TenShillingsForm.Height / 2) + fMain.TenShillingsForm.Top
+        widgetTopY = formMidPointY '- (widgetCurrentHeightPx)
+        screenEdge = 100 ' pixels from the edge
+        
+        ' if the widget itself is close to the left of the screen then reposition it back on screen
+        If widgetTopY >= (glVirtualScreenHeightPixels - screenEdge) Then
+            fMain.TenShillingsForm.Top = ((glVirtualScreenHeightPixels - screenEdge) - (widgetCurrentHeightPx / 2) - 300)
+        End If
+    End If
+
+    On Error GoTo 0
+    Exit Sub
+
+checkScreenEdgeBottom_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure checkScreenEdgeBottom of Module Module1"
+    
+End Sub
+
+
+
+
+'---------------------------------------------------------------------------------------
+' Procedure : checkScreenEdgeRight
+' Author    : beededea
+' Date      : 14/09/2025
+' Purpose   : calculate the on screen widget's solid visible portion's X position in relation to the right screen edge
+'---------------------------------------------------------------------------------------
+'
+Private Sub checkScreenEdgeRight()
+
+    Dim widgetCurrentWidthPx As Long: widgetCurrentWidthPx = 0
+    Dim formMidPointX As Long: formMidPointX = 0
+    'Dim widgetBottomY As Long: widgetBottomY = 0
+    Dim widgetLeftX As Long: widgetLeftX = 0
+    Dim screenEdge As Long: screenEdge = 0
+    
+    On Error GoTo checkScreenEdgeRight_Error
+
+    If (fMain.TenShillingsForm.Left + fMain.TenShillingsForm.Width) > glVirtualScreenWidthPixels Then ' if any part of the form is off screen
+        widgetCurrentWidthPx = (TenShillingsWidget.Widget.Width / 2 * TenShillingsWidget.Zoom) ' pixels
+        formMidPointX = (fMain.TenShillingsForm.Width / 2) + fMain.TenShillingsForm.Left
+        widgetLeftX = formMidPointX ' - widgetCurrentWidthPx / 2
+        screenEdge = 100 ' pixels from the edge
+
+        ' if the widget itself is close to the very left of the screen then reposition it back on screen
+        If widgetLeftX >= glVirtualScreenWidthPixels - screenEdge Then
+            fMain.TenShillingsForm.Left = (glVirtualScreenWidthPixels - screenEdge) - (fMain.TenShillingsForm.Width / 2) + (widgetCurrentWidthPx / 2) - 100
+        End If
+    End If
+
+    On Error GoTo 0
+    Exit Sub
+
+checkScreenEdgeRight_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure checkScreenEdgeRight of Module Module1"
+End Sub
+
+
+'---------------------------------------------------------------------------------------
+' Procedure : checkScreenEdgeLeft
+' Author    : beededea
+' Date      : 13/09/2025
+' Purpose   : ' calculate the on screen widget's solid visible portion's X position in relation to the left screen edge
+'---------------------------------------------------------------------------------------
+'
+Private Sub checkScreenEdgeLeft()
+
+    Dim widgetCurrentWidthPx As Long: widgetCurrentWidthPx = 0
+    Dim formMidPointX As Long: formMidPointX = 0
+    'Dim widgetBottomY As Long: widgetBottomY = 0
+    Dim widgetRightX As Long: widgetRightX = 0
+    Dim screenEdge As Long: screenEdge = 0
+    
+    On Error GoTo checkScreenEdgeLeft_Error
+
+    If fMain.TenShillingsForm.Left < 0 Then ' if any part of the form is off screen
+        widgetCurrentWidthPx = (TenShillingsWidget.Widget.Width / 2 * TenShillingsWidget.Zoom) ' pixels
+        formMidPointX = (fMain.TenShillingsForm.Width / 2) + fMain.TenShillingsForm.Left
+        widgetRightX = formMidPointX '+ widgetCurrentWidthPx / 2
+        screenEdge = 100 ' pixels from the edge
+        
+        ' if the widget itself is close to the very left of the screen then reposition it back on screen
+        If widgetRightX <= screenEdge Then
+            fMain.TenShillingsForm.Left = screenEdge - (((fMain.TenShillingsForm.Width / 2) + widgetCurrentWidthPx / 2)) + 100
+        End If
+    End If
+
+    On Error GoTo 0
+    Exit Sub
+
+checkScreenEdgeLeft_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure checkScreenEdgeLeft of Module Module1"
+End Sub
+
+
+'---------------------------------------------------------------------------------------
+' Procedure : checkScreenEdgeTop
+' Author    : beededea
+' Date      : 13/09/2025
+' Purpose   : calculate the on screen widget's solid visible portion's Y position in relation to the top screen edge
+'---------------------------------------------------------------------------------------
+'
+Private Sub checkScreenEdgeTop()
+    Dim widgetCurrentHeightPx As Long: widgetCurrentHeightPx = 0
+    Dim formMidPointY As Long: formMidPointY = 0
+    Dim widgetBottomY As Long: widgetBottomY = 0
+    'Dim widgetTopY As Long: widgetTopY = 0
+    Dim screenEdge As Long: screenEdge = 0
+    
+    On Error GoTo checkScreenEdgeTop_Error
+
+    If fMain.TenShillingsForm.Top < 0 Then ' if any part of the form is off screen
+        widgetCurrentHeightPx = (TenShillingsWidget.Widget.Height / 2 * TenShillingsWidget.Zoom) ' pixels
+        formMidPointY = (fMain.TenShillingsForm.Height / 2) + fMain.TenShillingsForm.Top
+        widgetBottomY = formMidPointY + widgetCurrentHeightPx / 2
+        screenEdge = 100 ' pixels from the edge
+        
+        ' if the widget itself is close to the left of the screen then reposition it back on screen
+        If formMidPointY <= screenEdge Then
+            fMain.TenShillingsForm.Top = (screenEdge - ((fMain.TenShillingsForm.Height / 2) + (widgetCurrentHeightPx / 2))) + 300
+        End If
+    End If
+
+    On Error GoTo 0
+    Exit Sub
+
+checkScreenEdgeTop_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure checkScreenEdgeTop of Module Module1"
+End Sub
+
 
 
 '---------------------------------------------------------------------------------------
@@ -1947,7 +2057,7 @@ End Sub
 ' Procedure : unloadAllForms
 ' Author    : beededea
 ' Date      : 28/06/2023
-' Purpose   : unload all VB6 and RC6 forms
+' Purpose   : unload all VB6 and RichClient forms
 '---------------------------------------------------------------------------------------
 '
 Public Sub unloadAllForms(ByVal endItAll As Boolean)
@@ -1965,12 +2075,12 @@ Public Sub unloadAllForms(ByVal endItAll As Boolean)
     
     ' stop all VB6 timers in the prefs form
     
-    widgetPrefs.tmrPrefsMonitorSaveHeight.Enabled = False
+    'widgetPrefs.tmrPrefsMonitorSaveHeight.Enabled = False
     widgetPrefs.themeTimer.Enabled = False
     widgetPrefs.tmrPrefsScreenResolution.Enabled = False
-    widgetPrefs.tmrWritePosition.Enabled = False
+    widgetPrefs.tmrWritePositionAndSize.Enabled = False
 
-    'unload the RC6 widgets on the RC6 forms first
+    'unload the RichClient widgets on the RichClient forms first
     
     aboutWidget.Widgets.RemoveAll
     helpWidget.Widgets.RemoveAll
@@ -1983,7 +2093,7 @@ Public Sub unloadAllForms(ByVal endItAll As Boolean)
     Unload frmTimer
     Unload menuForm
 
-    ' RC6's own method for killing forms
+    ' RichClient's own method for killing forms
     
     fMain.aboutForm.Unload
     fMain.helpForm.Unload
@@ -2030,16 +2140,15 @@ Public Sub reloadProgram()
     
     'TenShillingsWidget.ShowHelp = False ' needs to be set to false for the reload to reshow it, if enabled
     
-    gblTenShillingsWidgetAvailable = False ' tell the ' screenWrite util that the widgetForm is no longer available to write console events to
-    
-    'Erase gblTerminalRows ' remove the old text stored in the display screen array
+    gbThisWidgetAvailable = False ' tell the ' screenWrite util that the widgetForm is no longer available to write console events to
+    gbReload = True
     
     Call saveMainRCFormPosition
     
     Call unloadAllForms(False) ' unload forms but do not END
     
-    ' this will call the routines as called by sub main() and initialise the program and RELOAD the RC6 forms.
-    Call mainRoutine(True) ' sets the restart flag to avoid repriming the RC6 message pump.
+    ' this will call the routines as called by sub main() and initialise the program and RELOAD the RichClient forms.
+    Call mainRoutine(True) ' sets the restart flag to avoid repriming the RichClient message pump.
 
     On Error GoTo 0
     Exit Sub
@@ -2066,26 +2175,26 @@ Public Sub saveMainRCFormPosition()
 
    On Error GoTo saveMainRCFormPosition_Error
 
-    If gblDpiAwareness = "1" Then
-        gblWidgetHighDpiXPos = CStr(fMain.TenShillingsForm.Left) ' saving in pixels
-        gblWidgetHighDpiYPos = CStr(fMain.TenShillingsForm.Top)
-        sPutINISetting "Software\TenShillings", "widgetHighDpiXPos", gblWidgetHighDpiXPos, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "widgetHighDpiYPos", gblWidgetHighDpiYPos, gblSettingsFile
+    If gsDpiAwareness = "1" Then
+        gsWidgetHighDpiXPos = CStr(fMain.TenShillingsForm.Left) ' saving in pixels
+        gsWidgetHighDpiYPos = CStr(fMain.TenShillingsForm.Top)
+        sPutINISetting "Software\TenShillings", "widgetHighDpiXPos", gsWidgetHighDpiXPos, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "widgetHighDpiYPos", gsWidgetHighDpiYPos, gsSettingsFile
 
     Else
-        gblWidgetLowDpiXPos = CStr(fMain.TenShillingsForm.Left) ' saving in pixels
-        gblWidgetLowDpiYPos = CStr(fMain.TenShillingsForm.Top)
-        sPutINISetting "Software\TenShillings", "widgetLowDpiXPos", gblWidgetLowDpiXPos, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "widgetLowDpiYPos", gblWidgetLowDpiYPos, gblSettingsFile
+        gsWidgetLowDpiXPos = CStr(fMain.TenShillingsForm.Left) ' saving in pixels
+        gsWidgetLowDpiYPos = CStr(fMain.TenShillingsForm.Top)
+        sPutINISetting "Software\TenShillings", "widgetLowDpiXPos", gsWidgetLowDpiXPos, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "widgetLowDpiYPos", gsWidgetLowDpiYPos, gsSettingsFile
     End If
     
-    sPutINISetting "Software\TenShillings", "widgetPrimaryHeightRatio", gblWidgetPrimaryHeightRatio, gblSettingsFile
-    sPutINISetting "Software\TenShillings", "widgetSecondaryHeightRatio", gblWidgetSecondaryHeightRatio, gblSettingsFile
-    gblWidgetSize = CStr(TenShillingsWidget.Zoom * 100)
-    gblSkewDegrees = CStr(TenShillingsWidget.SkewDegrees)
+    sPutINISetting "Software\TenShillings", "widgetPrimaryHeightRatio", gsWidgetPrimaryHeightRatio, gsSettingsFile
+    sPutINISetting "Software\TenShillings", "widgetSecondaryHeightRatio", gsWidgetSecondaryHeightRatio, gsSettingsFile
+    gsWidgetSize = CStr(TenShillingsWidget.Zoom * 100)
+    gsSkewDegrees = CStr(TenShillingsWidget.SkewDegrees)
     
-    sPutINISetting "Software\TenShillings", "widgetSize", gblWidgetSize, gblSettingsFile
-    sPutINISetting "Software\TenShillings", "skewDegrees", gblSkewDegrees, gblSettingsFile
+    sPutINISetting "Software\TenShillings", "widgetSize", gsWidgetSize, gsSettingsFile
+    sPutINISetting "Software\TenShillings", "skewDegrees", gsSkewDegrees, gsSettingsFile
 
    On Error GoTo 0
    Exit Sub
@@ -2107,12 +2216,12 @@ Public Sub saveMainRCFormSize()
 
    On Error GoTo saveMainRCFormSize_Error
 
-    sPutINISetting "Software\TenShillings", "widgetPrimaryHeightRatio", gblWidgetPrimaryHeightRatio, gblSettingsFile
-    sPutINISetting "Software\TenShillings", "widgetSecondaryHeightRatio", gblWidgetSecondaryHeightRatio, gblSettingsFile
-    gblWidgetSize = CStr(TenShillingsWidget.Zoom * 100)
-    gblSkewDegrees = CStr(TenShillingsWidget.SkewDegrees)
-    sPutINISetting "Software\TenShillings", "widgetSize", gblWidgetSize, gblSettingsFile
-    sPutINISetting "Software\TenShillings", "skewDegrees", gblSkewDegrees, gblSettingsFile
+    sPutINISetting "Software\TenShillings", "widgetPrimaryHeightRatio", gsWidgetPrimaryHeightRatio, gsSettingsFile
+    sPutINISetting "Software\TenShillings", "widgetSecondaryHeightRatio", gsWidgetSecondaryHeightRatio, gsSettingsFile
+    gsWidgetSize = CStr(TenShillingsWidget.Zoom * 100)
+    gsSkewDegrees = CStr(TenShillingsWidget.SkewDegrees)
+    sPutINISetting "Software\TenShillings", "widgetSize", gsWidgetSize, gsSettingsFile
+    sPutINISetting "Software\TenShillings", "skewDegrees", gsSkewDegrees, gsSettingsFile
 
    On Error GoTo 0
    Exit Sub
@@ -2151,7 +2260,8 @@ Public Sub makeProgramPreferencesAvailable()
     Else
         widgetPrefs.SetFocus
     End If
-
+    
+    widgetPrefs.btnSave.Enabled = False
 
    On Error GoTo 0
    Exit Sub
@@ -2171,59 +2281,65 @@ End Sub
 '
 Public Sub readPrefsPosition()
 
-    'Dim prefsMonitorStruct As UDTMonitor
-    Dim prefsFormMonitorID As Long: prefsFormMonitorID = 0
+    'Dim gPrefsMonitorStruct As UDTMonitor
+    'Dim prefsFormMonitorID As Long: prefsFormMonitorID = 0
             
     On Error GoTo readPrefsPosition_Error
 
-    If gblDpiAwareness = "1" Then
-        gblPrefsHighDpiXPosTwips = fGetINISetting("Software\TenShillings", "formHighDpiXPosTwips", gblSettingsFile)
-        gblPrefsHighDpiYPosTwips = fGetINISetting("Software\TenShillings", "formHighDpiYPosTwips", gblSettingsFile)
+    If gsDpiAwareness = "1" Then
+        gsPrefsHighDpiXPosTwips = fGetINISetting("Software\TenShillings", "prefsHighDpiXPosTwips", gsSettingsFile)
+        gsPrefsHighDpiYPosTwips = fGetINISetting("Software\TenShillings", "prefsHighDpiYPosTwips", gsSettingsFile)
         
         ' if a current location not stored then position to the middle of the screen
-        If gblPrefsHighDpiXPosTwips <> "" Then
-            widgetPrefs.Left = Val(gblPrefsHighDpiXPosTwips)
+        If gsPrefsHighDpiXPosTwips <> "" Then
+            widgetPrefs.Left = Val(gsPrefsHighDpiXPosTwips)
         Else
-            widgetPrefs.Left = gblPhysicalScreenWidthTwips / 2 - widgetPrefs.Width / 2
+            widgetPrefs.Left = glPhysicalScreenWidthTwips / 2 - widgetPrefs.Width / 2
         End If
         
-        gblPrefsHighDpiXPosTwips = widgetPrefs.Left
+        gsPrefsHighDpiXPosTwips = CStr(widgetPrefs.Left)
 
-        If gblPrefsHighDpiYPosTwips <> "" Then
-            widgetPrefs.Top = Val(gblPrefsHighDpiYPosTwips)
+        If gsPrefsHighDpiYPosTwips <> "" Then
+            widgetPrefs.Top = Val(gsPrefsHighDpiYPosTwips)
         Else
             widgetPrefs.Top = Screen.Height / 2 - widgetPrefs.Height / 2
         End If
         
-        gblPrefsHighDpiYPosTwips = widgetPrefs.Top
+        gsPrefsHighDpiYPosTwips = CStr(widgetPrefs.Top)
         
     Else
-        gblPrefsLowDpiXPosTwips = fGetINISetting("Software\TenShillings", "formLowDpiXPosTwips", gblSettingsFile)
-        gblPrefsLowDpiYPosTwips = fGetINISetting("Software\TenShillings", "formLowDpiYPosTwips", gblSettingsFile)
+        gsPrefsLowDpiXPosTwips = fGetINISetting("Software\TenShillings", "prefsLowDpiXPosTwips", gsSettingsFile)
+        gsPrefsLowDpiYPosTwips = fGetINISetting("Software\TenShillings", "prefsLowDpiYPosTwips", gsSettingsFile)
               
         ' if a current location not stored then position to the middle of the screen
-        If gblPrefsLowDpiXPosTwips <> "" Then
-            widgetPrefs.Left = Val(gblPrefsLowDpiXPosTwips)
+        If gsPrefsLowDpiXPosTwips <> "" Then
+            widgetPrefs.Left = Val(gsPrefsLowDpiXPosTwips)
         Else
-            widgetPrefs.Left = gblPhysicalScreenWidthTwips / 2 - widgetPrefs.Width / 2
+            widgetPrefs.Left = glPhysicalScreenWidthTwips / 2 - widgetPrefs.Width / 2
         End If
         
-        gblPrefsLowDpiXPosTwips = widgetPrefs.Left
+        gsPrefsLowDpiXPosTwips = CStr(widgetPrefs.Left)
 
-        If gblPrefsLowDpiYPosTwips <> "" Then
-            widgetPrefs.Top = Val(gblPrefsLowDpiYPosTwips)
+        If gsPrefsLowDpiYPosTwips <> "" Then
+            widgetPrefs.Top = Val(gsPrefsLowDpiYPosTwips)
         Else
             widgetPrefs.Top = Screen.Height / 2 - widgetPrefs.Height / 2
         End If
         
-        gblPrefsLowDpiYPosTwips = widgetPrefs.Top
+        gsPrefsLowDpiYPosTwips = CStr(widgetPrefs.Top)
     End If
         
-    gblPrefsPrimaryHeightTwips = fGetINISetting("Software\TenShillings", "prefsPrimaryHeightTwips", gblSettingsFile)
-    gblPrefsSecondaryHeightTwips = fGetINISetting("Software\TenShillings", "prefsSecondaryHeightTwips", gblSettingsFile)
+    gsPrefsPrimaryHeightTwips = fGetINISetting("Software\TenShillings", "prefsPrimaryHeightTwips", gsSettingsFile)
+    gsPrefsSecondaryHeightTwips = fGetINISetting("Software\TenShillings", "prefsSecondaryHeightTwips", gsSettingsFile)
         
-   ' on very first install this will be zero, then size of the WChanger as a proportion of the screen size
-    If gblPrefsPrimaryHeightTwips = "" Then gblPrefsPrimaryHeightTwips = Screen.Height / 3
+   ' on very first install this will be zero, then size of the prefs as a proportion of the screen size
+    If gsPrefsPrimaryHeightTwips = "" Then
+        If Screen.Height > gdPrefsStartHeight * 2 Then
+            gsPrefsPrimaryHeightTwips = CStr(Screen.Height / 2)
+        Else
+            gsPrefsPrimaryHeightTwips = CStr(gdPrefsStartHeight)
+        End If
+    End If
     
    On Error GoTo 0
    Exit Sub
@@ -2237,39 +2353,39 @@ End Sub
 ' Author    : beededea
 ' Date      : 28/05/2023
 ' Purpose   : save the current X and y position of this form to allow repositioning when restarting
-'             also the height of the form on a per monitor basis
+'             also the height of the form on a per monitor basis, called when closing and via a timer
 '---------------------------------------------------------------------------------------
 '
 Public Sub writePrefsPositionAndSize()
-     
-    Dim prefsFormMonitorID As Long: prefsFormMonitorID = 0
-    
+         
     On Error GoTo writePrefsPositionAndSize_Error
 
-    If widgetPrefs.IsLoaded = True And widgetPrefs.WindowState = vbNormal Then ' when vbMinimised the value = -48000  !
-        If gblDpiAwareness = "1" Then
-            gblPrefsHighDpiXPosTwips = CStr(widgetPrefs.Left)
-            gblPrefsHighDpiYPosTwips = CStr(widgetPrefs.Top)
+    If widgetPrefs.IsVisible = True And widgetPrefs.WindowState = vbNormal Then ' when vbMinimised the value = -48000  !
+        If gsDpiAwareness = "1" Then
+            gsPrefsHighDpiXPosTwips = CStr(widgetPrefs.Left)
+            gsPrefsHighDpiYPosTwips = CStr(widgetPrefs.Top)
             
             ' now write those params to the toolSettings.ini
-            sPutINISetting "Software\TenShillings", "formHighDpiXPosTwips", gblPrefsHighDpiXPosTwips, gblSettingsFile
-            sPutINISetting "Software\TenShillings", "formHighDpiYPosTwips", gblPrefsHighDpiYPosTwips, gblSettingsFile
+            sPutINISetting "Software\TenShillings", "prefsHighDpiXPosTwips", gsPrefsHighDpiXPosTwips, gsSettingsFile
+            sPutINISetting "Software\TenShillings", "prefsHighDpiYPosTwips", gsPrefsHighDpiYPosTwips, gsSettingsFile
         Else
-            gblPrefsLowDpiXPosTwips = CStr(widgetPrefs.Left)
-            gblPrefsLowDpiYPosTwips = CStr(widgetPrefs.Top)
+            gsPrefsLowDpiXPosTwips = CStr(widgetPrefs.Left)
+            gsPrefsLowDpiYPosTwips = CStr(widgetPrefs.Top)
             
             ' now write those params to the toolSettings.ini
-            sPutINISetting "Software\TenShillings", "formLowDpiXPosTwips", gblPrefsLowDpiXPosTwips, gblSettingsFile
-            sPutINISetting "Software\TenShillings", "formLowDpiYPosTwips", gblPrefsLowDpiYPosTwips, gblSettingsFile
+            sPutINISetting "Software\TenShillings", "prefsLowDpiXPosTwips", gsPrefsLowDpiXPosTwips, gsSettingsFile
+            sPutINISetting "Software\TenShillings", "prefsLowDpiYPosTwips", gsPrefsLowDpiYPosTwips, gsSettingsFile
             
         End If
+        
+        If LTrim$(gsMultiMonitorResize) <> "2" Then Exit Sub
 
-        If prefsMonitorStruct.IsPrimary = True Then
-            gblPrefsPrimaryHeightTwips = Trim$(CStr(widgetPrefs.Height))
-            sPutINISetting "Software\TenShillings", "prefsPrimaryHeightTwips", gblPrefsPrimaryHeightTwips, gblSettingsFile
+        If gPrefsMonitorStruct.IsPrimary = True Then
+            gsPrefsPrimaryHeightTwips = CStr(widgetPrefs.Height)
+            sPutINISetting "Software\TenShillings", "prefsPrimaryHeightTwips", gsPrefsPrimaryHeightTwips, gsSettingsFile
         Else
-            gblPrefsSecondaryHeightTwips = Trim$(CStr(widgetPrefs.Height))
-            sPutINISetting "Software\TenShillings", "prefsSecondaryHeightTwips", gblPrefsSecondaryHeightTwips, gblSettingsFile
+            gsPrefsSecondaryHeightTwips = CStr(widgetPrefs.Height)
+            sPutINISetting "Software\TenShillings", "prefsSecondaryHeightTwips", gsPrefsSecondaryHeightTwips, gsSettingsFile
         End If
     End If
     
@@ -2282,36 +2398,36 @@ writePrefsPositionAndSize_Error:
 End Sub
 
 
-'---------------------------------------------------------------------------------------
-' Procedure : settingsTimer_Timer
-' Author    : beededea
-' Date      : 03/03/2023
-' Purpose   : Checking the date/time of the settings.ini file meaning that another tool has edited the settings
-'---------------------------------------------------------------------------------------
-' this has to be in a shared module and not in the prefs form as it will be running in the normal context woithout prefs showing.
-
-Private Sub settingsTimer_Timer()
-
-    gblUnhide = fGetINISetting("Software\TenShillings", "unhide", gblSettingsFile)
-
-    If gblUnhide = "true" Then
-        'TenShillingsWidget.Hidden = False
-        fMain.TenShillingsForm.Visible = True
-        sPutINISetting "Software\TenShillings", "unhide", vbNullString, gblSettingsFile
-    End If
-    
-    On Error GoTo 0
-    Exit Sub
-
-settingsTimer_Timer_Error:
-
-    With Err
-         If .Number <> 0 Then
-            MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure settingsTimer_Timer of Form module1.bas"
-            Resume Next
-          End If
-    End With
-End Sub
+''---------------------------------------------------------------------------------------
+'' Procedure : settingsTimer_Timer
+'' Author    : beededea
+'' Date      : 03/03/2023
+'' Purpose   : Checking the date/time of the settings.ini file meaning that another tool has edited the settings
+''---------------------------------------------------------------------------------------
+'' this has to be in a shared module and not in the prefs form as it will be running in the normal context woithout prefs showing.
+'
+'Private Sub settingsTimer_Timer()
+'
+'    gsUnhide = fGetINISetting("Software\TenShillings", "unhide", gsSettingsFile)
+'
+'    If gsUnhide = "true" Then
+'        'TenShillingsWidget.Hidden = False
+'        fMain.TenShillingsForm.Visible = True
+'        sPutINISetting "Software\TenShillings", "unhide", vbNullString, gsSettingsFile
+'    End If
+'
+'    On Error GoTo 0
+'    Exit Sub
+'
+'settingsTimer_Timer_Error:
+'
+'    With Err
+'         If .Number <> 0 Then
+'            MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure settingsTimer_Timer of Form module1.bas"
+'            Resume Next
+'          End If
+'    End With
+'End Sub
 
 
 
@@ -2332,25 +2448,25 @@ Public Sub toggleWidgetLock()
 
     fileToPlay = "lock.wav"
     
-    If gblPreventDragging = "1" Then
+    If gsPreventDragging = "1" Then
         ' Call ' screenWrite("Widget lock released")
         menuForm.mnuLockWidget.Checked = False
         If widgetPrefs.IsLoaded = True Then widgetPrefs.chkPreventDragging.Value = 0
-        gblPreventDragging = "0"
+        gsPreventDragging = "0"
         TenShillingsWidget.Locked = False
     Else
         ' Call ' screenWrite("Widget locked in place")
         menuForm.mnuLockWidget.Checked = True
         If widgetPrefs.IsLoaded = True Then widgetPrefs.chkPreventDragging.Value = 1
         TenShillingsWidget.Locked = True
-        gblPreventDragging = "1"
+        gsPreventDragging = "1"
     End If
     
     fMain.TenShillingsForm.Refresh
     
-    sPutINISetting "Software\TenShillings", "preventDragging", gblPreventDragging, gblSettingsFile
+    sPutINISetting "Software\TenShillings", "preventDragging", gsPreventDragging, gsSettingsFile
    
-    If gblEnableSounds = "1" And fFExists(App.Path & "\resources\sounds\" & fileToPlay) Then
+    If gsEnableSounds = "1" And fFExists(App.Path & "\resources\sounds\" & fileToPlay) Then
         playSound App.Path & "\resources\sounds\" & fileToPlay, ByVal 0&, SND_FILENAME Or SND_ASYNC
     End If
     
@@ -2380,8 +2496,8 @@ Public Sub SwitchOff()
     menuForm.mnuSwitchOff.Checked = True
     menuForm.mnuTurnFunctionsOn.Checked = False
     
-    gblWidgetFunctions = "0"
-    sPutINISetting "Software\TenShillings", "widgetFunctions", gblWidgetFunctions, gblSettingsFile
+    gsWidgetFunctions = "0"
+    sPutINISetting "Software\TenShillings", "widgetFunctions", gsWidgetFunctions, gsSettingsFile
 
    On Error GoTo 0
    Exit Sub
@@ -2408,15 +2524,15 @@ Public Sub TurnFunctionsOn()
 
     fileToPlay = "ting.wav"
 
-    If gblEnableSounds = "1" And fFExists(App.Path & "\resources\sounds\" & fileToPlay) Then
+    If gsEnableSounds = "1" And fFExists(App.Path & "\resources\sounds\" & fileToPlay) Then
         playSound App.Path & "\resources\sounds\" & fileToPlay, ByVal 0&, SND_FILENAME Or SND_ASYNC
     End If
 
     menuForm.mnuSwitchOff.Checked = False
     menuForm.mnuTurnFunctionsOn.Checked = True
     
-    gblWidgetFunctions = "1"
-    sPutINISetting "Software\TenShillings", "widgetFunctions", gblWidgetFunctions, gblSettingsFile
+    gsWidgetFunctions = "1"
+    sPutINISetting "Software\TenShillings", "widgetFunctions", gsWidgetFunctions, gsSettingsFile
 
    On Error GoTo 0
    Exit Sub
@@ -2435,7 +2551,7 @@ End Sub
 '---------------------------------------------------------------------------------------
 '
 Public Sub hardRestart()
-    Dim answer As VbMsgBoxResult: answer = vbNo
+    'Dim answer As VbMsgBoxResult: answer = vbNo
     Dim answerMsg As String: answerMsg = vbNullString
     Dim thisCommand As String: thisCommand = vbNullString
     
@@ -2446,11 +2562,12 @@ Public Sub hardRestart()
     If fFExists(thisCommand) Then
         
         ' run the helper program that kills the current process and restarts it
-        Call ShellExecute(widgetPrefs.hWnd, "open", thisCommand, "TenShillings-" & gblRichClientEnvironment & "-Widget-" & gblCodingEnvironment & ".exe prefs", "", 1)
+        Call ShellExecute(widgetPrefs.hWnd, "open", thisCommand, "TenShillings-" & gsRichClientEnvironment & "-Widget-" & gsCodingEnvironment & ".exe prefs", "", 1)
     Else
         'answer = MsgBox(thisCommand & " is missing", vbOKOnly + vbExclamation)
         answerMsg = thisCommand & " is missing"
-        answer = msgBoxA(answerMsg, vbOKOnly + vbExclamation, "Restart Error Notification", False)
+        ' answer =
+        msgBoxA answerMsg, vbOKOnly + vbExclamation, "Restart Error Notification", False
     End If
 
    On Error GoTo 0
@@ -2477,7 +2594,7 @@ Public Function InIDE() As Boolean
     ' .30 DAEB 03/03/2021 frmMain.frm replaced the inIDE function that used a variant to one without
     ' This will only be done if in the IDE
     Debug.Assert InDebugMode
-    If pvtDebugMode Then
+    If pbDebugMode Then
         InIDE = True
     End If
 
@@ -2500,7 +2617,7 @@ End Function
 Private Function InDebugMode() As Boolean
    On Error GoTo InDebugMode_Error
 
-    pvtDebugMode = True
+    pbDebugMode = True
     InDebugMode = True
 
    On Error GoTo 0
@@ -2607,8 +2724,10 @@ End Sub
 '             this avoids that scenario.
 '---------------------------------------------------------------------------------------
 '
-Public Function ArrayString(ParamArray tokens()) As String()
+Public Function ArrayString(ParamArray tokens()) As String() ' always byval
     On Error GoTo ArrayString_Error
+    
+    Dim Arr() As String
 
     ReDim Arr(UBound(tokens)) As String
     Dim I As Long
@@ -2624,52 +2743,6 @@ ArrayString_Error:
 
      MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure ArrayString of Module Module1"
 End Function
-
-
-
-
-' ----------------------------------------------------------------
-' Procedure Name: fDayOfWeek
-' Purpose: Returns the day of the week when given today's date
-' Procedure Kind: Function
-' Procedure Access: Public
-' Return Type: String
-' Author: beededea
-' Date: 17/06/2024
-' ----------------------------------------------------------------
-Public Function fDayOfWeek() As String
-    On Error GoTo fDayOfWeek_Error
-     Dim vb6DateTime As Date
-     
-     vb6DateTime = Date
-
-     Select Case DatePart("w", vb6DateTime)
-         Case vbSunday
-             fDayOfWeek = "sunday"
-         Case vbMonday
-             fDayOfWeek = "monday"
-         Case vbTuesday
-             fDayOfWeek = "tuesday"
-         Case vbWednesday
-             fDayOfWeek = "wednesday"
-         Case vbThursday
-             fDayOfWeek = "thursday"
-         Case vbFriday
-             fDayOfWeek = "friday"
-         Case vbSaturday
-             fDayOfWeek = "saturday"
-     End Select
-     
-    
-    On Error GoTo 0
-    Exit Function
-
-fDayOfWeek_Error:
-
-    MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure fDayOfWeek, line " & Erl & "."
-
-End Function
-
 
 
 
@@ -2711,46 +2784,4628 @@ End Sub
 
 
 
+
 '---------------------------------------------------------------------------------------
-' Procedure : gblWidgetSize
+' Procedure : saveRCFormCurrentSizeRatios
+' Author    : beededea
+' Date      : 01/10/2025
+' Purpose   : saves the current ratios for the RC form alone
+'---------------------------------------------------------------------------------------
+'
+Public Sub saveRCFormCurrentSizeRatios()
+    Dim resizeProportion As Double: resizeProportion = 0
+
+    On Error GoTo saveRCFormCurrentSizeRatios_Error
+
+    If LTrim$(gsMultiMonitorResize) = "2" Then
+        If gWidgetMonitorStruct.IsPrimary Then
+            gsWidgetPrimaryHeightRatio = CStr(TenShillingsWidget.Zoom)
+            sPutINISetting "Software\TenShillings", "widgetPrimaryHeightRatio", gsWidgetPrimaryHeightRatio, gsSettingsFile
+        Else
+            gsWidgetSecondaryHeightRatio = CStr(TenShillingsWidget.Zoom)
+            sPutINISetting "Software\TenShillings", "widgetSecondaryHeightRatio", gsWidgetSecondaryHeightRatio, gsSettingsFile
+        End If
+    End If
+
+    On Error GoTo 0
+    Exit Sub
+
+saveRCFormCurrentSizeRatios_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure saveRCFormCurrentSizeRatios of Form widgetPrefs"
+    
+End Sub
+
+'---------------------------------------------------------------------------------------
+' Procedure : savePrefsFormCurrentSize
+' Author    : beededea
+' Date      : 01/10/2025
+' Purpose   : saves the absolute sizes for the Prefs form
+'---------------------------------------------------------------------------------------
+'
+Public Sub savePrefsFormCurrentSize()
+    Dim resizeProportion As Double: resizeProportion = 0
+
+    On Error GoTo savePrefsFormCurrentSize_Error
+
+    If LTrim$(gsMultiMonitorResize) = "2" Then
+        ' now save the prefs form absolute sizes
+        If gPrefsMonitorStruct.IsPrimary = True Then
+            sPutINISetting "Software\TenShillings", "prefsPrimaryHeightTwips", gsPrefsPrimaryHeightTwips, gsSettingsFile
+        Else
+            sPutINISetting "Software\TenShillings", "prefsSecondaryHeightTwips", gsPrefsSecondaryHeightTwips, gsSettingsFile
+        End If
+    End If
+
+    On Error GoTo 0
+    Exit Sub
+
+savePrefsFormCurrentSize_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure savePrefsFormCurrentSize of Form widgetPrefs"
+    
+End Sub
+
+'---------------------------------------------------------------------------------------
+' Procedure : saveMainFormsCurrentSizeAndRatios
+' Author    : beededea
+' Date      : 01/10/2025
+' Purpose   : saves the current ratios for the RC form and the absolute sizes for the Prefs form
+'---------------------------------------------------------------------------------------
+'
+Public Sub saveMainFormsCurrentSizeAndRatios()
+
+    On Error GoTo saveMainFormsCurrentSizeAndRatios_Error
+
+    If LTrim$(gsMultiMonitorResize) = "2" Then
+    
+        '  saves the current ratios for the RC form alone
+        Call saveRCFormCurrentSizeRatios
+        
+        ' saves the absolute sizes for the Prefs form
+        Call savePrefsFormCurrentSize
+
+    End If
+
+    On Error GoTo 0
+    Exit Sub
+
+saveMainFormsCurrentSizeAndRatios_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure saveMainFormsCurrentSizeAndRatios of Form widgetPrefs"
+    
+End Sub
+
+
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWidgetSize
 ' Author    : beededea
 ' Date      : 06/09/2025
 ' Purpose   :
 '---------------------------------------------------------------------------------------
 '
-Public Property Get gblWidgetSize() As String
+Public Property Get gsWidgetSize() As String
 
-    On Error GoTo gblWidgetSize_Error
+    On Error GoTo gsWidgetSize_Error
 
-    gblWidgetSize = m_sgblWidgetSize
+    gsWidgetSize = m_sWidgetSize
 
     On Error GoTo 0
     Exit Property
 
-gblWidgetSize_Error:
+gsWidgetSize_Error:
 
-     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gblWidgetSize of Module Module1"
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWidgetSize of Module Module1"
 
 End Property
 
 '---------------------------------------------------------------------------------------
-' Procedure : gblWidgetSize
+' Procedure : gsWidgetSize
 ' Author    : beededea
 ' Date      : 06/09/2025
 ' Purpose   :
 '---------------------------------------------------------------------------------------
 '
-Public Property Let gblWidgetSize(ByVal sgblWidgetSize As String)
+Public Property Let gsWidgetSize(ByVal sgsWidgetSize As String)
 
-    On Error GoTo gblWidgetSize_Error
+    On Error GoTo gsWidgetSize_Error
 
-    m_sgblWidgetSize = sgblWidgetSize
+    m_sWidgetSize = sgsWidgetSize
 
     On Error GoTo 0
     Exit Property
 
-gblWidgetSize_Error:
+gsWidgetSize_Error:
 
-     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gblWidgetSize of Module Module1"
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWidgetSize of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsStartup
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsStartup() As String
+
+    On Error GoTo gsStartup_Error
+
+    gsStartup = m_sgsStartup
+
+    On Error GoTo 0
+    Exit Property
+
+gsStartup_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsStartup of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsStartup
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsStartup(ByVal sgsStartup As String)
+
+    On Error GoTo gsStartup_Error
+
+    m_sgsStartup = sgsStartup
+
+    On Error GoTo 0
+    Exit Property
+
+gsStartup_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsStartup of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWidgetFunctions
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsWidgetFunctions() As String
+
+    On Error GoTo gsWidgetFunctions_Error
+
+    gsWidgetFunctions = m_sgsWidgetFunctions
+
+    On Error GoTo 0
+    Exit Property
+
+gsWidgetFunctions_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWidgetFunctions of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWidgetFunctions
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsWidgetFunctions(ByVal sgsWidgetFunctions As String)
+
+    On Error GoTo gsWidgetFunctions_Error
+
+    m_sgsWidgetFunctions = sgsWidgetFunctions
+
+    On Error GoTo 0
+    Exit Property
+
+gsWidgetFunctions_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWidgetFunctions of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPointerAnimate
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsPointerAnimate() As String
+
+    On Error GoTo gsPointerAnimate_Error
+
+    gsPointerAnimate = m_sgsPointerAnimate
+
+    On Error GoTo 0
+    Exit Property
+
+gsPointerAnimate_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPointerAnimate of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPointerAnimate
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsPointerAnimate(ByVal sgsPointerAnimate As String)
+
+    On Error GoTo gsPointerAnimate_Error
+
+    m_sgsPointerAnimate = sgsPointerAnimate
+
+    On Error GoTo 0
+    Exit Property
+
+gsPointerAnimate_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPointerAnimate of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsMultiCoreEnable
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsMultiCoreEnable() As String
+
+    On Error GoTo gsMultiCoreEnable_Error
+
+    gsMultiCoreEnable = m_sgsMultiCoreEnable
+
+    On Error GoTo 0
+    Exit Property
+
+gsMultiCoreEnable_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsMultiCoreEnable of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsMultiCoreEnable
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsMultiCoreEnable(ByVal sgsMultiCoreEnable As String)
+
+    On Error GoTo gsMultiCoreEnable_Error
+
+    m_sgsMultiCoreEnable = sgsMultiCoreEnable
+
+    On Error GoTo 0
+    Exit Property
+
+gsMultiCoreEnable_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsMultiCoreEnable of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsSamplingInterval
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsSamplingInterval() As String
+
+    On Error GoTo gsSamplingInterval_Error
+
+    gsSamplingInterval = m_sgsSamplingInterval
+
+    On Error GoTo 0
+    Exit Property
+
+gsSamplingInterval_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsSamplingInterval of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsSamplingInterval
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsSamplingInterval(ByVal sgsSamplingInterval As String)
+
+    On Error GoTo gsSamplingInterval_Error
+
+    m_sgsSamplingInterval = sgsSamplingInterval
+
+    On Error GoTo 0
+    Exit Property
+
+gsSamplingInterval_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsSamplingInterval of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsSkewDegrees
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsSkewDegrees() As String
+
+    On Error GoTo gsSkewDegrees_Error
+
+    gsSkewDegrees = m_sgsSkewDegrees
+
+    On Error GoTo 0
+    Exit Property
+
+gsSkewDegrees_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsSkewDegrees of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsSkewDegrees
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsSkewDegrees(ByVal sgsSkewDegrees As String)
+
+    On Error GoTo gsSkewDegrees_Error
+
+    m_sgsSkewDegrees = sgsSkewDegrees
+
+    On Error GoTo 0
+    Exit Property
+
+gsSkewDegrees_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsSkewDegrees of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWidgetTooltips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsWidgetTooltips() As String
+
+    On Error GoTo gsWidgetTooltips_Error
+
+    gsWidgetTooltips = m_sgsWidgetTooltips
+
+    On Error GoTo 0
+    Exit Property
+
+gsWidgetTooltips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWidgetTooltips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWidgetTooltips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsWidgetTooltips(ByVal sgsWidgetTooltips As String)
+
+    On Error GoTo gsWidgetTooltips_Error
+
+    m_sgsWidgetTooltips = sgsWidgetTooltips
+
+    On Error GoTo 0
+    Exit Property
+
+gsWidgetTooltips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWidgetTooltips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPrefsTooltips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsPrefsTooltips() As String
+
+    On Error GoTo gsPrefsTooltips_Error
+
+    gsPrefsTooltips = m_sgsPrefsTooltips
+
+    On Error GoTo 0
+    Exit Property
+
+gsPrefsTooltips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPrefsTooltips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPrefsTooltips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsPrefsTooltips(ByVal sgsPrefsTooltips As String)
+
+    On Error GoTo gsPrefsTooltips_Error
+
+    m_sgsPrefsTooltips = sgsPrefsTooltips
+
+    On Error GoTo 0
+    Exit Property
+
+gsPrefsTooltips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPrefsTooltips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsShowTaskbar
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsShowTaskbar() As String
+
+    On Error GoTo gsShowTaskbar_Error
+
+    gsShowTaskbar = m_sgsShowTaskbar
+
+    On Error GoTo 0
+    Exit Property
+
+gsShowTaskbar_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsShowTaskbar of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsShowTaskbar
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsShowTaskbar(ByVal sgsShowTaskbar As String)
+
+    On Error GoTo gsShowTaskbar_Error
+
+    m_sgsShowTaskbar = sgsShowTaskbar
+
+    On Error GoTo 0
+    Exit Property
+
+gsShowTaskbar_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsShowTaskbar of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsShowHelp
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsShowHelp() As String
+
+    On Error GoTo gsShowHelp_Error
+
+    gsShowHelp = m_sgsShowHelp
+
+    On Error GoTo 0
+    Exit Property
+
+gsShowHelp_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsShowHelp of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsShowHelp
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsShowHelp(ByVal sgsShowHelp As String)
+
+    On Error GoTo gsShowHelp_Error
+
+    m_sgsShowHelp = sgsShowHelp
+
+    On Error GoTo 0
+    Exit Property
+
+gsShowHelp_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsShowHelp of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsDpiAwareness
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsDpiAwareness() As String
+
+    On Error GoTo gsDpiAwareness_Error
+
+    gsDpiAwareness = m_sgsDpiAwareness
+
+    On Error GoTo 0
+    Exit Property
+
+gsDpiAwareness_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsDpiAwareness of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsDpiAwareness
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsDpiAwareness(ByVal sgsDpiAwareness As String)
+
+    On Error GoTo gsDpiAwareness_Error
+
+    m_sgsDpiAwareness = sgsDpiAwareness
+
+    On Error GoTo 0
+    Exit Property
+
+gsDpiAwareness_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsDpiAwareness of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsScrollWheelDirection
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsScrollWheelDirection() As String
+
+    On Error GoTo gsScrollWheelDirection_Error
+
+    gsScrollWheelDirection = m_sgsScrollWheelDirection
+
+    On Error GoTo 0
+    Exit Property
+
+gsScrollWheelDirection_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsScrollWheelDirection of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsScrollWheelDirection
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsScrollWheelDirection(ByVal sgsScrollWheelDirection As String)
+
+    On Error GoTo gsScrollWheelDirection_Error
+
+    m_sgsScrollWheelDirection = sgsScrollWheelDirection
+
+    On Error GoTo 0
+    Exit Property
+
+gsScrollWheelDirection_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsScrollWheelDirection of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWidgetHighDpiXPos
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsWidgetHighDpiXPos() As String
+
+    On Error GoTo gsWidgetHighDpiXPos_Error
+
+    gsWidgetHighDpiXPos = m_sgsWidgetHighDpiXPos
+
+    On Error GoTo 0
+    Exit Property
+
+gsWidgetHighDpiXPos_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWidgetHighDpiXPos of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWidgetHighDpiXPos
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsWidgetHighDpiXPos(ByVal sgsWidgetHighDpiXPos As String)
+
+    On Error GoTo gsWidgetHighDpiXPos_Error
+
+    m_sgsWidgetHighDpiXPos = sgsWidgetHighDpiXPos
+
+    On Error GoTo 0
+    Exit Property
+
+gsWidgetHighDpiXPos_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWidgetHighDpiXPos of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWidgetHighDpiYPos
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsWidgetHighDpiYPos() As String
+
+    On Error GoTo gsWidgetHighDpiYPos_Error
+
+    gsWidgetHighDpiYPos = m_sgsWidgetHighDpiYPos
+
+    On Error GoTo 0
+    Exit Property
+
+gsWidgetHighDpiYPos_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWidgetHighDpiYPos of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWidgetHighDpiYPos
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsWidgetHighDpiYPos(ByVal sgsWidgetHighDpiYPos As String)
+
+    On Error GoTo gsWidgetHighDpiYPos_Error
+
+    m_sgsWidgetHighDpiYPos = sgsWidgetHighDpiYPos
+
+    On Error GoTo 0
+    Exit Property
+
+gsWidgetHighDpiYPos_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWidgetHighDpiYPos of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWidgetLowDpiXPos
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsWidgetLowDpiXPos() As String
+
+    On Error GoTo gsWidgetLowDpiXPos_Error
+
+    gsWidgetLowDpiXPos = m_sgsWidgetLowDpiXPos
+
+    On Error GoTo 0
+    Exit Property
+
+gsWidgetLowDpiXPos_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWidgetLowDpiXPos of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWidgetLowDpiXPos
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsWidgetLowDpiXPos(ByVal sgsWidgetLowDpiXPos As String)
+
+    On Error GoTo gsWidgetLowDpiXPos_Error
+
+    m_sgsWidgetLowDpiXPos = sgsWidgetLowDpiXPos
+
+    On Error GoTo 0
+    Exit Property
+
+gsWidgetLowDpiXPos_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWidgetLowDpiXPos of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWidgetLowDpiYPos
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsWidgetLowDpiYPos() As String
+
+    On Error GoTo gsWidgetLowDpiYPos_Error
+
+    gsWidgetLowDpiYPos = m_sgsWidgetLowDpiYPos
+
+    On Error GoTo 0
+    Exit Property
+
+gsWidgetLowDpiYPos_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWidgetLowDpiYPos of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWidgetLowDpiYPos
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsWidgetLowDpiYPos(ByVal sgsWidgetLowDpiYPos As String)
+
+    On Error GoTo gsWidgetLowDpiYPos_Error
+
+    m_sgsWidgetLowDpiYPos = sgsWidgetLowDpiYPos
+
+    On Error GoTo 0
+    Exit Property
+
+gsWidgetLowDpiYPos_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWidgetLowDpiYPos of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsClockFont
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsClockFont() As String
+
+    On Error GoTo gsClockFont_Error
+
+    gsClockFont = m_sgsClockFont
+
+    On Error GoTo 0
+    Exit Property
+
+gsClockFont_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsClockFont of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsClockFont
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsClockFont(ByVal sgsClockFont As String)
+
+    On Error GoTo gsClockFont_Error
+
+    m_sgsClockFont = sgsClockFont
+
+    On Error GoTo 0
+    Exit Property
+
+gsClockFont_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsClockFont of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWidgetFont
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsWidgetFont() As String
+
+    On Error GoTo gsWidgetFont_Error
+
+    gsWidgetFont = m_sgsWidgetFont
+
+    On Error GoTo 0
+    Exit Property
+
+gsWidgetFont_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWidgetFont of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWidgetFont
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsWidgetFont(ByVal sgsWidgetFont As String)
+
+    On Error GoTo gsWidgetFont_Error
+
+    m_sgsWidgetFont = sgsWidgetFont
+
+    On Error GoTo 0
+    Exit Property
+
+gsWidgetFont_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWidgetFont of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPrefsFont
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsPrefsFont() As String
+
+    On Error GoTo gsPrefsFont_Error
+
+    gsPrefsFont = m_sgsPrefsFont
+
+    On Error GoTo 0
+    Exit Property
+
+gsPrefsFont_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPrefsFont of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPrefsFont
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsPrefsFont(ByVal sgsPrefsFont As String)
+
+    On Error GoTo gsPrefsFont_Error
+
+    m_sgsPrefsFont = sgsPrefsFont
+
+    On Error GoTo 0
+    Exit Property
+
+gsPrefsFont_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPrefsFont of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPrefsFontSizeHighDPI
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsPrefsFontSizeHighDPI() As String
+
+    On Error GoTo gsPrefsFontSizeHighDPI_Error
+
+    gsPrefsFontSizeHighDPI = m_sgsPrefsFontSizeHighDPI
+
+    On Error GoTo 0
+    Exit Property
+
+gsPrefsFontSizeHighDPI_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPrefsFontSizeHighDPI of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPrefsFontSizeHighDPI
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsPrefsFontSizeHighDPI(ByVal sgsPrefsFontSizeHighDPI As String)
+
+    On Error GoTo gsPrefsFontSizeHighDPI_Error
+
+    m_sgsPrefsFontSizeHighDPI = sgsPrefsFontSizeHighDPI
+
+    On Error GoTo 0
+    Exit Property
+
+gsPrefsFontSizeHighDPI_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPrefsFontSizeHighDPI of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPrefsFontSizeLowDPI
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsPrefsFontSizeLowDPI() As String
+
+    On Error GoTo gsPrefsFontSizeLowDPI_Error
+
+    gsPrefsFontSizeLowDPI = m_sgsPrefsFontSizeLowDPI
+
+    On Error GoTo 0
+    Exit Property
+
+gsPrefsFontSizeLowDPI_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPrefsFontSizeLowDPI of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPrefsFontSizeLowDPI
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsPrefsFontSizeLowDPI(ByVal sgsPrefsFontSizeLowDPI As String)
+
+    On Error GoTo gsPrefsFontSizeLowDPI_Error
+
+    m_sgsPrefsFontSizeLowDPI = sgsPrefsFontSizeLowDPI
+
+    On Error GoTo 0
+    Exit Property
+
+gsPrefsFontSizeLowDPI_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPrefsFontSizeLowDPI of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPrefsFontItalics
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsPrefsFontItalics() As String
+
+    On Error GoTo gsPrefsFontItalics_Error
+
+    gsPrefsFontItalics = m_sgsPrefsFontItalics
+
+    On Error GoTo 0
+    Exit Property
+
+gsPrefsFontItalics_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPrefsFontItalics of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPrefsFontItalics
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsPrefsFontItalics(ByVal sgsPrefsFontItalics As String)
+
+    On Error GoTo gsPrefsFontItalics_Error
+
+    m_sgsPrefsFontItalics = sgsPrefsFontItalics
+
+    On Error GoTo 0
+    Exit Property
+
+gsPrefsFontItalics_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPrefsFontItalics of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPrefsFontColour
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsPrefsFontColour() As String
+
+    On Error GoTo gsPrefsFontColour_Error
+
+    gsPrefsFontColour = m_sgsPrefsFontColour
+
+    On Error GoTo 0
+    Exit Property
+
+gsPrefsFontColour_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPrefsFontColour of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPrefsFontColour
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsPrefsFontColour(ByVal sgsPrefsFontColour As String)
+
+    On Error GoTo gsPrefsFontColour_Error
+
+    m_sgsPrefsFontColour = sgsPrefsFontColour
+
+    On Error GoTo 0
+    Exit Property
+
+gsPrefsFontColour_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPrefsFontColour of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsDisplayScreenFont
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsDisplayScreenFont() As String
+
+    On Error GoTo gsDisplayScreenFont_Error
+
+    gsDisplayScreenFont = m_sgsDisplayScreenFont
+
+    On Error GoTo 0
+    Exit Property
+
+gsDisplayScreenFont_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsDisplayScreenFont of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsDisplayScreenFont
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsDisplayScreenFont(ByVal sgsDisplayScreenFont As String)
+
+    On Error GoTo gsDisplayScreenFont_Error
+
+    m_sgsDisplayScreenFont = sgsDisplayScreenFont
+
+    On Error GoTo 0
+    Exit Property
+
+gsDisplayScreenFont_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsDisplayScreenFont of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsDisplayScreenFontSize
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsDisplayScreenFontSize() As String
+
+    On Error GoTo gsDisplayScreenFontSize_Error
+
+    gsDisplayScreenFontSize = m_sgsDisplayScreenFontSize
+
+    On Error GoTo 0
+    Exit Property
+
+gsDisplayScreenFontSize_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsDisplayScreenFontSize of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsDisplayScreenFontSize
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsDisplayScreenFontSize(ByVal sgsDisplayScreenFontSize As String)
+
+    On Error GoTo gsDisplayScreenFontSize_Error
+
+    m_sgsDisplayScreenFontSize = sgsDisplayScreenFontSize
+
+    On Error GoTo 0
+    Exit Property
+
+gsDisplayScreenFontSize_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsDisplayScreenFontSize of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsDisplayScreenFontItalics
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsDisplayScreenFontItalics() As String
+
+    On Error GoTo gsDisplayScreenFontItalics_Error
+
+    gsDisplayScreenFontItalics = m_sgsDisplayScreenFontItalics
+
+    On Error GoTo 0
+    Exit Property
+
+gsDisplayScreenFontItalics_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsDisplayScreenFontItalics of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsDisplayScreenFontItalics
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsDisplayScreenFontItalics(ByVal sgsDisplayScreenFontItalics As String)
+
+    On Error GoTo gsDisplayScreenFontItalics_Error
+
+    m_sgsDisplayScreenFontItalics = sgsDisplayScreenFontItalics
+
+    On Error GoTo 0
+    Exit Property
+
+gsDisplayScreenFontItalics_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsDisplayScreenFontItalics of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsDisplayScreenFontColour
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsDisplayScreenFontColour() As String
+
+    On Error GoTo gsDisplayScreenFontColour_Error
+
+    gsDisplayScreenFontColour = m_sgsDisplayScreenFontColour
+
+    On Error GoTo 0
+    Exit Property
+
+gsDisplayScreenFontColour_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsDisplayScreenFontColour of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsDisplayScreenFontColour
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsDisplayScreenFontColour(ByVal sgsDisplayScreenFontColour As String)
+
+    On Error GoTo gsDisplayScreenFontColour_Error
+
+    m_sgsDisplayScreenFontColour = sgsDisplayScreenFontColour
+
+    On Error GoTo 0
+    Exit Property
+
+gsDisplayScreenFontColour_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsDisplayScreenFontColour of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsEnableSounds
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsEnableSounds() As String
+
+    On Error GoTo gsEnableSounds_Error
+
+    gsEnableSounds = m_sgsEnableSounds
+
+    On Error GoTo 0
+    Exit Property
+
+gsEnableSounds_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsEnableSounds of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsEnableSounds
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsEnableSounds(ByVal sgsEnableSounds As String)
+
+    On Error GoTo gsEnableSounds_Error
+
+    m_sgsEnableSounds = sgsEnableSounds
+
+    On Error GoTo 0
+    Exit Property
+
+gsEnableSounds_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsEnableSounds of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsAspectRatio
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsAspectRatio() As String
+
+    On Error GoTo gsAspectRatio_Error
+
+    gsAspectRatio = m_sgsAspectRatio
+
+    On Error GoTo 0
+    Exit Property
+
+gsAspectRatio_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsAspectRatio of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsAspectRatio
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsAspectRatio(ByVal sgsAspectRatio As String)
+
+    On Error GoTo gsAspectRatio_Error
+
+    m_sgsAspectRatio = sgsAspectRatio
+
+    On Error GoTo 0
+    Exit Property
+
+gsAspectRatio_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsAspectRatio of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsAspectHidden
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsAspectHidden() As String
+
+    On Error GoTo gsAspectHidden_Error
+
+    gsAspectHidden = m_sgsAspectHidden
+
+    On Error GoTo 0
+    Exit Property
+
+gsAspectHidden_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsAspectHidden of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsAspectHidden
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsAspectHidden(ByVal sgsAspectHidden As String)
+
+    On Error GoTo gsAspectHidden_Error
+
+    m_sgsAspectHidden = sgsAspectHidden
+
+    On Error GoTo 0
+    Exit Property
+
+gsAspectHidden_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsAspectHidden of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWidgetPosition
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsWidgetPosition() As String
+
+    On Error GoTo gsWidgetPosition_Error
+
+    gsWidgetPosition = m_sgsWidgetPosition
+
+    On Error GoTo 0
+    Exit Property
+
+gsWidgetPosition_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWidgetPosition of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWidgetPosition
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsWidgetPosition(ByVal sgsWidgetPosition As String)
+
+    On Error GoTo gsWidgetPosition_Error
+
+    m_sgsWidgetPosition = sgsWidgetPosition
+
+    On Error GoTo 0
+    Exit Property
+
+gsWidgetPosition_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWidgetPosition of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWidgetLandscape
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsWidgetLandscape() As String
+
+    On Error GoTo gsWidgetLandscape_Error
+
+    gsWidgetLandscape = m_sgsWidgetLandscape
+
+    On Error GoTo 0
+    Exit Property
+
+gsWidgetLandscape_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWidgetLandscape of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWidgetLandscape
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsWidgetLandscape(ByVal sgsWidgetLandscape As String)
+
+    On Error GoTo gsWidgetLandscape_Error
+
+    m_sgsWidgetLandscape = sgsWidgetLandscape
+
+    On Error GoTo 0
+    Exit Property
+
+gsWidgetLandscape_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWidgetLandscape of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWidgetPortrait
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsWidgetPortrait() As String
+
+    On Error GoTo gsWidgetPortrait_Error
+
+    gsWidgetPortrait = m_sgsWidgetPortrait
+
+    On Error GoTo 0
+    Exit Property
+
+gsWidgetPortrait_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWidgetPortrait of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWidgetPortrait
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsWidgetPortrait(ByVal sgsWidgetPortrait As String)
+
+    On Error GoTo gsWidgetPortrait_Error
+
+    m_sgsWidgetPortrait = sgsWidgetPortrait
+
+    On Error GoTo 0
+    Exit Property
+
+gsWidgetPortrait_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWidgetPortrait of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsLandscapeFormHoffset
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsLandscapeFormHoffset() As String
+
+    On Error GoTo gsLandscapeFormHoffset_Error
+
+    gsLandscapeFormHoffset = m_sgsLandscapeFormHoffset
+
+    On Error GoTo 0
+    Exit Property
+
+gsLandscapeFormHoffset_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsLandscapeFormHoffset of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsLandscapeFormHoffset
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsLandscapeFormHoffset(ByVal sgsLandscapeFormHoffset As String)
+
+    On Error GoTo gsLandscapeFormHoffset_Error
+
+    m_sgsLandscapeFormHoffset = sgsLandscapeFormHoffset
+
+    On Error GoTo 0
+    Exit Property
+
+gsLandscapeFormHoffset_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsLandscapeFormHoffset of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsLandscapeFormVoffset
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsLandscapeFormVoffset() As String
+
+    On Error GoTo gsLandscapeFormVoffset_Error
+
+    gsLandscapeFormVoffset = m_sgsLandscapeFormVoffset
+
+    On Error GoTo 0
+    Exit Property
+
+gsLandscapeFormVoffset_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsLandscapeFormVoffset of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsLandscapeFormVoffset
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsLandscapeFormVoffset(ByVal sgsLandscapeFormVoffset As String)
+
+    On Error GoTo gsLandscapeFormVoffset_Error
+
+    m_sgsLandscapeFormVoffset = sgsLandscapeFormVoffset
+
+    On Error GoTo 0
+    Exit Property
+
+gsLandscapeFormVoffset_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsLandscapeFormVoffset of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPortraitHoffset
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsPortraitHoffset() As String
+
+    On Error GoTo gsPortraitHoffset_Error
+
+    gsPortraitHoffset = m_sgsPortraitHoffset
+
+    On Error GoTo 0
+    Exit Property
+
+gsPortraitHoffset_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPortraitHoffset of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPortraitHoffset
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsPortraitHoffset(ByVal sgsPortraitHoffset As String)
+
+    On Error GoTo gsPortraitHoffset_Error
+
+    m_sgsPortraitHoffset = sgsPortraitHoffset
+
+    On Error GoTo 0
+    Exit Property
+
+gsPortraitHoffset_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPortraitHoffset of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPortraitYoffset
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsPortraitYoffset() As String
+
+    On Error GoTo gsPortraitYoffset_Error
+
+    gsPortraitYoffset = m_sgsPortraitYoffset
+
+    On Error GoTo 0
+    Exit Property
+
+gsPortraitYoffset_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPortraitYoffset of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPortraitYoffset
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsPortraitYoffset(ByVal sgsPortraitYoffset As String)
+
+    On Error GoTo gsPortraitYoffset_Error
+
+    m_sgsPortraitYoffset = sgsPortraitYoffset
+
+    On Error GoTo 0
+    Exit Property
+
+gsPortraitYoffset_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPortraitYoffset of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsVLocationPercPrefValue
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsVLocationPercPrefValue() As String
+
+    On Error GoTo gsVLocationPercPrefValue_Error
+
+    gsVLocationPercPrefValue = m_sgsVLocationPercPrefValue
+
+    On Error GoTo 0
+    Exit Property
+
+gsVLocationPercPrefValue_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsVLocationPercPrefValue of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsVLocationPercPrefValue
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsVLocationPercPrefValue(ByVal sgsVLocationPercPrefValue As String)
+
+    On Error GoTo gsVLocationPercPrefValue_Error
+
+    m_sgsVLocationPercPrefValue = sgsVLocationPercPrefValue
+
+    On Error GoTo 0
+    Exit Property
+
+gsVLocationPercPrefValue_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsVLocationPercPrefValue of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsHLocationPercPrefValue
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsHLocationPercPrefValue() As String
+
+    On Error GoTo gsHLocationPercPrefValue_Error
+
+    gsHLocationPercPrefValue = m_sgsHLocationPercPrefValue
+
+    On Error GoTo 0
+    Exit Property
+
+gsHLocationPercPrefValue_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsHLocationPercPrefValue of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsHLocationPercPrefValue
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsHLocationPercPrefValue(ByVal sgsHLocationPercPrefValue As String)
+
+    On Error GoTo gsHLocationPercPrefValue_Error
+
+    m_sgsHLocationPercPrefValue = sgsHLocationPercPrefValue
+
+    On Error GoTo 0
+    Exit Property
+
+gsHLocationPercPrefValue_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsHLocationPercPrefValue of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsDebug
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsDebug() As String
+
+    On Error GoTo gsDebug_Error
+
+    gsDebug = m_sgsDebug
+
+    On Error GoTo 0
+    Exit Property
+
+gsDebug_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsDebug of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsDebug
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsDebug(ByVal sgsDebug As String)
+
+    On Error GoTo gsDebug_Error
+
+    m_sgsDebug = sgsDebug
+
+    On Error GoTo 0
+    Exit Property
+
+gsDebug_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsDebug of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsDblClickCommand
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsDblClickCommand() As String
+
+    On Error GoTo gsDblClickCommand_Error
+
+    gsDblClickCommand = m_sgsDblClickCommand
+
+    On Error GoTo 0
+    Exit Property
+
+gsDblClickCommand_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsDblClickCommand of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsDblClickCommand
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsDblClickCommand(ByVal sgsDblClickCommand As String)
+
+    On Error GoTo gsDblClickCommand_Error
+
+    m_sgsDblClickCommand = sgsDblClickCommand
+
+    On Error GoTo 0
+    Exit Property
+
+gsDblClickCommand_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsDblClickCommand of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsOpenFile
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsOpenFile() As String
+
+    On Error GoTo gsOpenFile_Error
+
+    gsOpenFile = m_sgsOpenFile
+
+    On Error GoTo 0
+    Exit Property
+
+gsOpenFile_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsOpenFile of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsOpenFile
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsOpenFile(ByVal sgsOpenFile As String)
+
+    On Error GoTo gsOpenFile_Error
+
+    m_sgsOpenFile = sgsOpenFile
+
+    On Error GoTo 0
+    Exit Property
+
+gsOpenFile_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsOpenFile of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsDefaultVB6Editor
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsDefaultVB6Editor() As String
+
+    On Error GoTo gsDefaultVB6Editor_Error
+
+    gsDefaultVB6Editor = m_sgsDefaultVB6Editor
+
+    On Error GoTo 0
+    Exit Property
+
+gsDefaultVB6Editor_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsDefaultVB6Editor of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsDefaultVB6Editor
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsDefaultVB6Editor(ByVal sgsDefaultVB6Editor As String)
+
+    On Error GoTo gsDefaultVB6Editor_Error
+
+    m_sgsDefaultVB6Editor = sgsDefaultVB6Editor
+
+    On Error GoTo 0
+    Exit Property
+
+gsDefaultVB6Editor_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsDefaultVB6Editor of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsDefaultTBEditor
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsDefaultTBEditor() As String
+
+    On Error GoTo gsDefaultTBEditor_Error
+
+    gsDefaultTBEditor = m_sgsDefaultTBEditor
+
+    On Error GoTo 0
+    Exit Property
+
+gsDefaultTBEditor_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsDefaultTBEditor of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsDefaultTBEditor
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsDefaultTBEditor(ByVal sgsDefaultTBEditor As String)
+
+    On Error GoTo gsDefaultTBEditor_Error
+
+    m_sgsDefaultTBEditor = sgsDefaultTBEditor
+
+    On Error GoTo 0
+    Exit Property
+
+gsDefaultTBEditor_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsDefaultTBEditor of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsCodingEnvironment
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsCodingEnvironment() As String
+
+    On Error GoTo gsCodingEnvironment_Error
+
+    gsCodingEnvironment = m_sgsCodingEnvironment
+
+    On Error GoTo 0
+    Exit Property
+
+gsCodingEnvironment_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsCodingEnvironment of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsCodingEnvironment
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsCodingEnvironment(ByVal sgsCodingEnvironment As String)
+
+    On Error GoTo gsCodingEnvironment_Error
+
+    m_sgsCodingEnvironment = sgsCodingEnvironment
+
+    On Error GoTo 0
+    Exit Property
+
+gsCodingEnvironment_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsCodingEnvironment of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsRichClientEnvironment
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsRichClientEnvironment() As String
+
+    On Error GoTo gsRichClientEnvironment_Error
+
+    gsRichClientEnvironment = m_sgsRichClientEnvironment
+
+    On Error GoTo 0
+    Exit Property
+
+gsRichClientEnvironment_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsRichClientEnvironment of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsRichClientEnvironment
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsRichClientEnvironment(ByVal sgsRichClientEnvironment As String)
+
+    On Error GoTo gsRichClientEnvironment_Error
+
+    m_sgsRichClientEnvironment = sgsRichClientEnvironment
+
+    On Error GoTo 0
+    Exit Property
+
+gsRichClientEnvironment_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsRichClientEnvironment of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsFormVisible
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsFormVisible() As String
+
+    On Error GoTo gsFormVisible_Error
+
+    gsFormVisible = m_sgsFormVisible
+
+    On Error GoTo 0
+    Exit Property
+
+gsFormVisible_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsFormVisible of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsFormVisible
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsFormVisible(ByVal sgsFormVisible As String)
+
+    On Error GoTo gsFormVisible_Error
+
+    m_sgsFormVisible = sgsFormVisible
+
+    On Error GoTo 0
+    Exit Property
+
+gsFormVisible_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsFormVisible of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : giMinutesToHide
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get giMinutesToHide() As Integer
+
+    On Error GoTo giMinutesToHide_Error
+
+    giMinutesToHide = m_igiMinutesToHide
+
+    On Error GoTo 0
+    Exit Property
+
+giMinutesToHide_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure giMinutesToHide of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : giMinutesToHide
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let giMinutesToHide(ByVal igiMinutesToHide As Integer)
+
+    On Error GoTo giMinutesToHide_Error
+
+    m_igiMinutesToHide = igiMinutesToHide
+
+    On Error GoTo 0
+    Exit Property
+
+giMinutesToHide_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure giMinutesToHide of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gbWindowLevelWasChanged
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gbWindowLevelWasChanged() As Boolean
+
+    On Error GoTo gbWindowLevelWasChanged_Error
+
+    gbWindowLevelWasChanged = m_bgbWindowLevelWasChanged
+
+    On Error GoTo 0
+    Exit Property
+
+gbWindowLevelWasChanged_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gbWindowLevelWasChanged of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gbWindowLevelWasChanged
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gbWindowLevelWasChanged(ByVal bgbWindowLevelWasChanged As Boolean)
+
+    On Error GoTo gbWindowLevelWasChanged_Error
+
+    m_bgbWindowLevelWasChanged = bgbWindowLevelWasChanged
+
+    On Error GoTo 0
+    Exit Property
+
+gbWindowLevelWasChanged_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gbWindowLevelWasChanged of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWindowLevel
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsWindowLevel() As String
+
+    On Error GoTo gsWindowLevel_Error
+
+    gsWindowLevel = m_sgsWindowLevel
+
+    On Error GoTo 0
+    Exit Property
+
+gsWindowLevel_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWindowLevel of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWindowLevel
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsWindowLevel(ByVal sgsWindowLevel As String)
+
+    On Error GoTo gsWindowLevel_Error
+
+    m_sgsWindowLevel = sgsWindowLevel
+
+    On Error GoTo 0
+    Exit Property
+
+gsWindowLevel_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWindowLevel of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPreventDragging
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsPreventDragging() As String
+
+    On Error GoTo gsPreventDragging_Error
+
+    gsPreventDragging = m_sgsPreventDragging
+
+    On Error GoTo 0
+    Exit Property
+
+gsPreventDragging_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPreventDragging of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPreventDragging
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsPreventDragging(ByVal sgsPreventDragging As String)
+
+    On Error GoTo gsPreventDragging_Error
+
+    m_sgsPreventDragging = sgsPreventDragging
+
+    On Error GoTo 0
+    Exit Property
+
+gsPreventDragging_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPreventDragging of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsOpacity
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsOpacity() As String
+
+    On Error GoTo gsOpacity_Error
+
+    gsOpacity = m_sgsOpacity
+
+    On Error GoTo 0
+    Exit Property
+
+gsOpacity_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsOpacity of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsOpacity
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsOpacity(ByVal sgsOpacity As String)
+
+    On Error GoTo gsOpacity_Error
+
+    m_sgsOpacity = sgsOpacity
+
+    On Error GoTo 0
+    Exit Property
+
+gsOpacity_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsOpacity of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWidgetHidden
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsWidgetHidden() As String
+
+    On Error GoTo gsWidgetHidden_Error
+
+    gsWidgetHidden = m_sgsWidgetHidden
+
+    On Error GoTo 0
+    Exit Property
+
+gsWidgetHidden_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWidgetHidden of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWidgetHidden
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsWidgetHidden(ByVal sgsWidgetHidden As String)
+
+    On Error GoTo gsWidgetHidden_Error
+
+    m_sgsWidgetHidden = sgsWidgetHidden
+
+    On Error GoTo 0
+    Exit Property
+
+gsWidgetHidden_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWidgetHidden of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsHidingTime
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsHidingTime() As String
+
+    On Error GoTo gsHidingTime_Error
+
+    gsHidingTime = m_sgsHidingTime
+
+    On Error GoTo 0
+    Exit Property
+
+gsHidingTime_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsHidingTime of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsHidingTime
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsHidingTime(ByVal sgsHidingTime As String)
+
+    On Error GoTo gsHidingTime_Error
+
+    m_sgsHidingTime = sgsHidingTime
+
+    On Error GoTo 0
+    Exit Property
+
+gsHidingTime_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsHidingTime of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsIgnoreMouse
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsIgnoreMouse() As String
+
+    On Error GoTo gsIgnoreMouse_Error
+
+    gsIgnoreMouse = m_sgsIgnoreMouse
+
+    On Error GoTo 0
+    Exit Property
+
+gsIgnoreMouse_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsIgnoreMouse of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsIgnoreMouse
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsIgnoreMouse(ByVal sgsIgnoreMouse As String)
+
+    On Error GoTo gsIgnoreMouse_Error
+
+    m_sgsIgnoreMouse = sgsIgnoreMouse
+
+    On Error GoTo 0
+    Exit Property
+
+gsIgnoreMouse_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsIgnoreMouse of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gbMenuOccurred
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gbMenuOccurred() As Boolean
+
+    On Error GoTo gbMenuOccurred_Error
+
+    gbMenuOccurred = m_bgbMenuOccurred
+
+    On Error GoTo 0
+    Exit Property
+
+gbMenuOccurred_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gbMenuOccurred of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gbMenuOccurred
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gbMenuOccurred(ByVal bgbMenuOccurred As Boolean)
+
+    On Error GoTo gbMenuOccurred_Error
+
+    m_bgbMenuOccurred = bgbMenuOccurred
+
+    On Error GoTo 0
+    Exit Property
+
+gbMenuOccurred_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gbMenuOccurred of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsFirstTimeRun
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsFirstTimeRun() As String
+
+    On Error GoTo gsFirstTimeRun_Error
+
+    gsFirstTimeRun = m_sgsFirstTimeRun
+
+    On Error GoTo 0
+    Exit Property
+
+gsFirstTimeRun_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsFirstTimeRun of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsFirstTimeRun
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsFirstTimeRun(ByVal sgsFirstTimeRun As String)
+
+    On Error GoTo gsFirstTimeRun_Error
+
+    m_sgsFirstTimeRun = sgsFirstTimeRun
+
+    On Error GoTo 0
+    Exit Property
+
+gsFirstTimeRun_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsFirstTimeRun of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsMultiMonitorResize
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsMultiMonitorResize() As String
+
+    On Error GoTo gsMultiMonitorResize_Error
+
+    gsMultiMonitorResize = m_sgsMultiMonitorResize
+
+    On Error GoTo 0
+    Exit Property
+
+gsMultiMonitorResize_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsMultiMonitorResize of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsMultiMonitorResize
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsMultiMonitorResize(ByVal sgsMultiMonitorResize As String)
+
+    On Error GoTo gsMultiMonitorResize_Error
+
+    m_sgsMultiMonitorResize = sgsMultiMonitorResize
+
+    On Error GoTo 0
+    Exit Property
+
+gsMultiMonitorResize_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsMultiMonitorResize of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glPhysicalScreenWidthTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get glPhysicalScreenWidthTwips() As Long
+
+    On Error GoTo glPhysicalScreenWidthTwips_Error
+
+    glPhysicalScreenWidthTwips = m_lglPhysicalScreenWidthTwips
+
+    On Error GoTo 0
+    Exit Property
+
+glPhysicalScreenWidthTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glPhysicalScreenWidthTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glPhysicalScreenWidthTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let glPhysicalScreenWidthTwips(ByVal lglPhysicalScreenWidthTwips As Long)
+
+    On Error GoTo glPhysicalScreenWidthTwips_Error
+
+    m_lglPhysicalScreenWidthTwips = lglPhysicalScreenWidthTwips
+
+    On Error GoTo 0
+    Exit Property
+
+glPhysicalScreenWidthTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glPhysicalScreenWidthTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glPhysicalScreenHeightTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get glPhysicalScreenHeightTwips() As Long
+
+    On Error GoTo glPhysicalScreenHeightTwips_Error
+
+    glPhysicalScreenHeightTwips = m_lglPhysicalScreenHeightTwips
+
+    On Error GoTo 0
+    Exit Property
+
+glPhysicalScreenHeightTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glPhysicalScreenHeightTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glPhysicalScreenHeightTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let glPhysicalScreenHeightTwips(ByVal lglPhysicalScreenHeightTwips As Long)
+
+    On Error GoTo glPhysicalScreenHeightTwips_Error
+
+    m_lglPhysicalScreenHeightTwips = lglPhysicalScreenHeightTwips
+
+    On Error GoTo 0
+    Exit Property
+
+glPhysicalScreenHeightTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glPhysicalScreenHeightTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glPhysicalScreenHeightPixels
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get glPhysicalScreenHeightPixels() As Long
+
+    On Error GoTo glPhysicalScreenHeightPixels_Error
+
+    glPhysicalScreenHeightPixels = m_lglPhysicalScreenHeightPixels
+
+    On Error GoTo 0
+    Exit Property
+
+glPhysicalScreenHeightPixels_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glPhysicalScreenHeightPixels of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glPhysicalScreenHeightPixels
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let glPhysicalScreenHeightPixels(ByVal lglPhysicalScreenHeightPixels As Long)
+
+    On Error GoTo glPhysicalScreenHeightPixels_Error
+
+    m_lglPhysicalScreenHeightPixels = lglPhysicalScreenHeightPixels
+
+    On Error GoTo 0
+    Exit Property
+
+glPhysicalScreenHeightPixels_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glPhysicalScreenHeightPixels of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glPhysicalScreenWidthPixels
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get glPhysicalScreenWidthPixels() As Long
+
+    On Error GoTo glPhysicalScreenWidthPixels_Error
+
+    glPhysicalScreenWidthPixels = m_lglPhysicalScreenWidthPixels
+
+    On Error GoTo 0
+    Exit Property
+
+glPhysicalScreenWidthPixels_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glPhysicalScreenWidthPixels of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glPhysicalScreenWidthPixels
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let glPhysicalScreenWidthPixels(ByVal lglPhysicalScreenWidthPixels As Long)
+
+    On Error GoTo glPhysicalScreenWidthPixels_Error
+
+    m_lglPhysicalScreenWidthPixels = lglPhysicalScreenWidthPixels
+
+    On Error GoTo 0
+    Exit Property
+
+glPhysicalScreenWidthPixels_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glPhysicalScreenWidthPixels of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glOldPhysicalScreenHeightPixels
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get glOldPhysicalScreenHeightPixels() As Long
+
+    On Error GoTo glOldPhysicalScreenHeightPixels_Error
+
+    glOldPhysicalScreenHeightPixels = m_lglOldPhysicalScreenHeightPixels
+
+    On Error GoTo 0
+    Exit Property
+
+glOldPhysicalScreenHeightPixels_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glOldPhysicalScreenHeightPixels of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glOldPhysicalScreenHeightPixels
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let glOldPhysicalScreenHeightPixels(ByVal lglOldPhysicalScreenHeightPixels As Long)
+
+    On Error GoTo glOldPhysicalScreenHeightPixels_Error
+
+    m_lglOldPhysicalScreenHeightPixels = lglOldPhysicalScreenHeightPixels
+
+    On Error GoTo 0
+    Exit Property
+
+glOldPhysicalScreenHeightPixels_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glOldPhysicalScreenHeightPixels of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glOldPhysicalScreenWidthPixels
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get glOldPhysicalScreenWidthPixels() As Long
+
+    On Error GoTo glOldPhysicalScreenWidthPixels_Error
+
+    glOldPhysicalScreenWidthPixels = m_lglOldPhysicalScreenWidthPixels
+
+    On Error GoTo 0
+    Exit Property
+
+glOldPhysicalScreenWidthPixels_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glOldPhysicalScreenWidthPixels of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glOldPhysicalScreenWidthPixels
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let glOldPhysicalScreenWidthPixels(ByVal lglOldPhysicalScreenWidthPixels As Long)
+
+    On Error GoTo glOldPhysicalScreenWidthPixels_Error
+
+    m_lglOldPhysicalScreenWidthPixels = lglOldPhysicalScreenWidthPixels
+
+    On Error GoTo 0
+    Exit Property
+
+glOldPhysicalScreenWidthPixels_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glOldPhysicalScreenWidthPixels of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glVirtualScreenHeightPixels
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get glVirtualScreenHeightPixels() As Long
+
+    On Error GoTo glVirtualScreenHeightPixels_Error
+
+    glVirtualScreenHeightPixels = m_lglVirtualScreenHeightPixels
+
+    On Error GoTo 0
+    Exit Property
+
+glVirtualScreenHeightPixels_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glVirtualScreenHeightPixels of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glVirtualScreenHeightPixels
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let glVirtualScreenHeightPixels(ByVal lglVirtualScreenHeightPixels As Long)
+
+    On Error GoTo glVirtualScreenHeightPixels_Error
+
+    m_lglVirtualScreenHeightPixels = lglVirtualScreenHeightPixels
+
+    On Error GoTo 0
+    Exit Property
+
+glVirtualScreenHeightPixels_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glVirtualScreenHeightPixels of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glVirtualScreenWidthPixels
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get glVirtualScreenWidthPixels() As Long
+
+    On Error GoTo glVirtualScreenWidthPixels_Error
+
+    glVirtualScreenWidthPixels = m_lglVirtualScreenWidthPixels
+
+    On Error GoTo 0
+    Exit Property
+
+glVirtualScreenWidthPixels_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glVirtualScreenWidthPixels of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glVirtualScreenWidthPixels
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let glVirtualScreenWidthPixels(ByVal lglVirtualScreenWidthPixels As Long)
+
+    On Error GoTo glVirtualScreenWidthPixels_Error
+
+    m_lglVirtualScreenWidthPixels = lglVirtualScreenWidthPixels
+
+    On Error GoTo 0
+    Exit Property
+
+glVirtualScreenWidthPixels_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glVirtualScreenWidthPixels of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glVirtualScreenHeightTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get glVirtualScreenHeightTwips() As Long
+
+    On Error GoTo glVirtualScreenHeightTwips_Error
+
+    glVirtualScreenHeightTwips = m_lglVirtualScreenHeightTwips
+
+    On Error GoTo 0
+    Exit Property
+
+glVirtualScreenHeightTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glVirtualScreenHeightTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glVirtualScreenHeightTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let glVirtualScreenHeightTwips(ByVal lglVirtualScreenHeightTwips As Long)
+
+    On Error GoTo glVirtualScreenHeightTwips_Error
+
+    m_lglVirtualScreenHeightTwips = lglVirtualScreenHeightTwips
+
+    On Error GoTo 0
+    Exit Property
+
+glVirtualScreenHeightTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glVirtualScreenHeightTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glVirtualScreenWidthTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get glVirtualScreenWidthTwips() As Long
+
+    On Error GoTo glVirtualScreenWidthTwips_Error
+
+    glVirtualScreenWidthTwips = m_lglVirtualScreenWidthTwips
+
+    On Error GoTo 0
+    Exit Property
+
+glVirtualScreenWidthTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glVirtualScreenWidthTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glVirtualScreenWidthTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let glVirtualScreenWidthTwips(ByVal lglVirtualScreenWidthTwips As Long)
+
+    On Error GoTo glVirtualScreenWidthTwips_Error
+
+    m_lglVirtualScreenWidthTwips = lglVirtualScreenWidthTwips
+
+    On Error GoTo 0
+    Exit Property
+
+glVirtualScreenWidthTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glVirtualScreenWidthTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glWidgetPrefsOldHeightTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get glWidgetPrefsOldHeightTwips() As Long
+
+    On Error GoTo glWidgetPrefsOldHeightTwips_Error
+
+    glWidgetPrefsOldHeightTwips = m_lglWidgetPrefsOldHeightTwips
+
+    On Error GoTo 0
+    Exit Property
+
+glWidgetPrefsOldHeightTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glWidgetPrefsOldHeightTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glWidgetPrefsOldHeightTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let glWidgetPrefsOldHeightTwips(ByVal lglWidgetPrefsOldHeightTwips As Long)
+
+    On Error GoTo glWidgetPrefsOldHeightTwips_Error
+
+    m_lglWidgetPrefsOldHeightTwips = lglWidgetPrefsOldHeightTwips
+
+    On Error GoTo 0
+    Exit Property
+
+glWidgetPrefsOldHeightTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glWidgetPrefsOldHeightTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glWidgetPrefsOldWidthTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get glWidgetPrefsOldWidthTwips() As Long
+
+    On Error GoTo glWidgetPrefsOldWidthTwips_Error
+
+    glWidgetPrefsOldWidthTwips = m_lglWidgetPrefsOldWidthTwips
+
+    On Error GoTo 0
+    Exit Property
+
+glWidgetPrefsOldWidthTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glWidgetPrefsOldWidthTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glWidgetPrefsOldWidthTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let glWidgetPrefsOldWidthTwips(ByVal lglWidgetPrefsOldWidthTwips As Long)
+
+    On Error GoTo glWidgetPrefsOldWidthTwips_Error
+
+    m_lglWidgetPrefsOldWidthTwips = lglWidgetPrefsOldWidthTwips
+
+    On Error GoTo 0
+    Exit Property
+
+glWidgetPrefsOldWidthTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glWidgetPrefsOldWidthTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPrefsHighDpiXPosTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsPrefsHighDpiXPosTwips() As String
+
+    On Error GoTo gsPrefsHighDpiXPosTwips_Error
+
+    gsPrefsHighDpiXPosTwips = m_sgsPrefsHighDpiXPosTwips
+
+    On Error GoTo 0
+    Exit Property
+
+gsPrefsHighDpiXPosTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPrefsHighDpiXPosTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPrefsHighDpiXPosTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsPrefsHighDpiXPosTwips(ByVal sgsPrefsHighDpiXPosTwips As String)
+
+    On Error GoTo gsPrefsHighDpiXPosTwips_Error
+
+    m_sgsPrefsHighDpiXPosTwips = sgsPrefsHighDpiXPosTwips
+
+    On Error GoTo 0
+    Exit Property
+
+gsPrefsHighDpiXPosTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPrefsHighDpiXPosTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPrefsHighDpiYPosTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsPrefsHighDpiYPosTwips() As String
+
+    On Error GoTo gsPrefsHighDpiYPosTwips_Error
+
+    gsPrefsHighDpiYPosTwips = m_sgsPrefsHighDpiYPosTwips
+
+    On Error GoTo 0
+    Exit Property
+
+gsPrefsHighDpiYPosTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPrefsHighDpiYPosTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPrefsHighDpiYPosTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsPrefsHighDpiYPosTwips(ByVal sgsPrefsHighDpiYPosTwips As String)
+
+    On Error GoTo gsPrefsHighDpiYPosTwips_Error
+
+    m_sgsPrefsHighDpiYPosTwips = sgsPrefsHighDpiYPosTwips
+
+    On Error GoTo 0
+    Exit Property
+
+gsPrefsHighDpiYPosTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPrefsHighDpiYPosTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPrefsLowDpiXPosTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsPrefsLowDpiXPosTwips() As String
+
+    On Error GoTo gsPrefsLowDpiXPosTwips_Error
+
+    gsPrefsLowDpiXPosTwips = m_sgsPrefsLowDpiXPosTwips
+
+    On Error GoTo 0
+    Exit Property
+
+gsPrefsLowDpiXPosTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPrefsLowDpiXPosTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPrefsLowDpiXPosTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsPrefsLowDpiXPosTwips(ByVal sgsPrefsLowDpiXPosTwips As String)
+
+    On Error GoTo gsPrefsLowDpiXPosTwips_Error
+
+    m_sgsPrefsLowDpiXPosTwips = sgsPrefsLowDpiXPosTwips
+
+    On Error GoTo 0
+    Exit Property
+
+gsPrefsLowDpiXPosTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPrefsLowDpiXPosTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPrefsLowDpiYPosTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsPrefsLowDpiYPosTwips() As String
+
+    On Error GoTo gsPrefsLowDpiYPosTwips_Error
+
+    gsPrefsLowDpiYPosTwips = m_sgsPrefsLowDpiYPosTwips
+
+    On Error GoTo 0
+    Exit Property
+
+gsPrefsLowDpiYPosTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPrefsLowDpiYPosTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPrefsLowDpiYPosTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsPrefsLowDpiYPosTwips(ByVal sgsPrefsLowDpiYPosTwips As String)
+
+    On Error GoTo gsPrefsLowDpiYPosTwips_Error
+
+    m_sgsPrefsLowDpiYPosTwips = sgsPrefsLowDpiYPosTwips
+
+    On Error GoTo 0
+    Exit Property
+
+gsPrefsLowDpiYPosTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPrefsLowDpiYPosTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPrefsPrimaryHeightTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsPrefsPrimaryHeightTwips() As String
+
+    On Error GoTo gsPrefsPrimaryHeightTwips_Error
+
+    gsPrefsPrimaryHeightTwips = m_sgsPrefsPrimaryHeightTwips
+
+    On Error GoTo 0
+    Exit Property
+
+gsPrefsPrimaryHeightTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPrefsPrimaryHeightTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPrefsPrimaryHeightTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsPrefsPrimaryHeightTwips(ByVal sgsPrefsPrimaryHeightTwips As String)
+
+    On Error GoTo gsPrefsPrimaryHeightTwips_Error
+
+    m_sgsPrefsPrimaryHeightTwips = sgsPrefsPrimaryHeightTwips
+
+    On Error GoTo 0
+    Exit Property
+
+gsPrefsPrimaryHeightTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPrefsPrimaryHeightTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPrefsSecondaryHeightTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsPrefsSecondaryHeightTwips() As String
+
+    On Error GoTo gsPrefsSecondaryHeightTwips_Error
+
+    gsPrefsSecondaryHeightTwips = m_sgsPrefsSecondaryHeightTwips
+
+    On Error GoTo 0
+    Exit Property
+
+gsPrefsSecondaryHeightTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPrefsSecondaryHeightTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsPrefsSecondaryHeightTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsPrefsSecondaryHeightTwips(ByVal sgsPrefsSecondaryHeightTwips As String)
+
+    On Error GoTo gsPrefsSecondaryHeightTwips_Error
+
+    m_sgsPrefsSecondaryHeightTwips = sgsPrefsSecondaryHeightTwips
+
+    On Error GoTo 0
+    Exit Property
+
+gsPrefsSecondaryHeightTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsPrefsSecondaryHeightTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWidgetPrimaryHeightRatio
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsWidgetPrimaryHeightRatio() As String
+
+    On Error GoTo gsWidgetPrimaryHeightRatio_Error
+
+    gsWidgetPrimaryHeightRatio = m_sgsWidgetPrimaryHeightRatio
+
+    On Error GoTo 0
+    Exit Property
+
+gsWidgetPrimaryHeightRatio_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWidgetPrimaryHeightRatio of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWidgetPrimaryHeightRatio
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsWidgetPrimaryHeightRatio(ByVal sgsWidgetPrimaryHeightRatio As String)
+
+    On Error GoTo gsWidgetPrimaryHeightRatio_Error
+
+    m_sgsWidgetPrimaryHeightRatio = sgsWidgetPrimaryHeightRatio
+
+    On Error GoTo 0
+    Exit Property
+
+gsWidgetPrimaryHeightRatio_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWidgetPrimaryHeightRatio of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWidgetSecondaryHeightRatio
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsWidgetSecondaryHeightRatio() As String
+
+    On Error GoTo gsWidgetSecondaryHeightRatio_Error
+
+    gsWidgetSecondaryHeightRatio = m_sgsWidgetSecondaryHeightRatio
+
+    On Error GoTo 0
+    Exit Property
+
+gsWidgetSecondaryHeightRatio_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWidgetSecondaryHeightRatio of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsWidgetSecondaryHeightRatio
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsWidgetSecondaryHeightRatio(ByVal sgsWidgetSecondaryHeightRatio As String)
+
+    On Error GoTo gsWidgetSecondaryHeightRatio_Error
+
+    m_sgsWidgetSecondaryHeightRatio = sgsWidgetSecondaryHeightRatio
+
+    On Error GoTo 0
+    Exit Property
+
+gsWidgetSecondaryHeightRatio_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsWidgetSecondaryHeightRatio of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glMonitorCount
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get glMonitorCount() As Long
+
+    On Error GoTo glMonitorCount_Error
+
+    glMonitorCount = m_lglMonitorCount
+
+    On Error GoTo 0
+    Exit Property
+
+glMonitorCount_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glMonitorCount of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glMonitorCount
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let glMonitorCount(ByVal lglMonitorCount As Long)
+
+    On Error GoTo glMonitorCount_Error
+
+    m_lglMonitorCount = lglMonitorCount
+
+    On Error GoTo 0
+    Exit Property
+
+glMonitorCount_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glMonitorCount of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glOldPrefsFormMonitorPrimary
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get glOldPrefsFormMonitorPrimary() As Long
+
+    On Error GoTo glOldPrefsFormMonitorPrimary_Error
+
+    glOldPrefsFormMonitorPrimary = m_lglOldPrefsFormMonitorPrimary
+
+    On Error GoTo 0
+    Exit Property
+
+glOldPrefsFormMonitorPrimary_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glOldPrefsFormMonitorPrimary of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glOldPrefsFormMonitorPrimary
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let glOldPrefsFormMonitorPrimary(ByVal lglOldPrefsFormMonitorPrimary As Long)
+
+    On Error GoTo glOldPrefsFormMonitorPrimary_Error
+
+    m_lglOldPrefsFormMonitorPrimary = lglOldPrefsFormMonitorPrimary
+
+    On Error GoTo 0
+    Exit Property
+
+glOldPrefsFormMonitorPrimary_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glOldPrefsFormMonitorPrimary of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glOldWidgetFormMonitorPrimary
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get glOldWidgetFormMonitorPrimary() As Long
+
+    On Error GoTo glOldWidgetFormMonitorPrimary_Error
+
+    glOldWidgetFormMonitorPrimary = m_lglOldWidgetFormMonitorPrimary
+
+    On Error GoTo 0
+    Exit Property
+
+glOldWidgetFormMonitorPrimary_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glOldWidgetFormMonitorPrimary of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glOldWidgetFormMonitorPrimary
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let glOldWidgetFormMonitorPrimary(ByVal lglOldWidgetFormMonitorPrimary As Long)
+
+    On Error GoTo glOldWidgetFormMonitorPrimary_Error
+
+    m_lglOldWidgetFormMonitorPrimary = lglOldWidgetFormMonitorPrimary
+
+    On Error GoTo 0
+    Exit Property
+
+glOldWidgetFormMonitorPrimary_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glOldWidgetFormMonitorPrimary of Module Module1"
+
+End Property
+
+''---------------------------------------------------------------------------------------
+'' Procedure : gbMsgBoxADynamicSizingFlg
+'' Author    : beededea
+'' Date      : 08/10/2025
+'' Purpose   :
+''---------------------------------------------------------------------------------------
+''
+'Public Property Get gbMsgBoxADynamicSizingFlg() As Boolean
+'
+'    On Error GoTo gbMsgBoxADynamicSizingFlg_Error
+'
+'    gbMsgBoxADynamicSizingFlg = m_bgbMsgBoxADynamicSizingFlg
+'
+'    On Error GoTo 0
+'    Exit Property
+'
+'gbMsgBoxADynamicSizingFlg_Error:
+'
+'     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gbMsgBoxADynamicSizingFlg of Module Module1"
+'
+'End Property
+'
+''---------------------------------------------------------------------------------------
+'' Procedure : gbMsgBoxADynamicSizingFlg
+'' Author    : beededea
+'' Date      : 08/10/2025
+'' Purpose   :
+''---------------------------------------------------------------------------------------
+''
+'Public Property Let gbMsgBoxADynamicSizingFlg(ByVal bgbMsgBoxADynamicSizingFlg As Boolean)
+'
+'    On Error GoTo gbMsgBoxADynamicSizingFlg_Error
+'
+'    m_bgbMsgBoxADynamicSizingFlg = bgbMsgBoxADynamicSizingFlg
+'
+'    On Error GoTo 0
+'    Exit Property
+'
+'gbMsgBoxADynamicSizingFlg_Error:
+'
+'     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gbMsgBoxADynamicSizingFlg of Module Module1"
+'
+'End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gbPrefsFormResizedInCode
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gbPrefsFormResizedInCode() As Boolean
+
+    On Error GoTo gbPrefsFormResizedInCode_Error
+
+    gbPrefsFormResizedInCode = m_bgbPrefsFormResizedInCode
+
+    On Error GoTo 0
+    Exit Property
+
+gbPrefsFormResizedInCode_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gbPrefsFormResizedInCode of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gbPrefsFormResizedInCode
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gbPrefsFormResizedInCode(ByVal bgbPrefsFormResizedInCode As Boolean)
+
+    On Error GoTo gbPrefsFormResizedInCode_Error
+
+    m_bgbPrefsFormResizedInCode = bgbPrefsFormResizedInCode
+
+    On Error GoTo 0
+    Exit Property
+
+gbPrefsFormResizedInCode_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gbPrefsFormResizedInCode of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsSettingsDir
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsSettingsDir() As String
+
+    On Error GoTo gsSettingsDir_Error
+
+    gsSettingsDir = m_sgsSettingsDir
+
+    On Error GoTo 0
+    Exit Property
+
+gsSettingsDir_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsSettingsDir of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsSettingsDir
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsSettingsDir(ByVal sgsSettingsDir As String)
+
+    On Error GoTo gsSettingsDir_Error
+
+    m_sgsSettingsDir = sgsSettingsDir
+
+    On Error GoTo 0
+    Exit Property
+
+gsSettingsDir_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsSettingsDir of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsSettingsFile
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsSettingsFile() As String
+
+    On Error GoTo gsSettingsFile_Error
+
+    gsSettingsFile = m_sgsSettingsFile
+
+    On Error GoTo 0
+    Exit Property
+
+gsSettingsFile_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsSettingsFile of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsSettingsFile
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsSettingsFile(ByVal sgsSettingsFile As String)
+
+    On Error GoTo gsSettingsFile_Error
+
+    m_sgsSettingsFile = sgsSettingsFile
+
+    On Error GoTo 0
+    Exit Property
+
+gsSettingsFile_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsSettingsFile of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsTrinketsDir
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsTrinketsDir() As String
+
+    On Error GoTo gsTrinketsDir_Error
+
+    gsTrinketsDir = m_sgsTrinketsDir
+
+    On Error GoTo 0
+    Exit Property
+
+gsTrinketsDir_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsTrinketsDir of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsTrinketsDir
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsTrinketsDir(ByVal sgsTrinketsDir As String)
+
+    On Error GoTo gsTrinketsDir_Error
+
+    m_sgsTrinketsDir = sgsTrinketsDir
+
+    On Error GoTo 0
+    Exit Property
+
+gsTrinketsDir_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsTrinketsDir of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsTrinketsFile
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsTrinketsFile() As String
+
+    On Error GoTo gsTrinketsFile_Error
+
+    gsTrinketsFile = m_sgsTrinketsFile
+
+    On Error GoTo 0
+    Exit Property
+
+gsTrinketsFile_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsTrinketsFile of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsTrinketsFile
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsTrinketsFile(ByVal sgsTrinketsFile As String)
+
+    On Error GoTo gsTrinketsFile_Error
+
+    m_sgsTrinketsFile = sgsTrinketsFile
+
+    On Error GoTo 0
+    Exit Property
+
+gsTrinketsFile_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsTrinketsFile of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsMessageAHeightTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsMessageAHeightTwips() As String
+
+    On Error GoTo gsMessageAHeightTwips_Error
+
+    gsMessageAHeightTwips = m_sgsMessageAHeightTwips
+
+    On Error GoTo 0
+    Exit Property
+
+gsMessageAHeightTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsMessageAHeightTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsMessageAHeightTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsMessageAHeightTwips(ByVal sgsMessageAHeightTwips As String)
+
+    On Error GoTo gsMessageAHeightTwips_Error
+
+    m_sgsMessageAHeightTwips = sgsMessageAHeightTwips
+
+    On Error GoTo 0
+    Exit Property
+
+gsMessageAHeightTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsMessageAHeightTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsMessageAWidthTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsMessageAWidthTwips() As String
+
+    On Error GoTo gsMessageAWidthTwips_Error
+
+    gsMessageAWidthTwips = m_sgsMessageAWidthTwips
+
+    On Error GoTo 0
+    Exit Property
+
+gsMessageAWidthTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsMessageAWidthTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsMessageAWidthTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsMessageAWidthTwips(ByVal sgsMessageAWidthTwips As String)
+
+    On Error GoTo gsMessageAWidthTwips_Error
+
+    m_sgsMessageAWidthTwips = sgsMessageAWidthTwips
+
+    On Error GoTo 0
+    Exit Property
+
+gsMessageAWidthTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsMessageAWidthTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsMulticoreXPosTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsMulticoreXPosTwips() As String
+
+    On Error GoTo gsMulticoreXPosTwips_Error
+
+    gsMulticoreXPosTwips = m_sgsMulticoreXPosTwips
+
+    On Error GoTo 0
+    Exit Property
+
+gsMulticoreXPosTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsMulticoreXPosTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsMulticoreXPosTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsMulticoreXPosTwips(ByVal sgsMulticoreXPosTwips As String)
+
+    On Error GoTo gsMulticoreXPosTwips_Error
+
+    m_sgsMulticoreXPosTwips = sgsMulticoreXPosTwips
+
+    On Error GoTo 0
+    Exit Property
+
+gsMulticoreXPosTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsMulticoreXPosTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsMulticoreYPosTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsMulticoreYPosTwips() As String
+
+    On Error GoTo gsMulticoreYPosTwips_Error
+
+    gsMulticoreYPosTwips = m_sgsMulticoreYPosTwips
+
+    On Error GoTo 0
+    Exit Property
+
+gsMulticoreYPosTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsMulticoreYPosTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsMulticoreYPosTwips
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsMulticoreYPosTwips(ByVal sgsMulticoreYPosTwips As String)
+
+    On Error GoTo gsMulticoreYPosTwips_Error
+
+    m_sgsMulticoreYPosTwips = sgsMulticoreYPosTwips
+
+    On Error GoTo 0
+    Exit Property
+
+gsMulticoreYPosTwips_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsMulticoreYPosTwips of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsLastSelectedTab
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsLastSelectedTab() As String
+
+    On Error GoTo gsLastSelectedTab_Error
+
+    gsLastSelectedTab = m_sgsLastSelectedTab
+
+    On Error GoTo 0
+    Exit Property
+
+gsLastSelectedTab_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsLastSelectedTab of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsLastSelectedTab
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsLastSelectedTab(ByVal sgsLastSelectedTab As String)
+
+    On Error GoTo gsLastSelectedTab_Error
+
+    m_sgsLastSelectedTab = sgsLastSelectedTab
+
+    On Error GoTo 0
+    Exit Property
+
+gsLastSelectedTab_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsLastSelectedTab of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsSkinTheme
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsSkinTheme() As String
+
+    On Error GoTo gsSkinTheme_Error
+
+    gsSkinTheme = m_sgsSkinTheme
+
+    On Error GoTo 0
+    Exit Property
+
+gsSkinTheme_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsSkinTheme of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsSkinTheme
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsSkinTheme(ByVal sgsSkinTheme As String)
+
+    On Error GoTo gsSkinTheme_Error
+
+    m_sgsSkinTheme = sgsSkinTheme
+
+    On Error GoTo 0
+    Exit Property
+
+gsSkinTheme_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsSkinTheme of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsUnhide
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gsUnhide() As String
+
+    On Error GoTo gsUnhide_Error
+
+    gsUnhide = m_sgsUnhide
+
+    On Error GoTo 0
+    Exit Property
+
+gsUnhide_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsUnhide of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gsUnhide
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gsUnhide(ByVal sgsUnhide As String)
+
+    On Error GoTo gsUnhide_Error
+
+    m_sgsUnhide = sgsUnhide
+
+    On Error GoTo 0
+    Exit Property
+
+gsUnhide_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gsUnhide of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gbClassicThemeCapable
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gbClassicThemeCapable() As Boolean
+
+    On Error GoTo gbClassicThemeCapable_Error
+
+    gbClassicThemeCapable = m_bgbClassicThemeCapable
+
+    On Error GoTo 0
+    Exit Property
+
+gbClassicThemeCapable_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gbClassicThemeCapable of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gbClassicThemeCapable
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gbClassicThemeCapable(ByVal bgbClassicThemeCapable As Boolean)
+
+    On Error GoTo gbClassicThemeCapable_Error
+
+    m_bgbClassicThemeCapable = bgbClassicThemeCapable
+
+    On Error GoTo 0
+    Exit Property
+
+gbClassicThemeCapable_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gbClassicThemeCapable of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glStoreThemeColour
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get glStoreThemeColour() As Long
+
+    On Error GoTo glStoreThemeColour_Error
+
+    glStoreThemeColour = m_lglStoreThemeColour
+
+    On Error GoTo 0
+    Exit Property
+
+glStoreThemeColour_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glStoreThemeColour of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glStoreThemeColour
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let glStoreThemeColour(ByVal lglStoreThemeColour As Long)
+
+    On Error GoTo glStoreThemeColour_Error
+
+    m_lglStoreThemeColour = lglStoreThemeColour
+
+    On Error GoTo 0
+    Exit Property
+
+glStoreThemeColour_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glStoreThemeColour of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gbCTRL_1
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gbCTRL_1() As Boolean
+
+    On Error GoTo gbCTRL_1_Error
+
+    gbCTRL_1 = m_bgbCTRL_1
+
+    On Error GoTo 0
+    Exit Property
+
+gbCTRL_1_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gbCTRL_1 of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gbCTRL_1
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gbCTRL_1(ByVal bgbCTRL_1 As Boolean)
+
+    On Error GoTo gbCTRL_1_Error
+
+    m_bgbCTRL_1 = bgbCTRL_1
+
+    On Error GoTo 0
+    Exit Property
+
+gbCTRL_1_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gbCTRL_1 of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gbSHIFT_1
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gbSHIFT_1() As Boolean
+
+    On Error GoTo gbSHIFT_1_Error
+
+    gbSHIFT_1 = m_bgbSHIFT_1
+
+    On Error GoTo 0
+    Exit Property
+
+gbSHIFT_1_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gbSHIFT_1 of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gbSHIFT_1
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gbSHIFT_1(ByVal bgbSHIFT_1 As Boolean)
+
+    On Error GoTo gbSHIFT_1_Error
+
+    m_bgbSHIFT_1 = bgbSHIFT_1
+
+    On Error GoTo 0
+    Exit Property
+
+gbSHIFT_1_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gbSHIFT_1 of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : giDebugFlg
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get giDebugFlg() As Integer
+
+    On Error GoTo giDebugFlg_Error
+
+    giDebugFlg = m_igiDebugFlg
+
+    On Error GoTo 0
+    Exit Property
+
+giDebugFlg_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure giDebugFlg of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : giDebugFlg
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let giDebugFlg(ByVal igiDebugFlg As Integer)
+
+    On Error GoTo giDebugFlg_Error
+
+    m_igiDebugFlg = igiDebugFlg
+
+    On Error GoTo 0
+    Exit Property
+
+giDebugFlg_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure giDebugFlg of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gbStartupFlg
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gbStartupFlg() As Boolean
+
+    On Error GoTo gbStartupFlg_Error
+
+    gbStartupFlg = m_bgbStartupFlg
+
+    On Error GoTo 0
+    Exit Property
+
+gbStartupFlg_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gbStartupFlg of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gbStartupFlg
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gbStartupFlg(ByVal bgbStartupFlg As Boolean)
+
+    On Error GoTo gbStartupFlg_Error
+
+    m_bgbStartupFlg = bgbStartupFlg
+
+    On Error GoTo 0
+    Exit Property
+
+gbStartupFlg_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gbStartupFlg of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gbThisWidgetAvailable
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gbThisWidgetAvailable() As Boolean
+
+    On Error GoTo gbThisWidgetAvailable_Error
+
+    gbThisWidgetAvailable = m_bgbThisWidgetAvailable
+
+    On Error GoTo 0
+    Exit Property
+
+gbThisWidgetAvailable_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gbThisWidgetAvailable of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gbThisWidgetAvailable
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gbThisWidgetAvailable(ByVal bgbThisWidgetAvailable As Boolean)
+
+    On Error GoTo gbThisWidgetAvailable_Error
+
+    m_bgbThisWidgetAvailable = bgbThisWidgetAvailable
+
+    On Error GoTo 0
+    Exit Property
+
+gbThisWidgetAvailable_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gbThisWidgetAvailable of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gbReload
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get gbReload() As Boolean
+
+    On Error GoTo gbReload_Error
+
+    gbReload = m_bgbReload
+
+    On Error GoTo 0
+    Exit Property
+
+gbReload_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gbReload of Module Module1"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : gbReload
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let gbReload(ByVal bgbReload As Boolean)
+
+    On Error GoTo gbReload_Error
+
+    m_bgbReload = bgbReload
+
+    On Error GoTo 0
+    Exit Property
+
+gbReload_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure gbReload of Module Module1"
 
 End Property

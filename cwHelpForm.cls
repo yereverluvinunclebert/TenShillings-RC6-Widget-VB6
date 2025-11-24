@@ -69,8 +69,46 @@ Class_Initialize_Error:
     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure Class_Initialize of Class Module cwhelp"
 End Sub
 
-Public Property Get Widget() As cWidgetBase: Set Widget = W: End Property
-Public Property Get Widgets() As cWidgets:  Set Widgets = W.Widgets: End Property ' does this really need to be exposed?
+
+'---------------------------------------------------------------------------------------
+' Procedure : Widget
+' Author    : olaf schmidt
+' Date      : 21/09/2023
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get Widget() As cWidgetBase
+   On Error GoTo Widget_Error
+
+    Set Widget = W
+
+   On Error GoTo 0
+   Exit Property
+
+Widget_Error:
+
+    MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure Widget of Class Module cwTenShillings"
+End Property
+'---------------------------------------------------------------------------------------
+' Procedure : Widgets
+' Author    : olaf schmidt
+' Date      : 21/09/2023
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get Widgets() As cWidgets
+   On Error GoTo Widgets_Error
+
+    Set Widgets = W.Widgets
+
+   On Error GoTo 0
+   Exit Property
+
+Widgets_Error:
+
+    MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure Widgets of Class Module cwTenShillings"
+End Property
+
 '---------------------------------------------------------------------------------------
 ' Procedure : Zoom
 ' Author    : beededea
@@ -258,7 +296,7 @@ Private Sub tmrHelpFadeOut_Timer()
         fMain.helpForm.Hide
     
         fileToPlay = "till.wav"
-        If gblEnableSounds = "1" And fFExists(App.Path & "\resources\sounds\" & fileToPlay) Then
+        If gsEnableSounds = "1" And fFExists(App.Path & "\resources\sounds\" & fileToPlay) Then
             playSound App.Path & "\resources\sounds\" & fileToPlay, ByVal 0&, SND_FILENAME Or SND_ASYNC
         End If
         
@@ -284,7 +322,7 @@ End Sub
 Private Sub W_Paint(CC As RC6.cCairoContext, ByVal xAbs As Single, ByVal yAbs As Single, ByVal dx_Aligned As Single, ByVal dy_Aligned As Single, UserObj As Object)
    On Error GoTo W_Paint_Error
 
-    Draw CC, dx_Aligned, dy_Aligned, mMyOpacity
+    Draw CC, mMyOpacity
 
    On Error GoTo 0
    Exit Sub
@@ -301,19 +339,19 @@ End Sub
 ' Purpose   :
 '---------------------------------------------------------------------------------------
 '
-Private Sub Draw(ByRef CC As cCairoContext, ByVal dx As Single, ByVal dy As Single, ByVal mMyOpacity As Double)
+Private Sub Draw(ByRef CC As cCairoContext, ByVal mMyOpacity As Double)
     On Error GoTo Draw_Error
     
     CC.ScaleDrawings mZoom, mZoom
 
-    If gblRichClientEnvironment = "RC6" Then
-        ' Widgets are refreshed "from the ground up" in RC5 and not so in RC6
-        ' extra code NOT needed when using RC5 but now required in RC6 - starts
-        CC.Operator = CAIRO_OPERATOR_CLEAR
-        CC.Paint 'clear the whole background of this Widgets underlying Surface via Clear-Operator
-        CC.Operator = CAIRO_OPERATOR_OVER 'switch back to the default-Operator
-        ' extra code not needed when using RC5 but now required in RC6 - ends
-    End If
+'    If gsRichClientEnvironment = "RC6" Then
+'        ' Widgets are refreshed "from the ground up" in RC5 and not so in RC6
+'        ' extra code NOT needed when using RC5 but now required in RC6 - starts
+'        CC.Operator = CAIRO_OPERATOR_CLEAR
+'        CC.Paint 'clear the whole background of this Widgets underlying Surface via Clear-Operator
+'        CC.Operator = CAIRO_OPERATOR_OVER 'switch back to the default-Operator
+'        ' extra code not needed when using RC5 but now required in RC6 - ends
+'    End If
     
     CC.RenderSurfaceContent "help", helpxo, helpyo, , , , mMyOpacity
         

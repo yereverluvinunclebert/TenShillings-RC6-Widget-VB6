@@ -12,68 +12,672 @@ Begin VB.Form widgetPrefs
    ScaleMode       =   0  'User
    ScaleWidth      =   8880
    Visible         =   0   'False
+   Begin VB.Frame fraTimers 
+      Caption         =   "Timers"
+      Height          =   2175
+      Left            =   -30
+      TabIndex        =   178
+      Top             =   2820
+      Visible         =   0   'False
+      Width           =   2385
+      Begin VB.Timer themeTimer 
+         Enabled         =   0   'False
+         Interval        =   10000
+         Left            =   60
+         Tag             =   "a timer to apply a theme automatically"
+         Top             =   240
+      End
+      Begin VB.Timer tmrWritePositionAndSize 
+         Enabled         =   0   'False
+         Interval        =   5000
+         Left            =   60
+         Top             =   1200
+      End
+      Begin VB.Timer tmrPrefsScreenResolution 
+         Enabled         =   0   'False
+         Interval        =   1500
+         Left            =   60
+         Top             =   720
+      End
+      Begin VB.Label tmrLabel 
+         Caption         =   "tmrWritePositionAndSize"
+         Height          =   225
+         Index           =   3
+         Left            =   570
+         TabIndex        =   181
+         Top             =   1290
+         Width           =   1785
+      End
+      Begin VB.Label tmrLabel 
+         Caption         =   "tmrPrefsScreenResolution"
+         Height          =   435
+         Index           =   2
+         Left            =   570
+         TabIndex        =   180
+         Top             =   840
+         Width           =   1245
+      End
+      Begin VB.Label tmrLabel 
+         Caption         =   "themeTimer"
+         Height          =   435
+         Index           =   1
+         Left            =   570
+         TabIndex        =   179
+         Top             =   330
+         Width           =   1245
+      End
+   End
+   Begin VB.CheckBox chkEnableResizing 
+      Caption         =   "Enable Corner Resize"
+      Height          =   210
+      Left            =   3240
+      TabIndex        =   103
+      Top             =   10125
+      Visible         =   0   'False
+      Width           =   2250
+   End
+   Begin VB.CommandButton btnSave 
+      Caption         =   "&Save"
+      Enabled         =   0   'False
+      Height          =   360
+      Left            =   6075
+      Style           =   1  'Graphical
+      TabIndex        =   0
+      ToolTipText     =   "Save the changes you have made to the preferences"
+      Top             =   10035
+      Width           =   1320
+   End
+   Begin VB.CommandButton btnHelp 
+      Caption         =   "Help"
+      Height          =   360
+      Left            =   120
+      Style           =   1  'Graphical
+      TabIndex        =   27
+      ToolTipText     =   "Open the help utility"
+      Top             =   10035
+      Width           =   1320
+   End
+   Begin VB.CommandButton btnClose 
+      Caption         =   "&Close"
+      Height          =   360
+      Left            =   7440
+      Style           =   1  'Graphical
+      TabIndex        =   1
+      ToolTipText     =   "Close the utility"
+      Top             =   10035
+      Width           =   1320
+   End
+   Begin VB.Frame fraConfig 
+      Caption         =   "Configuration"
+      Height          =   8565
+      Left            =   225
+      TabIndex        =   2
+      Top             =   1200
+      Width           =   7605
+      Begin VB.Frame fraConfigInner 
+         BorderStyle     =   0  'None
+         Height          =   7905
+         Left            =   450
+         TabIndex        =   25
+         Top             =   435
+         Width           =   6705
+         Begin VB.Frame fraClockTooltips 
+            BorderStyle     =   0  'None
+            Height          =   1110
+            Left            =   1785
+            TabIndex        =   136
+            Top             =   3615
+            Width           =   3345
+            Begin VB.OptionButton optWidgetTooltips 
+               Caption         =   "Disable Gauge Tooltips *"
+               Height          =   300
+               Index           =   2
+               Left            =   225
+               TabIndex        =   139
+               Top             =   795
+               Width           =   2790
+            End
+            Begin VB.OptionButton optWidgetTooltips 
+               Caption         =   "Gauge - Enable Square Tooltips"
+               Height          =   300
+               Index           =   1
+               Left            =   225
+               TabIndex        =   138
+               Top             =   465
+               Width           =   2790
+            End
+            Begin VB.OptionButton optWidgetTooltips 
+               Caption         =   "Gauge - Enable Balloon Tooltips *"
+               Height          =   315
+               Index           =   0
+               Left            =   225
+               TabIndex        =   137
+               Top             =   135
+               Width           =   3060
+            End
+         End
+         Begin vb6projectCCRSlider.Slider sliWidgetSize 
+            Height          =   390
+            Left            =   1920
+            TabIndex        =   133
+            Top             =   -45
+            Width           =   3870
+            _ExtentX        =   6826
+            _ExtentY        =   688
+            Min             =   5
+            Max             =   200
+            Value           =   5
+            TickFrequency   =   3
+            SelStart        =   5
+         End
+         Begin VB.Frame fraPrefsTooltips 
+            BorderStyle     =   0  'None
+            Height          =   1125
+            Index           =   0
+            Left            =   1860
+            TabIndex        =   123
+            Top             =   4770
+            Width           =   3150
+            Begin VB.OptionButton optPrefsTooltips 
+               Caption         =   "Disable Prefs Tooltips *"
+               Height          =   195
+               Index           =   2
+               Left            =   135
+               TabIndex        =   135
+               Top             =   780
+               Width           =   2970
+            End
+            Begin VB.OptionButton optPrefsTooltips 
+               Caption         =   "Prefs - Enable Balloon Tooltips *"
+               Height          =   195
+               Index           =   0
+               Left            =   135
+               TabIndex        =   125
+               Top             =   120
+               Width           =   2760
+            End
+            Begin VB.OptionButton optPrefsTooltips 
+               Caption         =   "Prefs - Enable SquareTooltips *"
+               Height          =   195
+               Index           =   1
+               Left            =   135
+               TabIndex        =   124
+               Top             =   450
+               Width           =   2970
+            End
+         End
+         Begin VB.ComboBox cmbScrollWheelDirection 
+            Height          =   315
+            Left            =   1995
+            Style           =   2  'Dropdown List
+            TabIndex        =   66
+            ToolTipText     =   "To change the direction of the mouse scroll wheel when resiziing the globe gauge."
+            Top             =   1410
+            Width           =   2490
+         End
+         Begin vb6projectCCRSlider.Slider sliSkewDegrees 
+            Height          =   450
+            Left            =   1890
+            TabIndex        =   147
+            Top             =   2415
+            Width           =   3870
+            _ExtentX        =   6826
+            _ExtentY        =   794
+            Max             =   360
+            Value           =   5
+            TickFrequency   =   5
+            SelStart        =   5
+         End
+         Begin VB.Frame fraCheckBoxHolder 
+            BorderStyle     =   0  'None
+            Height          =   2115
+            Left            =   285
+            TabIndex        =   152
+            Top             =   5820
+            Width           =   6180
+            Begin VB.CheckBox chkShowTaskbar 
+               Caption         =   "Show Widget in Taskbar"
+               Height          =   225
+               Left            =   1725
+               TabIndex        =   155
+               ToolTipText     =   "Check the box to show the widget in the taskbar"
+               Top             =   195
+               Width           =   3405
+            End
+            Begin VB.CheckBox chkDpiAwareness 
+               Caption         =   "DPI Awareness Enable *"
+               Height          =   285
+               Left            =   1725
+               TabIndex        =   154
+               ToolTipText     =   "Check the box to make the program DPI aware. RESTART required."
+               Top             =   855
+               Width           =   3405
+            End
+            Begin VB.CheckBox chkShowHelp 
+               Caption         =   "Show Help on Widget Start"
+               Height          =   225
+               Left            =   1725
+               TabIndex        =   153
+               ToolTipText     =   "Check the box to show the widget in the taskbar"
+               Top             =   540
+               Width           =   3405
+            End
+            Begin VB.Label lblConfiguration 
+               Caption         =   $"frmPrefs.frx":0CCA
+               Height          =   855
+               Index           =   0
+               Left            =   1680
+               TabIndex        =   156
+               Top             =   1215
+               Width           =   4335
+            End
+         End
+         Begin VB.Label lblConfiguration 
+            Caption         =   "Rotate the widget. You can also use Mousewheel. Immediate. *"
+            Height          =   555
+            Index           =   4
+            Left            =   2025
+            TabIndex        =   157
+            ToolTipText     =   "Adjust to a percentage of the original size. You can also use Ctrl+Mousewheel."
+            Top             =   3210
+            Width           =   4515
+         End
+         Begin VB.Label lblGaugeSize 
+            Caption         =   "180"
+            Height          =   315
+            Index           =   8
+            Left            =   3660
+            TabIndex        =   151
+            Top             =   2895
+            Width           =   345
+         End
+         Begin VB.Label lblGaugeSize 
+            Caption         =   "360"
+            Height          =   315
+            Index           =   7
+            Left            =   5550
+            TabIndex        =   150
+            Top             =   2895
+            Width           =   345
+         End
+         Begin VB.Label lblGaugeSize 
+            Caption         =   "0"
+            Height          =   315
+            Index           =   6
+            Left            =   1995
+            TabIndex        =   149
+            Top             =   2910
+            Width           =   345
+         End
+         Begin VB.Label lblConfiguration 
+            Caption         =   "Widget Rotation :"
+            Height          =   375
+            Index           =   5
+            Left            =   600
+            TabIndex        =   148
+            Top             =   2490
+            Width           =   1365
+         End
+         Begin VB.Label lblConfiguration 
+            Caption         =   "The scroll-wheel resizing direction can be determined here. The direction chosen causes the gauge to grow. *"
+            Height          =   675
+            Index           =   6
+            Left            =   2025
+            TabIndex        =   91
+            Top             =   1830
+            Width           =   3990
+         End
+         Begin VB.Label lblGaugeSize 
+            Caption         =   "160"
+            Height          =   315
+            Index           =   4
+            Left            =   4740
+            TabIndex        =   70
+            Top             =   435
+            Width           =   345
+         End
+         Begin VB.Label lblGaugeSize 
+            Caption         =   "120"
+            Height          =   315
+            Index           =   3
+            Left            =   3990
+            TabIndex        =   69
+            Top             =   435
+            Width           =   345
+         End
+         Begin VB.Label lblGaugeSize 
+            Caption         =   "50"
+            Height          =   315
+            Index           =   1
+            Left            =   2790
+            TabIndex        =   68
+            Top             =   435
+            Width           =   345
+         End
+         Begin VB.Label lblConfiguration 
+            Caption         =   "Mouse Wheel Resize :"
+            Height          =   345
+            Index           =   3
+            Left            =   255
+            TabIndex        =   67
+            ToolTipText     =   "To change the direction of the mouse scroll wheel when resiziing the globe gauge."
+            Top             =   1455
+            Width           =   2055
+         End
+         Begin VB.Label lblConfiguration 
+            Caption         =   "Adjust to a percentage of the original size. You can also use Ctrl+Mousewheel. Immediate. *"
+            Height          =   555
+            Index           =   2
+            Left            =   2070
+            TabIndex        =   65
+            ToolTipText     =   "Adjust to a percentage of the original size. You can also use Ctrl+Mousewheel."
+            Top             =   780
+            Width           =   3810
+         End
+         Begin VB.Label lblConfiguration 
+            Caption         =   "Widget Size :"
+            Height          =   315
+            Index           =   1
+            Left            =   885
+            TabIndex        =   64
+            Top             =   30
+            Width           =   975
+         End
+         Begin VB.Label lblGaugeSize 
+            Caption         =   "80"
+            Height          =   315
+            Index           =   2
+            Left            =   3360
+            TabIndex        =   63
+            Top             =   435
+            Width           =   360
+         End
+         Begin VB.Label lblGaugeSize 
+            Caption         =   "200 (%)"
+            Height          =   315
+            Index           =   5
+            Left            =   5385
+            TabIndex        =   62
+            Top             =   435
+            Width           =   735
+         End
+         Begin VB.Label lblGaugeSize 
+            Caption         =   "5"
+            Height          =   315
+            Index           =   0
+            Left            =   2085
+            TabIndex        =   61
+            Top             =   435
+            Width           =   345
+         End
+      End
+   End
+   Begin VB.Frame fraWindow 
+      Caption         =   "Window"
+      Height          =   8460
+      Left            =   210
+      TabIndex        =   4
+      Top             =   1215
+      Width           =   8415
+      Begin VB.Frame fraWindowInner 
+         BorderStyle     =   0  'None
+         Height          =   7995
+         Left            =   165
+         TabIndex        =   6
+         Top             =   345
+         Width           =   7470
+         Begin VB.CheckBox chkFormVisible 
+            Caption         =   "Form Visible"
+            Height          =   225
+            Left            =   2250
+            TabIndex        =   159
+            Top             =   1230
+            Width           =   2535
+         End
+         Begin vb6projectCCRSlider.Slider sliOpacity 
+            Height          =   390
+            Left            =   2115
+            TabIndex        =   134
+            Top             =   5205
+            Width           =   3870
+            _ExtentX        =   6826
+            _ExtentY        =   688
+            Min             =   20
+            Max             =   100
+            Value           =   20
+            SmallChange     =   2
+            SelStart        =   20
+         End
+         Begin VB.ComboBox cmbMultiMonitorResize 
+            Height          =   315
+            Left            =   2220
+            Style           =   2  'Dropdown List
+            TabIndex        =   122
+            Top             =   6435
+            Width           =   3720
+         End
+         Begin VB.Frame fraHiding 
+            BorderStyle     =   0  'None
+            Height          =   2010
+            Left            =   1395
+            TabIndex        =   92
+            Top             =   2970
+            Width           =   5130
+            Begin VB.ComboBox cmbHidingTime 
+               Height          =   315
+               Left            =   825
+               Style           =   2  'Dropdown List
+               TabIndex        =   95
+               Top             =   1575
+               Width           =   3720
+            End
+            Begin VB.CheckBox chkWidgetHidden 
+               Caption         =   "Hiding Widget *"
+               Height          =   225
+               Left            =   855
+               TabIndex        =   93
+               Top             =   315
+               Width           =   2955
+            End
+            Begin VB.Label lblWindowLevel 
+               Caption         =   "Hiding :"
+               Height          =   345
+               Index           =   2
+               Left            =   90
+               TabIndex        =   96
+               Top             =   315
+               Width           =   720
+            End
+            Begin VB.Label lblWindowLevel 
+               Caption         =   $"frmPrefs.frx":0D7E
+               Height          =   975
+               Index           =   1
+               Left            =   855
+               TabIndex        =   94
+               Top             =   705
+               Width           =   3900
+            End
+         End
+         Begin VB.ComboBox cmbWindowLevel 
+            Height          =   315
+            Left            =   2220
+            Style           =   2  'Dropdown List
+            TabIndex        =   8
+            Top             =   0
+            Width           =   3720
+         End
+         Begin VB.CheckBox chkIgnoreMouse 
+            Caption         =   "Ignore Mouse *"
+            Height          =   225
+            Left            =   2250
+            TabIndex        =   7
+            ToolTipText     =   "Checking this box causes the program to ignore all mouse events."
+            Top             =   2070
+            Width           =   2535
+         End
+         Begin VB.Label lblWindowLevel 
+            Caption         =   "Checking this box causes the underlying form to show"
+            Height          =   420
+            Index           =   12
+            Left            =   2250
+            TabIndex        =   160
+            Top             =   1620
+            Width           =   4260
+         End
+         Begin VB.Label lblWindowLevel 
+            Caption         =   "Multi-Monitor Resizing :"
+            Height          =   255
+            Index           =   11
+            Left            =   375
+            TabIndex        =   121
+            Top             =   6465
+            Width           =   1830
+         End
+         Begin VB.Label lblWindowLevel 
+            Caption         =   $"frmPrefs.frx":0E21
+            Height          =   1140
+            Index           =   10
+            Left            =   2235
+            TabIndex        =   120
+            Top             =   6885
+            Width           =   4050
+         End
+         Begin VB.Label lblWindowLevel 
+            Caption         =   "This setting controls the relative layering of this widget. You may use it to place it on top of other windows or underneath. "
+            Height          =   660
+            Index           =   3
+            Left            =   2235
+            TabIndex        =   101
+            Top             =   570
+            Width           =   4380
+         End
+         Begin VB.Label lblWindowLevel 
+            Caption         =   "Window Level :"
+            Height          =   345
+            Index           =   0
+            Left            =   915
+            TabIndex        =   15
+            Top             =   60
+            Width           =   1740
+         End
+         Begin VB.Label lblWindowLevel 
+            Caption         =   "20%"
+            Height          =   315
+            Index           =   7
+            Left            =   2205
+            TabIndex        =   14
+            Top             =   5700
+            Width           =   345
+         End
+         Begin VB.Label lblWindowLevel 
+            Caption         =   "100%"
+            Height          =   315
+            Index           =   9
+            Left            =   5565
+            TabIndex        =   13
+            Top             =   5700
+            Width           =   405
+         End
+         Begin VB.Label lblWindowLevel 
+            Caption         =   "60%"
+            Height          =   315
+            Index           =   8
+            Left            =   3975
+            TabIndex        =   12
+            Top             =   5700
+            Width           =   840
+         End
+         Begin VB.Label lblWindowLevel 
+            Caption         =   "Opacity:"
+            Height          =   315
+            Index           =   6
+            Left            =   1470
+            TabIndex        =   11
+            Top             =   5250
+            Width           =   780
+         End
+         Begin VB.Label lblWindowLevel 
+            Caption         =   "Set the program transparency level."
+            Height          =   330
+            Index           =   5
+            Left            =   2250
+            TabIndex        =   10
+            Top             =   6015
+            Width           =   3810
+         End
+         Begin VB.Label lblWindowLevel 
+            Caption         =   "Checking this box causes the program to ignore all mouse events except right click menu interactions."
+            Height          =   660
+            Index           =   4
+            Left            =   2235
+            TabIndex        =   9
+            Top             =   2460
+            Width           =   3810
+         End
+      End
+   End
    Begin VB.Frame fraGeneral 
       Caption         =   "General"
       ForeColor       =   &H80000008&
-      Height          =   2174
+      Height          =   2175
       Left            =   240
-      TabIndex        =   157
-      Top             =   1230
+      TabIndex        =   141
+      Top             =   1200
       Visible         =   0   'False
       Width           =   7995
       Begin VB.Frame fraGeneralInner 
          BorderStyle     =   0  'None
          Height          =   1620
          Left            =   480
-         TabIndex        =   158
-         Top             =   315
+         TabIndex        =   142
+         Top             =   270
          Width           =   6750
-         Begin VB.CheckBox chkWidgetFunctions 
-            Caption         =   "Double Click Enabled *"
-            Height          =   465
-            Left            =   1995
-            TabIndex        =   161
-            ToolTipText     =   "Check this box to enable the automatic start of the program when Windows is started."
-            Top             =   165
-            Width           =   4020
-         End
          Begin VB.CheckBox chkGenStartup 
             Caption         =   "Run the Ten Shillings Widget at Windows Startup "
             Height          =   465
-            Left            =   1995
-            TabIndex        =   159
+            Left            =   1950
+            TabIndex        =   143
             ToolTipText     =   "Check this box to enable the automatic start of the program when Windows is started."
-            Top             =   1110
+            Top             =   1125
+            Width           =   4020
+         End
+         Begin VB.CheckBox chkWidgetFunctions 
+            Caption         =   "Double Click Enabled *"
+            Height          =   465
+            Left            =   1950
+            TabIndex        =   145
+            ToolTipText     =   "Check this box to enable the automatic start of the program when Windows is started."
+            Top             =   165
             Width           =   4020
          End
          Begin VB.Label lblGeneral 
             Caption         =   "When checked this box enables the double click functionality. That's it! *"
             Height          =   375
             Index           =   2
-            Left            =   1995
-            TabIndex        =   174
+            Left            =   1965
+            TabIndex        =   158
             Tag             =   "lblRefreshInterval"
-            Top             =   630
+            Top             =   660
             Width           =   3570
-         End
-         Begin VB.Label lblGeneral 
-            Caption         =   "Widget Functions :"
-            Height          =   375
-            Index           =   1
-            Left            =   435
-            TabIndex        =   162
-            Tag             =   "lblRefreshInterval"
-            Top             =   285
-            Width           =   1740
          End
          Begin VB.Label lblGeneral 
             Caption         =   "Auto Start :"
             Height          =   375
             Index           =   11
             Left            =   960
-            TabIndex        =   160
+            TabIndex        =   144
             Tag             =   "lblRefreshInterval"
             Top             =   1245
+            Width           =   1740
+         End
+         Begin VB.Label lblGeneral 
+            Caption         =   "Widget Functions :"
+            Height          =   375
+            Index           =   1
+            Left            =   420
+            TabIndex        =   146
+            Tag             =   "lblRefreshInterval"
+            Top             =   285
             Width           =   1740
          End
       End
@@ -82,7 +686,7 @@ Begin VB.Form widgetPrefs
       Caption         =   "About"
       Height          =   8580
       Left            =   240
-      TabIndex        =   88
+      TabIndex        =   72
       Top             =   1155
       Visible         =   0   'False
       Width           =   8520
@@ -100,7 +704,7 @@ Begin VB.Form widgetPrefs
          Height          =   360
          Left            =   6765
          Style           =   1  'Graphical
-         TabIndex        =   148
+         TabIndex        =   132
          ToolTipText     =   "Here you can visit the update location where you can download new versions of the programs."
          Top             =   300
          Width           =   1470
@@ -119,7 +723,7 @@ Begin VB.Form widgetPrefs
          Height          =   360
          Left            =   6765
          Style           =   1  'Graphical
-         TabIndex        =   89
+         TabIndex        =   73
          ToolTipText     =   "Opens a browser window and sends you to our donate page on Amazon"
          Top             =   1800
          Width           =   1470
@@ -128,7 +732,7 @@ Begin VB.Form widgetPrefs
          BorderStyle     =   0  'None
          Height          =   6225
          Left            =   7980
-         TabIndex        =   102
+         TabIndex        =   86
          Top             =   2205
          Width           =   420
       End
@@ -140,8 +744,8 @@ Begin VB.Form widgetPrefs
          Left            =   300
          MultiLine       =   -1  'True
          ScrollBars      =   2  'Vertical
-         TabIndex        =   101
-         Text            =   "frmPrefs.frx":0CCA
+         TabIndex        =   85
+         Text            =   "frmPrefs.frx":0F38
          Top             =   2205
          Width           =   7935
       End
@@ -159,7 +763,7 @@ Begin VB.Form widgetPrefs
          Height          =   360
          Left            =   6765
          Style           =   1  'Graphical
-         TabIndex        =   92
+         TabIndex        =   76
          ToolTipText     =   "This gives access to the debugging tool"
          Top             =   1425
          Width           =   1470
@@ -178,7 +782,7 @@ Begin VB.Form widgetPrefs
          Height          =   360
          Left            =   6765
          Style           =   1  'Graphical
-         TabIndex        =   91
+         TabIndex        =   75
          ToolTipText     =   "This will link you to the Rocket/Steamy dock users Group"
          Top             =   1050
          Width           =   1470
@@ -197,46 +801,10 @@ Begin VB.Form widgetPrefs
          Height          =   360
          Left            =   6765
          Style           =   1  'Graphical
-         TabIndex        =   90
+         TabIndex        =   74
          ToolTipText     =   "Here you can visit the update location where you can download new versions of the programs."
          Top             =   675
          Width           =   1470
-      End
-      Begin VB.Label lblDotDot 
-         BackStyle       =   0  'Transparent
-         Caption         =   ".        ."
-         BeginProperty Font 
-            Name            =   "Centurion Light SF"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   225
-         Left            =   2940
-         TabIndex        =   106
-         Top             =   510
-         Width           =   495
-      End
-      Begin VB.Label lblRevisionNum 
-         BackStyle       =   0  'Transparent
-         Caption         =   "0"
-         BeginProperty Font 
-            Name            =   "Centurion Light SF"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   240
-         Left            =   3450
-         TabIndex        =   105
-         Top             =   510
-         Width           =   525
       End
       Begin VB.Label lblMajorVersion 
          BackStyle       =   0  'Transparent
@@ -251,8 +819,8 @@ Begin VB.Form widgetPrefs
             Strikethrough   =   0   'False
          EndProperty
          Height          =   240
-         Left            =   2730
-         TabIndex        =   104
+         Left            =   2445
+         TabIndex        =   88
          Top             =   510
          Width           =   225
       End
@@ -269,8 +837,8 @@ Begin VB.Form widgetPrefs
             Strikethrough   =   0   'False
          EndProperty
          Height          =   240
-         Left            =   3090
-         TabIndex        =   103
+         Left            =   2790
+         TabIndex        =   87
          Top             =   510
          Width           =   225
       End
@@ -287,8 +855,8 @@ Begin VB.Form widgetPrefs
          EndProperty
          Height          =   225
          Index           =   8
-         Left            =   2715
-         TabIndex        =   100
+         Left            =   2430
+         TabIndex        =   84
          Top             =   855
          Width           =   2175
       End
@@ -305,8 +873,8 @@ Begin VB.Form widgetPrefs
          EndProperty
          Height          =   225
          Index           =   7
-         Left            =   1050
-         TabIndex        =   99
+         Left            =   885
+         TabIndex        =   83
          Top             =   855
          Width           =   795
       End
@@ -323,8 +891,8 @@ Begin VB.Form widgetPrefs
          EndProperty
          Height          =   225
          Index           =   6
-         Left            =   1065
-         TabIndex        =   98
+         Left            =   900
+         TabIndex        =   82
          Top             =   495
          Width           =   795
       End
@@ -341,8 +909,8 @@ Begin VB.Form widgetPrefs
          EndProperty
          Height          =   225
          Index           =   5
-         Left            =   2715
-         TabIndex        =   97
+         Left            =   2430
+         TabIndex        =   81
          Top             =   1215
          Width           =   2175
       End
@@ -359,8 +927,8 @@ Begin VB.Form widgetPrefs
          EndProperty
          Height          =   225
          Index           =   4
-         Left            =   1050
-         TabIndex        =   96
+         Left            =   885
+         TabIndex        =   80
          Top             =   1215
          Width           =   1470
       End
@@ -377,8 +945,8 @@ Begin VB.Form widgetPrefs
          EndProperty
          Height          =   225
          Index           =   3
-         Left            =   1050
-         TabIndex        =   95
+         Left            =   885
+         TabIndex        =   79
          Top             =   1560
          Width           =   1470
       End
@@ -395,8 +963,8 @@ Begin VB.Form widgetPrefs
          EndProperty
          Height          =   225
          Index           =   2
-         Left            =   2715
-         TabIndex        =   94
+         Left            =   2430
+         TabIndex        =   78
          Top             =   1560
          Width           =   3735
       End
@@ -413,339 +981,53 @@ Begin VB.Form widgetPrefs
          EndProperty
          Height          =   225
          Index           =   1
-         Left            =   3810
-         TabIndex        =   93
+         Left            =   3525
+         TabIndex        =   77
          Top             =   510
-         Width           =   2655
+         Width           =   3000
       End
-   End
-   Begin VB.Timer tmrPrefsMonitorSaveHeight 
-      Interval        =   5000
-      Left            =   -90
-      Top             =   5220
-   End
-   Begin VB.Timer tmrPrefsScreenResolution 
-      Enabled         =   0   'False
-      Interval        =   1500
-      Left            =   -90
-      Top             =   6420
-   End
-   Begin VB.Frame fraDevelopmentButton 
-      BorderStyle     =   0  'None
-      Height          =   1140
-      Left            =   5490
-      TabIndex        =   38
-      Top             =   0
-      Width           =   1065
-      Begin VB.Label lblDevelopment 
-         Caption         =   "Development"
+      Begin VB.Label lblDotDot 
+         BackStyle       =   0  'Transparent
+         Caption         =   ".        ."
+         BeginProperty Font 
+            Name            =   "Centurion Light SF"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   225
+         Left            =   2610
+         TabIndex        =   90
+         Top             =   510
+         Width           =   495
+      End
+      Begin VB.Label lblRevisionNum 
+         BackStyle       =   0  'Transparent
+         Caption         =   "0"
+         BeginProperty Font 
+            Name            =   "Centurion Light SF"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          Height          =   240
-         Left            =   45
-         TabIndex        =   39
-         Top             =   855
-         Width           =   960
-      End
-      Begin VB.Image imgDevelopment 
-         Height          =   600
-         Left            =   150
-         Picture         =   "frmPrefs.frx":1C81
-         Stretch         =   -1  'True
-         Top             =   225
-         Width           =   600
-      End
-      Begin VB.Image imgDevelopmentClicked 
-         Height          =   600
-         Left            =   160
-         Picture         =   "frmPrefs.frx":2239
-         Stretch         =   -1  'True
-         Top             =   225
-         Width           =   600
-      End
-   End
-   Begin VB.Timer tmrWritePosition 
-      Enabled         =   0   'False
-      Interval        =   5000
-      Left            =   -180
-      Top             =   6975
-   End
-   Begin VB.CheckBox chkEnableResizing 
-      Caption         =   "Enable Corner Resize"
-      Height          =   210
-      Left            =   3240
-      TabIndex        =   119
-      Top             =   10125
-      Visible         =   0   'False
-      Width           =   2250
-   End
-   Begin VB.Frame fraAboutButton 
-      BorderStyle     =   0  'None
-      Height          =   1140
-      Left            =   7695
-      TabIndex        =   86
-      Top             =   0
-      Width           =   975
-      Begin VB.Label lblAbout 
-         Caption         =   "About"
-         Height          =   240
-         Index           =   0
-         Left            =   255
-         TabIndex        =   87
-         Top             =   855
-         Width           =   615
-      End
-      Begin VB.Image imgAbout 
-         Height          =   600
-         Left            =   160
-         Picture         =   "frmPrefs.frx":25BF
-         Stretch         =   -1  'True
-         Top             =   225
-         Width           =   600
-      End
-      Begin VB.Image imgAboutClicked 
-         Height          =   600
-         Left            =   160
-         Picture         =   "frmPrefs.frx":2B47
-         Stretch         =   -1  'True
-         Top             =   225
-         Width           =   600
-      End
-   End
-   Begin VB.Frame fraConfigButton 
-      BorderStyle     =   0  'None
-      Height          =   1140
-      Left            =   1215
-      TabIndex        =   40
-      Top             =   -15
-      Width           =   930
-      Begin VB.Label lblConfig 
-         Caption         =   "Config."
-         Height          =   240
-         Index           =   0
-         Left            =   270
-         TabIndex        =   41
-         Top             =   855
-         Width           =   510
-      End
-      Begin VB.Image imgConfig 
-         Height          =   600
-         Left            =   165
-         Picture         =   "frmPrefs.frx":3032
-         Stretch         =   -1  'True
-         Top             =   240
-         Width           =   600
-      End
-      Begin VB.Image imgConfigClicked 
-         Height          =   600
-         Left            =   165
-         Picture         =   "frmPrefs.frx":3611
-         Stretch         =   -1  'True
-         Top             =   225
-         Width           =   600
-      End
-   End
-   Begin VB.Frame fraPositionButton 
-      BorderStyle     =   0  'None
-      Height          =   1140
-      Left            =   4410
-      TabIndex        =   36
-      Top             =   0
-      Width           =   930
-      Begin VB.Label lblPosition 
-         Caption         =   "Position"
-         Height          =   240
-         Index           =   0
-         Left            =   180
-         TabIndex        =   37
-         Top             =   855
-         Width           =   615
-      End
-      Begin VB.Image imgPosition 
-         Height          =   600
-         Left            =   160
-         Picture         =   "frmPrefs.frx":3B16
-         Stretch         =   -1  'True
-         Top             =   225
-         Width           =   600
-      End
-      Begin VB.Image imgPositionClicked 
-         Height          =   600
-         Left            =   160
-         Picture         =   "frmPrefs.frx":40E7
-         Stretch         =   -1  'True
-         Top             =   225
-         Width           =   600
-      End
-   End
-   Begin VB.CommandButton btnSave 
-      Caption         =   "&Save"
-      Enabled         =   0   'False
-      Height          =   360
-      Left            =   6075
-      Style           =   1  'Graphical
-      TabIndex        =   6
-      ToolTipText     =   "Save the changes you have made to the preferences"
-      Top             =   10035
-      Width           =   1320
-   End
-   Begin VB.CommandButton btnHelp 
-      Caption         =   "Help"
-      Height          =   360
-      Left            =   120
-      Style           =   1  'Graphical
-      TabIndex        =   35
-      ToolTipText     =   "Open the help utility"
-      Top             =   10035
-      Width           =   1320
-   End
-   Begin VB.Frame fraSoundsButton 
-      BorderStyle     =   0  'None
-      Height          =   1140
-      Left            =   3315
-      TabIndex        =   11
-      Top             =   -15
-      Width           =   930
-      Begin VB.Label lblSounds 
-         Caption         =   "Sounds"
-         Height          =   240
-         Left            =   210
-         TabIndex        =   12
-         Top             =   870
-         Width           =   615
-      End
-      Begin VB.Image imgSounds 
-         Height          =   600
-         Left            =   160
-         Picture         =   "frmPrefs.frx":4485
-         Stretch         =   -1  'True
-         Top             =   225
-         Width           =   600
-      End
-      Begin VB.Image imgSoundsClicked 
-         Height          =   600
-         Left            =   160
-         Picture         =   "frmPrefs.frx":4A44
-         Stretch         =   -1  'True
-         Top             =   225
-         Width           =   600
-      End
-   End
-   Begin VB.Timer themeTimer 
-      Enabled         =   0   'False
-      Interval        =   10000
-      Left            =   -90
-      Top             =   5835
-   End
-   Begin VB.CommandButton btnClose 
-      Caption         =   "&Close"
-      Height          =   360
-      Left            =   7440
-      Style           =   1  'Graphical
-      TabIndex        =   7
-      ToolTipText     =   "Close the utility"
-      Top             =   10035
-      Width           =   1320
-   End
-   Begin VB.Frame fraWindowButton 
-      BorderStyle     =   0  'None
-      Height          =   1140
-      Left            =   6615
-      TabIndex        =   4
-      Top             =   0
-      Width           =   975
-      Begin VB.Label lblWindow 
-         Caption         =   "Window"
-         Height          =   240
-         Left            =   180
-         TabIndex        =   5
-         Top             =   855
-         Width           =   615
-      End
-      Begin VB.Image imgWindow 
-         Height          =   600
-         Left            =   160
-         Picture         =   "frmPrefs.frx":4F14
-         Stretch         =   -1  'True
-         Top             =   225
-         Width           =   600
-      End
-      Begin VB.Image imgWindowClicked 
-         Height          =   600
-         Left            =   160
-         Picture         =   "frmPrefs.frx":53DE
-         Stretch         =   -1  'True
-         Top             =   225
-         Width           =   600
-      End
-   End
-   Begin VB.Frame fraFontsButton 
-      BorderStyle     =   0  'None
-      Height          =   1140
-      Left            =   2280
-      TabIndex        =   2
-      Top             =   0
-      Width           =   930
-      Begin VB.Label lblFonts 
-         Caption         =   "Fonts"
-         Height          =   240
-         Left            =   270
-         TabIndex        =   3
-         Top             =   855
-         Width           =   510
-      End
-      Begin VB.Image imgFonts 
-         Height          =   600
-         Left            =   180
-         Picture         =   "frmPrefs.frx":578A
-         Stretch         =   -1  'True
-         Top             =   195
-         Width           =   600
-      End
-      Begin VB.Image imgFontsClicked 
-         Height          =   600
-         Left            =   180
-         Picture         =   "frmPrefs.frx":5CE0
-         Stretch         =   -1  'True
-         Top             =   195
-         Width           =   600
-      End
-   End
-   Begin VB.Frame fraGeneralButton 
-      Height          =   1140
-      Left            =   240
-      TabIndex        =   0
-      Top             =   -15
-      Width           =   930
-      Begin VB.Image imgGeneral 
-         Appearance      =   0  'Flat
-         Height          =   600
-         Left            =   165
-         Picture         =   "frmPrefs.frx":6179
-         Stretch         =   -1  'True
-         Top             =   225
-         Width           =   600
-      End
-      Begin VB.Label lblGeneral 
-         Caption         =   "General"
-         Height          =   240
-         Index           =   0
-         Left            =   195
-         TabIndex        =   1
-         Top             =   855
-         Width           =   705
-      End
-      Begin VB.Image imgGeneralClicked 
-         Height          =   600
-         Left            =   165
-         Stretch         =   -1  'True
-         Top             =   240
-         Width           =   600
+         Left            =   3090
+         TabIndex        =   89
+         Top             =   510
+         Width           =   525
       End
    End
    Begin VB.Frame fraSounds 
       Caption         =   "Sounds"
       Height          =   2280
       Left            =   855
-      TabIndex        =   13
+      TabIndex        =   5
       Top             =   1230
       Visible         =   0   'False
       Width           =   7965
@@ -753,14 +1035,14 @@ Begin VB.Form widgetPrefs
          BorderStyle     =   0  'None
          Height          =   1875
          Left            =   765
-         TabIndex        =   24
+         TabIndex        =   16
          Top             =   285
          Width           =   6420
          Begin VB.CheckBox chkEnableSounds 
             Caption         =   "Enable ALL sounds for the whole widget."
             Height          =   225
             Left            =   1485
-            TabIndex        =   34
+            TabIndex        =   26
             ToolTipText     =   "Check this box to enable or disable all of the sounds used during any animation on the main screen."
             Top             =   285
             Width           =   4485
@@ -770,7 +1052,7 @@ Begin VB.Form widgetPrefs
             Height          =   540
             Index           =   4
             Left            =   885
-            TabIndex        =   135
+            TabIndex        =   119
             Tag             =   "lblSharedInputFile"
             Top             =   750
             Width           =   4680
@@ -780,7 +1062,7 @@ Begin VB.Form widgetPrefs
             Height          =   255
             Index           =   3
             Left            =   885
-            TabIndex        =   85
+            TabIndex        =   71
             Tag             =   "lblSharedInputFile"
             Top             =   285
             Width           =   765
@@ -791,21 +1073,21 @@ Begin VB.Form widgetPrefs
       Caption         =   "Fonts"
       Height          =   5565
       Left            =   255
-      TabIndex        =   9
+      TabIndex        =   3
       Top             =   1230
       Width           =   8280
       Begin VB.Frame fraFontsInner 
          BorderStyle     =   0  'None
          Height          =   5010
          Left            =   690
-         TabIndex        =   25
+         TabIndex        =   17
          Top             =   360
          Width           =   6105
          Begin VB.TextBox txtDisplayScreenFont 
             Height          =   315
             Left            =   1695
             Locked          =   -1  'True
-            TabIndex        =   144
+            TabIndex        =   128
             Text            =   "Courier  New"
             Top             =   3075
             Width           =   3285
@@ -815,7 +1097,7 @@ Begin VB.Form widgetPrefs
             Height          =   300
             Left            =   5010
             Style           =   1  'Graphical
-            TabIndex        =   143
+            TabIndex        =   127
             Top             =   3075
             Width           =   585
          End
@@ -823,7 +1105,7 @@ Begin VB.Form widgetPrefs
             Height          =   315
             Left            =   1695
             Locked          =   -1  'True
-            TabIndex        =   142
+            TabIndex        =   126
             Text            =   "8"
             Top             =   3615
             Width           =   510
@@ -833,7 +1115,7 @@ Begin VB.Form widgetPrefs
             Height          =   300
             Left            =   1680
             Style           =   1  'Graphical
-            TabIndex        =   132
+            TabIndex        =   116
             Top             =   4230
             Width           =   885
          End
@@ -841,7 +1123,7 @@ Begin VB.Form widgetPrefs
             Height          =   315
             Left            =   4200
             Locked          =   -1  'True
-            TabIndex        =   120
+            TabIndex        =   104
             ToolTipText     =   "Disabled for manual input. Shows the current font size when form resizing is enabled."
             Top             =   1065
             Visible         =   0   'False
@@ -851,7 +1133,7 @@ Begin VB.Form widgetPrefs
             Height          =   315
             Left            =   1710
             Locked          =   -1  'True
-            TabIndex        =   28
+            TabIndex        =   20
             Text            =   "8"
             ToolTipText     =   "Disabled for manual input. Choose a font size using the font selector to be used within this preferences window only"
             Top             =   1065
@@ -862,7 +1144,7 @@ Begin VB.Form widgetPrefs
             Height          =   300
             Left            =   5025
             Style           =   1  'Graphical
-            TabIndex        =   27
+            TabIndex        =   19
             Top             =   90
             Width           =   585
          End
@@ -870,17 +1152,17 @@ Begin VB.Form widgetPrefs
             Height          =   315
             Left            =   1710
             Locked          =   -1  'True
-            TabIndex        =   26
+            TabIndex        =   18
             Text            =   "Times New Roman"
             Top             =   90
             Width           =   3285
          End
          Begin VB.Label lblFontsTab 
-            Caption         =   $"frmPrefs.frx":77C3
+            Caption         =   $"frmPrefs.frx":1EEF
             Height          =   1710
             Index           =   0
             Left            =   1680
-            TabIndex        =   156
+            TabIndex        =   140
             ToolTipText     =   "We suggest Centurion Light SF at 8pt - which you will find in the FCW program folder"
             Top             =   1545
             Width           =   4455
@@ -890,7 +1172,7 @@ Begin VB.Form widgetPrefs
             Height          =   480
             Index           =   9
             Left            =   2415
-            TabIndex        =   147
+            TabIndex        =   131
             Top             =   3600
             Width           =   4035
          End
@@ -899,7 +1181,7 @@ Begin VB.Form widgetPrefs
             Height          =   300
             Index           =   8
             Left            =   585
-            TabIndex        =   146
+            TabIndex        =   130
             Tag             =   "lblPrefsFont"
             Top             =   3105
             Width           =   1230
@@ -909,7 +1191,7 @@ Begin VB.Form widgetPrefs
             Height          =   330
             Index           =   5
             Left            =   165
-            TabIndex        =   145
+            TabIndex        =   129
             Tag             =   "lblPrefsFontSize"
             Top             =   3645
             Width           =   1590
@@ -919,7 +1201,7 @@ Begin VB.Form widgetPrefs
             Height          =   480
             Index           =   4
             Left            =   2670
-            TabIndex        =   133
+            TabIndex        =   117
             Top             =   4170
             Width           =   3360
          End
@@ -928,7 +1210,7 @@ Begin VB.Form widgetPrefs
             Height          =   300
             Index           =   1
             Left            =   405
-            TabIndex        =   131
+            TabIndex        =   115
             Tag             =   "lblPrefsFont"
             Top             =   4275
             Width           =   1470
@@ -938,7 +1220,7 @@ Begin VB.Form widgetPrefs
             Height          =   315
             Index           =   10
             Left            =   4920
-            TabIndex        =   121
+            TabIndex        =   105
             Top             =   1110
             Visible         =   0   'False
             Width           =   2400
@@ -948,7 +1230,7 @@ Begin VB.Form widgetPrefs
             Height          =   480
             Index           =   7
             Left            =   2310
-            TabIndex        =   32
+            TabIndex        =   24
             Top             =   1095
             Width           =   2400
          End
@@ -957,7 +1239,7 @@ Begin VB.Form widgetPrefs
             Height          =   330
             Index           =   3
             Left            =   435
-            TabIndex        =   31
+            TabIndex        =   23
             Tag             =   "lblPrefsFontSize"
             Top             =   1095
             Width           =   1230
@@ -967,7 +1249,7 @@ Begin VB.Form widgetPrefs
             Height          =   300
             Index           =   2
             Left            =   360
-            TabIndex        =   30
+            TabIndex        =   22
             Tag             =   "lblPrefsFont"
             Top             =   120
             Width           =   1665
@@ -977,196 +1259,9 @@ Begin VB.Form widgetPrefs
             Height          =   480
             Index           =   6
             Left            =   1695
-            TabIndex        =   29
+            TabIndex        =   21
             Top             =   480
             Width           =   4035
-         End
-      End
-   End
-   Begin VB.Frame fraWindow 
-      Caption         =   "Window"
-      Height          =   7935
-      Left            =   225
-      TabIndex        =   10
-      Top             =   1620
-      Width           =   8235
-      Begin VB.Frame fraWindowInner 
-         BorderStyle     =   0  'None
-         Height          =   7500
-         Left            =   165
-         TabIndex        =   14
-         Top             =   345
-         Width           =   7005
-         Begin vb6projectCCRSlider.Slider sliOpacity 
-            Height          =   390
-            Left            =   2115
-            TabIndex        =   150
-            Top             =   4575
-            Width           =   3870
-            _ExtentX        =   6826
-            _ExtentY        =   688
-            Min             =   20
-            Max             =   100
-            Value           =   20
-            SmallChange     =   2
-            SelStart        =   20
-         End
-         Begin VB.ComboBox cmbMultiMonitorResize 
-            Height          =   315
-            Left            =   2220
-            Style           =   2  'Dropdown List
-            TabIndex        =   138
-            Top             =   5805
-            Width           =   3720
-         End
-         Begin VB.Frame fraHiding 
-            BorderStyle     =   0  'None
-            Height          =   2010
-            Left            =   1395
-            TabIndex        =   108
-            Top             =   2325
-            Width           =   5130
-            Begin VB.ComboBox cmbHidingTime 
-               Height          =   315
-               Left            =   825
-               Style           =   2  'Dropdown List
-               TabIndex        =   111
-               Top             =   1605
-               Width           =   3720
-            End
-            Begin VB.CheckBox chkWidgetHidden 
-               Caption         =   "Hiding Widget *"
-               Height          =   225
-               Left            =   855
-               TabIndex        =   109
-               Top             =   210
-               Width           =   2955
-            End
-            Begin VB.Label lblWindowLevel 
-               Caption         =   "Hiding :"
-               Height          =   345
-               Index           =   2
-               Left            =   90
-               TabIndex        =   112
-               Top             =   210
-               Width           =   720
-            End
-            Begin VB.Label lblWindowLevel 
-               Caption         =   $"frmPrefs.frx":7901
-               Height          =   975
-               Index           =   1
-               Left            =   855
-               TabIndex        =   110
-               Top             =   600
-               Width           =   3900
-            End
-         End
-         Begin VB.ComboBox cmbWindowLevel 
-            Height          =   315
-            Left            =   2220
-            Style           =   2  'Dropdown List
-            TabIndex        =   16
-            Top             =   0
-            Width           =   3720
-         End
-         Begin VB.CheckBox chkIgnoreMouse 
-            Caption         =   "Ignore Mouse *"
-            Height          =   225
-            Left            =   2250
-            TabIndex        =   15
-            ToolTipText     =   "Checking this box causes the program to ignore all mouse events."
-            Top             =   1500
-            Width           =   2535
-         End
-         Begin VB.Label lblWindowLevel 
-            Caption         =   "Multi-Monitor Resizing :"
-            Height          =   255
-            Index           =   11
-            Left            =   375
-            TabIndex        =   137
-            Top             =   5835
-            Width           =   1830
-         End
-         Begin VB.Label lblWindowLevel 
-            Caption         =   $"frmPrefs.frx":79A4
-            Height          =   1140
-            Index           =   10
-            Left            =   2235
-            TabIndex        =   136
-            Top             =   6255
-            Width           =   4050
-         End
-         Begin VB.Label lblWindowLevel 
-            Caption         =   "This setting controls the relative layering of this widget. You may use it to place it on top of other windows or underneath. "
-            Height          =   660
-            Index           =   3
-            Left            =   2235
-            TabIndex        =   117
-            Top             =   570
-            Width           =   3810
-         End
-         Begin VB.Label lblWindowLevel 
-            Caption         =   "Window Level :"
-            Height          =   345
-            Index           =   0
-            Left            =   915
-            TabIndex        =   23
-            Top             =   60
-            Width           =   1740
-         End
-         Begin VB.Label lblWindowLevel 
-            Caption         =   "20%"
-            Height          =   315
-            Index           =   7
-            Left            =   2205
-            TabIndex        =   22
-            Top             =   5070
-            Width           =   345
-         End
-         Begin VB.Label lblWindowLevel 
-            Caption         =   "100%"
-            Height          =   315
-            Index           =   9
-            Left            =   5565
-            TabIndex        =   21
-            Top             =   5070
-            Width           =   405
-         End
-         Begin VB.Label lblWindowLevel 
-            Caption         =   "60%"
-            Height          =   315
-            Index           =   8
-            Left            =   3975
-            TabIndex        =   20
-            Top             =   5070
-            Width           =   840
-         End
-         Begin VB.Label lblWindowLevel 
-            Caption         =   "Opacity:"
-            Height          =   315
-            Index           =   6
-            Left            =   1470
-            TabIndex        =   19
-            Top             =   4620
-            Width           =   780
-         End
-         Begin VB.Label lblWindowLevel 
-            Caption         =   "Set the program transparency level."
-            Height          =   330
-            Index           =   5
-            Left            =   2250
-            TabIndex        =   18
-            Top             =   5385
-            Width           =   3810
-         End
-         Begin VB.Label lblWindowLevel 
-            Caption         =   "Checking this box causes the program to ignore all mouse events except right click menu interactions."
-            Height          =   660
-            Index           =   4
-            Left            =   2235
-            TabIndex        =   17
-            Top             =   1890
-            Width           =   3810
          End
       End
    End
@@ -1174,7 +1269,7 @@ Begin VB.Form widgetPrefs
       Caption         =   "Development"
       Height          =   6210
       Left            =   240
-      TabIndex        =   44
+      TabIndex        =   30
       Top             =   1200
       Visible         =   0   'False
       Width           =   8520
@@ -1182,14 +1277,14 @@ Begin VB.Form widgetPrefs
          BorderStyle     =   0  'None
          Height          =   5595
          Left            =   870
-         TabIndex        =   45
+         TabIndex        =   31
          Top             =   300
          Width           =   7455
          Begin VB.Frame fraDefaultEditor 
             BorderStyle     =   0  'None
             Height          =   2370
             Left            =   75
-            TabIndex        =   122
+            TabIndex        =   106
             Top             =   3165
             Width           =   7290
             Begin VB.CommandButton btnDefaultEditor 
@@ -1197,7 +1292,7 @@ Begin VB.Form widgetPrefs
                Height          =   300
                Left            =   5115
                Style           =   1  'Graphical
-               TabIndex        =   124
+               TabIndex        =   108
                ToolTipText     =   "Click to select the .vbp file to edit the program - You need to have access to the source!"
                Top             =   210
                Width           =   315
@@ -1205,27 +1300,27 @@ Begin VB.Form widgetPrefs
             Begin VB.TextBox txtDefaultEditor 
                Height          =   315
                Left            =   1440
-               TabIndex        =   123
+               TabIndex        =   107
                Text            =   " eg. E:\vb6\fire call\FireCallWin.vbp"
                Top             =   195
                Width           =   3660
             End
             Begin VB.Label lblGitHub 
-               Caption         =   $"frmPrefs.frx":7ABB
+               Caption         =   $"frmPrefs.frx":202D
                ForeColor       =   &H8000000D&
                Height          =   915
                Left            =   1560
-               TabIndex        =   127
+               TabIndex        =   111
                ToolTipText     =   "Double Click to visit github"
                Top             =   1440
                Width           =   4935
             End
             Begin VB.Label lblDebug 
-               Caption         =   $"frmPrefs.frx":7B82
+               Caption         =   $"frmPrefs.frx":20F4
                Height          =   930
                Index           =   9
                Left            =   1545
-               TabIndex        =   126
+               TabIndex        =   110
                Top             =   690
                Width           =   4785
             End
@@ -1234,7 +1329,7 @@ Begin VB.Form widgetPrefs
                Height          =   255
                Index           =   7
                Left            =   285
-               TabIndex        =   125
+               TabIndex        =   109
                Tag             =   "lblSharedInputFile"
                Top             =   225
                Width           =   1350
@@ -1243,7 +1338,7 @@ Begin VB.Form widgetPrefs
          Begin VB.TextBox txtDblClickCommand 
             Height          =   315
             Left            =   1515
-            TabIndex        =   53
+            TabIndex        =   39
             ToolTipText     =   "Enter a Windows command for the gauge to operate when double-clicked."
             Top             =   1095
             Width           =   3660
@@ -1253,7 +1348,7 @@ Begin VB.Form widgetPrefs
             Height          =   300
             Left            =   5175
             Style           =   1  'Graphical
-            TabIndex        =   50
+            TabIndex        =   36
             ToolTipText     =   "Click to select a particular file for the gauge to run or open when double-clicked."
             Top             =   2250
             Width           =   315
@@ -1261,18 +1356,18 @@ Begin VB.Form widgetPrefs
          Begin VB.TextBox txtOpenFile 
             Height          =   315
             Left            =   1515
-            TabIndex        =   49
+            TabIndex        =   35
             ToolTipText     =   "Enter a particular file for the gauge to run or open when double-clicked."
             Top             =   2235
             Width           =   3660
          End
          Begin VB.ComboBox cmbDebug 
             Height          =   315
-            ItemData        =   "frmPrefs.frx":7C26
+            ItemData        =   "frmPrefs.frx":2198
             Left            =   1530
-            List            =   "frmPrefs.frx":7C28
+            List            =   "frmPrefs.frx":219A
             Style           =   2  'Dropdown List
-            TabIndex        =   46
+            TabIndex        =   32
             ToolTipText     =   "Choose to set debug mode."
             Top             =   -15
             Width           =   2160
@@ -1282,7 +1377,7 @@ Begin VB.Form widgetPrefs
             Height          =   510
             Index           =   1
             Left            =   -15
-            TabIndex        =   55
+            TabIndex        =   41
             Tag             =   "lblPrefixString"
             Top             =   1155
             Width           =   1545
@@ -1292,7 +1387,7 @@ Begin VB.Form widgetPrefs
             Height          =   375
             Index           =   6
             Left            =   1560
-            TabIndex        =   54
+            TabIndex        =   40
             Top             =   2730
             Width           =   3705
          End
@@ -1301,7 +1396,7 @@ Begin VB.Form widgetPrefs
             Height          =   570
             Index           =   5
             Left            =   1590
-            TabIndex        =   52
+            TabIndex        =   38
             Tag             =   "lblSharedInputFileDesc"
             Top             =   1605
             Width           =   4410
@@ -1311,7 +1406,7 @@ Begin VB.Form widgetPrefs
             Height          =   255
             Index           =   4
             Left            =   645
-            TabIndex        =   51
+            TabIndex        =   37
             Tag             =   "lblSharedInputFile"
             Top             =   2280
             Width           =   1350
@@ -1321,7 +1416,7 @@ Begin VB.Form widgetPrefs
             Height          =   495
             Index           =   2
             Left            =   1545
-            TabIndex        =   48
+            TabIndex        =   34
             Tag             =   "lblAlarmSoundDesc"
             Top             =   450
             Width           =   4455
@@ -1331,7 +1426,7 @@ Begin VB.Form widgetPrefs
             Height          =   375
             Index           =   0
             Left            =   855
-            TabIndex        =   47
+            TabIndex        =   33
             Tag             =   "lblAlarmSound"
             Top             =   45
             Width           =   1740
@@ -1342,7 +1437,7 @@ Begin VB.Form widgetPrefs
       Caption         =   "Position"
       Height          =   7440
       Left            =   270
-      TabIndex        =   42
+      TabIndex        =   28
       Top             =   1230
       Visible         =   0   'False
       Width           =   8520
@@ -1350,13 +1445,13 @@ Begin VB.Form widgetPrefs
          BorderStyle     =   0  'None
          Height          =   6960
          Left            =   150
-         TabIndex        =   43
+         TabIndex        =   29
          Top             =   300
          Width           =   7680
          Begin VB.TextBox txtLandscapeHoffset 
             Height          =   315
             Left            =   2250
-            TabIndex        =   67
+            TabIndex        =   53
             Top             =   4425
             Width           =   2130
          End
@@ -1364,7 +1459,7 @@ Begin VB.Form widgetPrefs
             Caption         =   "Widget Position Locked. *"
             Height          =   225
             Left            =   2265
-            TabIndex        =   115
+            TabIndex        =   99
             ToolTipText     =   "Checking this box turns off the ability to drag the program with the mouse, locking it in position."
             Top             =   3465
             Width           =   2505
@@ -1372,7 +1467,7 @@ Begin VB.Form widgetPrefs
          Begin VB.TextBox txtPortraitYoffset 
             Height          =   315
             Left            =   2250
-            TabIndex        =   73
+            TabIndex        =   59
             ToolTipText     =   "Enter a prefix/nickname for outgoing messages."
             Top             =   6465
             Width           =   2130
@@ -1380,7 +1475,7 @@ Begin VB.Form widgetPrefs
          Begin VB.TextBox txtPortraitHoffset 
             Height          =   315
             Left            =   2250
-            TabIndex        =   71
+            TabIndex        =   57
             ToolTipText     =   "Enter a prefix/nickname for outgoing messages."
             Top             =   6000
             Width           =   2130
@@ -1388,7 +1483,7 @@ Begin VB.Form widgetPrefs
          Begin VB.TextBox txtLandscapeVoffset 
             Height          =   315
             Left            =   2250
-            TabIndex        =   69
+            TabIndex        =   55
             ToolTipText     =   "Enter a prefix/nickname for outgoing messages."
             Top             =   4875
             Width           =   2130
@@ -1397,7 +1492,7 @@ Begin VB.Form widgetPrefs
             Height          =   315
             Left            =   2250
             Style           =   2  'Dropdown List
-            TabIndex        =   65
+            TabIndex        =   51
             Top             =   3930
             Width           =   2160
          End
@@ -1405,7 +1500,7 @@ Begin VB.Form widgetPrefs
             Height          =   315
             Left            =   2250
             Style           =   2  'Dropdown List
-            TabIndex        =   62
+            TabIndex        =   48
             ToolTipText     =   "Choose the alarm sound."
             Top             =   5505
             Width           =   2160
@@ -1414,7 +1509,7 @@ Begin VB.Form widgetPrefs
             Height          =   315
             Left            =   2265
             Style           =   2  'Dropdown List
-            TabIndex        =   59
+            TabIndex        =   45
             ToolTipText     =   "Choose the alarm sound."
             Top             =   2100
             Width           =   2160
@@ -1423,7 +1518,7 @@ Begin VB.Form widgetPrefs
             Height          =   315
             Left            =   2265
             Style           =   2  'Dropdown List
-            TabIndex        =   56
+            TabIndex        =   42
             ToolTipText     =   "Choose the alarm sound."
             Top             =   0
             Width           =   2160
@@ -1433,7 +1528,7 @@ Begin VB.Form widgetPrefs
             Height          =   300
             Index           =   7
             Left            =   4530
-            TabIndex        =   129
+            TabIndex        =   113
             Tag             =   "lblPrefixString"
             Top             =   6495
             Width           =   435
@@ -1443,7 +1538,7 @@ Begin VB.Form widgetPrefs
             Height          =   300
             Index           =   5
             Left            =   4530
-            TabIndex        =   128
+            TabIndex        =   112
             Tag             =   "lblPrefixString"
             Top             =   6045
             Width           =   435
@@ -1453,7 +1548,7 @@ Begin VB.Form widgetPrefs
             Height          =   255
             Index           =   1
             Left            =   4545
-            TabIndex        =   118
+            TabIndex        =   102
             Tag             =   "lblAlarmSound"
             Top             =   45
             Width           =   345
@@ -1463,7 +1558,7 @@ Begin VB.Form widgetPrefs
             Height          =   300
             Index           =   4
             Left            =   4530
-            TabIndex        =   114
+            TabIndex        =   98
             Tag             =   "lblPrefixString"
             Top             =   4905
             Width           =   435
@@ -1473,7 +1568,7 @@ Begin VB.Form widgetPrefs
             Height          =   300
             Index           =   2
             Left            =   4530
-            TabIndex        =   113
+            TabIndex        =   97
             Tag             =   "lblPrefixString"
             Top             =   4500
             Width           =   390
@@ -1483,7 +1578,7 @@ Begin VB.Form widgetPrefs
             Height          =   510
             Index           =   17
             Left            =   645
-            TabIndex        =   74
+            TabIndex        =   60
             Tag             =   "lblPrefixString"
             Top             =   6480
             Width           =   2175
@@ -1493,7 +1588,7 @@ Begin VB.Form widgetPrefs
             Height          =   510
             Index           =   16
             Left            =   660
-            TabIndex        =   72
+            TabIndex        =   58
             Tag             =   "lblPrefixString"
             Top             =   6015
             Width           =   2175
@@ -1503,7 +1598,7 @@ Begin VB.Form widgetPrefs
             Height          =   510
             Index           =   15
             Left            =   420
-            TabIndex        =   70
+            TabIndex        =   56
             Tag             =   "lblPrefixString"
             Top             =   4905
             Width           =   2175
@@ -1513,7 +1608,7 @@ Begin VB.Form widgetPrefs
             Height          =   510
             Index           =   14
             Left            =   420
-            TabIndex        =   68
+            TabIndex        =   54
             Tag             =   "lblPrefixString"
             Top             =   4455
             Width           =   2175
@@ -1523,17 +1618,17 @@ Begin VB.Form widgetPrefs
             Height          =   435
             Index           =   13
             Left            =   450
-            TabIndex        =   66
+            TabIndex        =   52
             Tag             =   "lblAlarmSound"
             Top             =   3975
             Width           =   2115
          End
          Begin VB.Label lblPosition 
-            Caption         =   $"frmPrefs.frx":7C2A
+            Caption         =   $"frmPrefs.frx":219C
             Height          =   3435
             Index           =   12
             Left            =   5145
-            TabIndex        =   64
+            TabIndex        =   50
             Tag             =   "lblAlarmSoundDesc"
             Top             =   3480
             Width           =   2520
@@ -1543,17 +1638,17 @@ Begin VB.Form widgetPrefs
             Height          =   375
             Index           =   11
             Left            =   690
-            TabIndex        =   63
+            TabIndex        =   49
             Tag             =   "lblAlarmSound"
             Top             =   5550
             Width           =   2040
          End
          Begin VB.Label lblPosition 
-            Caption         =   $"frmPrefs.frx":7DFC
+            Caption         =   $"frmPrefs.frx":236E
             Height          =   705
             Index           =   10
             Left            =   2250
-            TabIndex        =   61
+            TabIndex        =   47
             Tag             =   "lblAlarmSoundDesc"
             Top             =   2550
             Width           =   5325
@@ -1563,17 +1658,17 @@ Begin VB.Form widgetPrefs
             Height          =   375
             Index           =   8
             Left            =   195
-            TabIndex        =   60
+            TabIndex        =   46
             Tag             =   "lblAlarmSound"
             Top             =   2145
             Width           =   2355
          End
          Begin VB.Label lblPosition 
-            Caption         =   $"frmPrefs.frx":7E9B
+            Caption         =   $"frmPrefs.frx":240D
             Height          =   3045
             Index           =   6
             Left            =   2265
-            TabIndex        =   58
+            TabIndex        =   44
             Tag             =   "lblAlarmSoundDesc"
             Top             =   450
             Width           =   5370
@@ -1583,315 +1678,277 @@ Begin VB.Form widgetPrefs
             Height          =   375
             Index           =   3
             Left            =   120
-            TabIndex        =   57
+            TabIndex        =   43
             Tag             =   "lblAlarmSound"
             Top             =   45
             Width           =   2145
          End
       End
    End
-   Begin VB.Frame fraConfig 
-      Caption         =   "Configuration"
-      Height          =   8565
-      Left            =   225
-      TabIndex        =   8
-      Top             =   1230
-      Width           =   7605
-      Begin VB.Frame fraConfigInner 
+   Begin VB.Frame fraIconGroup 
+      BorderStyle     =   0  'None
+      Height          =   1305
+      Left            =   -10
+      TabIndex        =   161
+      Top             =   0
+      Width           =   8895
+      Begin VB.Frame fraAboutButton 
          BorderStyle     =   0  'None
-         Height          =   7905
-         Left            =   450
-         TabIndex        =   33
-         Top             =   435
-         Width           =   6705
-         Begin VB.Frame fraClockTooltips 
-            BorderStyle     =   0  'None
-            Height          =   1110
-            Left            =   1785
-            TabIndex        =   152
-            Top             =   3615
-            Width           =   3345
-            Begin VB.OptionButton optWidgetTooltips 
-               Caption         =   "Disable Gauge Tooltips *"
-               Height          =   300
-               Index           =   2
-               Left            =   225
-               TabIndex        =   155
-               Top             =   795
-               Width           =   2790
-            End
-            Begin VB.OptionButton optWidgetTooltips 
-               Caption         =   "Gauge - Enable Square Tooltips"
-               Height          =   300
-               Index           =   1
-               Left            =   225
-               TabIndex        =   154
-               Top             =   465
-               Width           =   2790
-            End
-            Begin VB.OptionButton optWidgetTooltips 
-               Caption         =   "Gauge - Enable Balloon Tooltips *"
-               Height          =   315
-               Index           =   0
-               Left            =   225
-               TabIndex        =   153
-               Top             =   135
-               Width           =   3060
-            End
+         Height          =   1140
+         Left            =   7695
+         TabIndex        =   176
+         Top             =   60
+         Width           =   975
+         Begin VB.Image imgAbout 
+            Height          =   600
+            Left            =   160
+            Picture         =   "frmPrefs.frx":25A9
+            Stretch         =   -1  'True
+            Top             =   225
+            Width           =   600
          End
-         Begin vb6projectCCRSlider.Slider sliWidgetSize 
-            Height          =   390
-            Left            =   1920
-            TabIndex        =   149
-            Top             =   -45
-            Width           =   3870
-            _ExtentX        =   6826
-            _ExtentY        =   688
-            Min             =   5
-            Max             =   200
-            Value           =   5
-            TickFrequency   =   3
-            SelStart        =   5
-         End
-         Begin VB.Frame fraPrefsTooltips 
-            BorderStyle     =   0  'None
-            Height          =   1125
+         Begin VB.Label lblAbout 
+            Caption         =   "About"
+            Height          =   240
             Index           =   0
-            Left            =   1860
-            TabIndex        =   139
-            Top             =   4770
-            Width           =   3150
-            Begin VB.OptionButton optPrefsTooltips 
-               Caption         =   "Disable Prefs Tooltips *"
-               Height          =   195
-               Index           =   2
-               Left            =   135
-               TabIndex        =   151
-               Top             =   780
-               Width           =   2970
-            End
-            Begin VB.OptionButton optPrefsTooltips 
-               Caption         =   "Prefs - Enable Balloon Tooltips *"
-               Height          =   195
-               Index           =   0
-               Left            =   135
-               TabIndex        =   141
-               Top             =   120
-               Width           =   2760
-            End
-            Begin VB.OptionButton optPrefsTooltips 
-               Caption         =   "Prefs - Enable SquareTooltips *"
-               Height          =   195
-               Index           =   1
-               Left            =   135
-               TabIndex        =   140
-               Top             =   450
-               Width           =   2970
-            End
-         End
-         Begin VB.ComboBox cmbScrollWheelDirection 
-            Height          =   315
-            Left            =   1995
-            Style           =   2  'Dropdown List
-            TabIndex        =   80
-            ToolTipText     =   "To change the direction of the mouse scroll wheel when resiziing the globe gauge."
-            Top             =   1410
-            Width           =   2490
-         End
-         Begin vb6projectCCRSlider.Slider sliSkewDegrees 
-            Height          =   450
-            Left            =   1890
-            TabIndex        =   163
-            Top             =   2415
-            Width           =   3870
-            _ExtentX        =   6826
-            _ExtentY        =   794
-            Max             =   360
-            Value           =   5
-            TickFrequency   =   5
-            SelStart        =   5
-         End
-         Begin VB.Frame fraCheckBoxHolder 
-            BorderStyle     =   0  'None
-            Height          =   2115
-            Left            =   285
-            TabIndex        =   168
-            Top             =   5820
-            Width           =   6180
-            Begin VB.CheckBox chkShowTaskbar 
-               Caption         =   "Show Widget in Taskbar"
-               Height          =   225
-               Left            =   1725
-               TabIndex        =   171
-               ToolTipText     =   "Check the box to show the widget in the taskbar"
-               Top             =   195
-               Width           =   3405
-            End
-            Begin VB.CheckBox chkDpiAwareness 
-               Caption         =   "DPI Awareness Enable *"
-               Height          =   285
-               Left            =   1725
-               TabIndex        =   170
-               ToolTipText     =   "Check the box to make the program DPI aware. RESTART required."
-               Top             =   855
-               Width           =   3405
-            End
-            Begin VB.CheckBox chkShowHelp 
-               Caption         =   "Show Help on Widget Start"
-               Height          =   225
-               Left            =   1725
-               TabIndex        =   169
-               ToolTipText     =   "Check the box to show the widget in the taskbar"
-               Top             =   540
-               Width           =   3405
-            End
-            Begin VB.Label lblConfiguration 
-               Caption         =   $"frmPrefs.frx":8037
-               Height          =   855
-               Index           =   0
-               Left            =   1680
-               TabIndex        =   172
-               Top             =   1215
-               Width           =   4335
-            End
-         End
-         Begin VB.Label lblConfiguration 
-            Caption         =   "Rotate the widget. You can also use Mousewheel. Immediate. *"
-            Height          =   555
-            Index           =   4
-            Left            =   2025
-            TabIndex        =   173
-            ToolTipText     =   "Adjust to a percentage of the original size. You can also use Ctrl+Mousewheel."
-            Top             =   3210
-            Width           =   4515
-         End
-         Begin VB.Label lblGaugeSize 
-            Caption         =   "180"
-            Height          =   315
-            Index           =   8
-            Left            =   3660
-            TabIndex        =   167
-            Top             =   2895
-            Width           =   345
-         End
-         Begin VB.Label lblGaugeSize 
-            Caption         =   "360"
-            Height          =   315
-            Index           =   7
-            Left            =   5550
-            TabIndex        =   166
-            Top             =   2895
-            Width           =   345
-         End
-         Begin VB.Label lblGaugeSize 
-            Caption         =   "0"
-            Height          =   315
-            Index           =   6
-            Left            =   1995
-            TabIndex        =   165
-            Top             =   2910
-            Width           =   345
-         End
-         Begin VB.Label lblConfiguration 
-            Caption         =   "Widget Rotation :"
-            Height          =   375
-            Index           =   5
-            Left            =   600
-            TabIndex        =   164
-            Top             =   2490
-            Width           =   1365
-         End
-         Begin VB.Label lblConfiguration 
-            Caption         =   "The scroll-wheel resizing direction can be determined here. The direction chosen causes the gauge to grow. *"
-            Height          =   675
-            Index           =   6
-            Left            =   2025
-            TabIndex        =   107
-            Top             =   1830
-            Width           =   3990
-         End
-         Begin VB.Label lblGaugeSize 
-            Caption         =   "160"
-            Height          =   315
-            Index           =   4
-            Left            =   4740
-            TabIndex        =   84
-            Top             =   435
-            Width           =   345
-         End
-         Begin VB.Label lblGaugeSize 
-            Caption         =   "120"
-            Height          =   315
-            Index           =   3
-            Left            =   3990
-            TabIndex        =   83
-            Top             =   435
-            Width           =   345
-         End
-         Begin VB.Label lblGaugeSize 
-            Caption         =   "50"
-            Height          =   315
-            Index           =   1
-            Left            =   2790
-            TabIndex        =   82
-            Top             =   435
-            Width           =   345
-         End
-         Begin VB.Label lblConfiguration 
-            Caption         =   "Mouse Wheel Resize :"
-            Height          =   345
-            Index           =   3
             Left            =   255
-            TabIndex        =   81
-            ToolTipText     =   "To change the direction of the mouse scroll wheel when resiziing the globe gauge."
-            Top             =   1455
-            Width           =   2055
+            TabIndex        =   177
+            Top             =   855
+            Width           =   615
          End
-         Begin VB.Label lblConfiguration 
-            Caption         =   "Adjust to a percentage of the original size. You can also use Ctrl+Mousewheel. Immediate. *"
-            Height          =   555
-            Index           =   2
-            Left            =   2070
-            TabIndex        =   79
-            ToolTipText     =   "Adjust to a percentage of the original size. You can also use Ctrl+Mousewheel."
-            Top             =   780
-            Width           =   3810
+         Begin VB.Image imgAboutClicked 
+            Height          =   600
+            Left            =   160
+            Picture         =   "frmPrefs.frx":2B31
+            Stretch         =   -1  'True
+            Top             =   225
+            Width           =   600
          End
-         Begin VB.Label lblConfiguration 
-            Caption         =   "Widget Size :"
-            Height          =   315
-            Index           =   1
-            Left            =   885
-            TabIndex        =   78
-            Top             =   30
-            Width           =   975
+      End
+      Begin VB.Frame fraWindowButton 
+         BorderStyle     =   0  'None
+         Height          =   1140
+         Left            =   6615
+         TabIndex        =   174
+         Top             =   60
+         Width           =   975
+         Begin VB.Image imgWindow 
+            Height          =   600
+            Left            =   160
+            Picture         =   "frmPrefs.frx":301C
+            Stretch         =   -1  'True
+            Top             =   225
+            Width           =   600
          End
-         Begin VB.Label lblGaugeSize 
-            Caption         =   "80"
-            Height          =   315
-            Index           =   2
-            Left            =   3360
-            TabIndex        =   77
-            Top             =   435
-            Width           =   360
+         Begin VB.Label lblWindow 
+            Caption         =   "Window"
+            Height          =   240
+            Left            =   180
+            TabIndex        =   175
+            Top             =   855
+            Width           =   615
          End
-         Begin VB.Label lblGaugeSize 
-            Caption         =   "200 (%)"
-            Height          =   315
-            Index           =   5
-            Left            =   5385
-            TabIndex        =   76
-            Top             =   435
-            Width           =   735
+         Begin VB.Image imgWindowClicked 
+            Height          =   600
+            Left            =   160
+            Picture         =   "frmPrefs.frx":34E6
+            Stretch         =   -1  'True
+            Top             =   225
+            Width           =   600
          End
-         Begin VB.Label lblGaugeSize 
-            Caption         =   "5"
-            Height          =   315
+      End
+      Begin VB.Frame fraDevelopmentButton 
+         BorderStyle     =   0  'None
+         Height          =   1140
+         Left            =   5490
+         TabIndex        =   172
+         Top             =   60
+         Width           =   1065
+         Begin VB.Image imgDevelopment 
+            Height          =   600
+            Left            =   150
+            Picture         =   "frmPrefs.frx":3892
+            Stretch         =   -1  'True
+            Top             =   225
+            Width           =   600
+         End
+         Begin VB.Label lblDevelopment 
+            Caption         =   "Development"
+            Height          =   240
+            Left            =   45
+            TabIndex        =   173
+            Top             =   855
+            Width           =   960
+         End
+         Begin VB.Image imgDevelopmentClicked 
+            Height          =   600
+            Left            =   160
+            Picture         =   "frmPrefs.frx":3E4A
+            Stretch         =   -1  'True
+            Top             =   225
+            Width           =   600
+         End
+      End
+      Begin VB.Frame fraPositionButton 
+         BorderStyle     =   0  'None
+         Height          =   1140
+         Left            =   4410
+         TabIndex        =   170
+         Top             =   60
+         Width           =   930
+         Begin VB.Image imgPosition 
+            Height          =   600
+            Left            =   160
+            Picture         =   "frmPrefs.frx":41D0
+            Stretch         =   -1  'True
+            Top             =   225
+            Width           =   600
+         End
+         Begin VB.Label lblPosition 
+            Caption         =   "Position"
+            Height          =   240
             Index           =   0
-            Left            =   2085
-            TabIndex        =   75
-            Top             =   435
-            Width           =   345
+            Left            =   180
+            TabIndex        =   171
+            Top             =   855
+            Width           =   615
+         End
+         Begin VB.Image imgPositionClicked 
+            Height          =   600
+            Left            =   160
+            Picture         =   "frmPrefs.frx":47A1
+            Stretch         =   -1  'True
+            Top             =   225
+            Width           =   600
+         End
+      End
+      Begin VB.Frame fraSoundsButton 
+         BorderStyle     =   0  'None
+         Height          =   1140
+         Left            =   3315
+         TabIndex        =   168
+         Top             =   60
+         Width           =   930
+         Begin VB.Image imgSounds 
+            Height          =   600
+            Left            =   160
+            Picture         =   "frmPrefs.frx":4B3F
+            Stretch         =   -1  'True
+            Top             =   225
+            Width           =   600
+         End
+         Begin VB.Label lblSounds 
+            Caption         =   "Sounds"
+            Height          =   240
+            Left            =   210
+            TabIndex        =   169
+            Top             =   870
+            Width           =   615
+         End
+         Begin VB.Image imgSoundsClicked 
+            Height          =   600
+            Left            =   160
+            Picture         =   "frmPrefs.frx":50FE
+            Stretch         =   -1  'True
+            Top             =   225
+            Width           =   600
+         End
+      End
+      Begin VB.Frame fraFontsButton 
+         BorderStyle     =   0  'None
+         Height          =   1140
+         Left            =   2280
+         TabIndex        =   166
+         Top             =   90
+         Width           =   930
+         Begin VB.Image imgFonts 
+            Height          =   600
+            Left            =   180
+            Picture         =   "frmPrefs.frx":55CE
+            Stretch         =   -1  'True
+            Top             =   195
+            Width           =   600
+         End
+         Begin VB.Label lblFonts 
+            Caption         =   "Fonts"
+            Height          =   240
+            Left            =   270
+            TabIndex        =   167
+            Top             =   855
+            Width           =   510
+         End
+         Begin VB.Image imgFontsClicked 
+            Height          =   600
+            Left            =   180
+            Picture         =   "frmPrefs.frx":5B24
+            Stretch         =   -1  'True
+            Top             =   195
+            Width           =   600
+         End
+      End
+      Begin VB.Frame fraConfigButton 
+         BorderStyle     =   0  'None
+         Height          =   1140
+         Left            =   1215
+         TabIndex        =   164
+         Top             =   60
+         Width           =   930
+         Begin VB.Image imgConfig 
+            Height          =   600
+            Left            =   165
+            Picture         =   "frmPrefs.frx":5FBD
+            Stretch         =   -1  'True
+            Top             =   240
+            Width           =   600
+         End
+         Begin VB.Label lblConfig 
+            Caption         =   "Config."
+            Height          =   240
+            Index           =   0
+            Left            =   270
+            TabIndex        =   165
+            Top             =   855
+            Width           =   510
+         End
+         Begin VB.Image imgConfigClicked 
+            Height          =   600
+            Left            =   165
+            Picture         =   "frmPrefs.frx":659C
+            Stretch         =   -1  'True
+            Top             =   225
+            Width           =   600
+         End
+      End
+      Begin VB.Frame fraGeneralButton 
+         Height          =   1140
+         Left            =   240
+         TabIndex        =   162
+         Top             =   90
+         Width           =   930
+         Begin VB.Image imgGeneral 
+            Appearance      =   0  'Flat
+            Height          =   600
+            Left            =   165
+            Picture         =   "frmPrefs.frx":6AA1
+            Stretch         =   -1  'True
+            Top             =   225
+            Width           =   600
+         End
+         Begin VB.Image imgGeneralClicked 
+            Height          =   600
+            Left            =   165
+            Stretch         =   -1  'True
+            Top             =   240
+            Width           =   600
+         End
+         Begin VB.Label lblGeneral 
+            Caption         =   "General"
+            Height          =   240
+            Index           =   0
+            Left            =   195
+            TabIndex        =   163
+            Top             =   855
+            Width           =   705
          End
       End
    End
@@ -1908,7 +1965,7 @@ Begin VB.Form widgetPrefs
       EndProperty
       Height          =   165
       Left            =   8700
-      TabIndex        =   134
+      TabIndex        =   118
       ToolTipText     =   "drag me"
       Top             =   10350
       Visible         =   0   'False
@@ -1918,7 +1975,7 @@ Begin VB.Form widgetPrefs
       Caption         =   "Size in twips"
       Height          =   285
       Left            =   1875
-      TabIndex        =   130
+      TabIndex        =   114
       Top             =   9780
       Visible         =   0   'False
       Width           =   4170
@@ -1927,7 +1984,7 @@ Begin VB.Form widgetPrefs
       Caption         =   "All controls marked with a * take effect immediately."
       Height          =   300
       Left            =   1920
-      TabIndex        =   116
+      TabIndex        =   100
       Top             =   10155
       Width           =   3870
    End
@@ -1996,8 +2053,8 @@ Private Declare Function SendMessage Lib "user32" _
    ByVal wParam As Long, _
    lParam As Any) As Long
 
-Private Const WM_NCLBUTTONDOWN = &HA1
-Private Const HTBOTTOMRIGHT = 17
+Private Const WM_NCLBUTTONDOWN As Long = &HA1
+Private Const HTBOTTOMRIGHT As Long = 17
 '------------------------------------------------------ ENDS
 
 
@@ -2013,20 +2070,17 @@ Private Declare Function IsThemeActive Lib "uxtheme" () As Boolean
 
 '------------------------------------------------------ STARTS
 ' Private Types for determining prefs sizing
-Private pvtPrefsDynamicSizingFlg As Boolean
-Private pvtLastFormHeight As Long
-Private Const pvtcPrefsFormHeight As Long = 11055
-Private Const pvtcPrefsFormWidth  As Long = 9090
+Private pPrefsDynamicSizingFlg As Boolean
+Private pLastFormHeight As Long
+Private Const pcPrefsFormHeight As Long = 10750
+Private Const pcPrefsFormWidth  As Long = 8940
 
-Private pvtPrefsFormResizedByDrag As Boolean
-
-'    gblPrefsStartWidth = 9075
-'    gblPrefsStartHeight = 16450
+Private pPrefsFormResizedByDrag As Boolean
 '------------------------------------------------------ ENDS
 
-Private pvtPrefsStartupFlg As Boolean
-Private pvtAllowSizeChangeFlg As Boolean
-Private pvtAllowSkewChangeFlg As Boolean
+Private pPrefsStartupFlg As Boolean
+Private pAllowSizeChangeFlg As Boolean
+Private pAllowSkewChangeFlg As Boolean
 
 ' module level balloon tooltip variables for subclassed comboBoxes ONLY.
 Private pCmbMultiMonitorResizeBalloonTooltip As String
@@ -2039,15 +2093,13 @@ Private pCmbWidgetLandscapeBalloonTooltip As String
 Private pCmbWidgetPortraitBalloonTooltip As String
 Private pCmbDebugBalloonTooltip As String
 
-
 Private mIsLoaded As Boolean ' property
 Private mWidgetSize As Single   ' property
-
-Private gblConstraintRatio As Double
+Private gsConstraintRatio As Double
 
 
 Private Sub btnDefaultEditor_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip btnDefaultEditor.hWnd, "Field to hold the path to a Visual Basic Project (VBP) file you would like to execute on a right click menu, edit option, if you select the adjacent button a file explorer will appear allowing you to select the VBP file, this field is automatically filled with the chosen file.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip btnDefaultEditor.hWnd, "Field to hold the path to a Visual Basic Project (VBP) file you would like to execute on a right click menu, edit option, if you select the adjacent button a file explorer will appear allowing you to select the VBP file, this field is automatically filled with the chosen file.", _
                   TTIconInfo, "Help on the Default Editor Field", , , , True
 End Sub
 
@@ -2072,66 +2124,49 @@ btnGithubHome_Click_Error:
 End Sub
 
 
-
-
-
 '---------------------------------------------------------------------------------------
-' Procedure : btnSelectMonitor_Click
+' Procedure : chkFormVisible_Click
 ' Author    : beededea
-' Date      : 02/05/2023
+' Date      : 16/09/2025
 ' Purpose   :
 '---------------------------------------------------------------------------------------
 '
-Private Sub btnSelectMonitor_Click()
-    Dim retFileName As String: retFileName = vbNullString
+Private Sub chkFormVisible_Click()
     Dim answer As VbMsgBoxResult: answer = vbNo
     Dim answerMsg As String: answerMsg = vbNullString
 
-    On Error GoTo btnSelectMonitor_Click_Error
+    On Error GoTo chkFormVisible_Click_Error
+    
+    If gbStartupFlg = True Then Exit Sub
 
-    Call addTargetFile(txtDefaultEditor.Text, retFileName)
-    
-    If retFileName <> vbNullString Then
-        txtDefaultEditor.Text = retFileName ' strips the buffered bit, leaving just the filename
+    If chkFormVisible.Value = 0 Then
+        gsFormVisible = "0"
+    Else
+        gsFormVisible = "1"
     End If
+
+    btnSave.Enabled = True ' enable the save button
     
-    If retFileName = vbNullString Then
-        Exit Sub
-    End If
+    If pPrefsStartupFlg = False Then ' don't run this on startup
     
-    If Not fFExists(retFileName) Then
         answer = vbYes
-        answerMsg = "The file doesn't currently exist, do you want me to create the chosen file, " & "   -  are you sure?"
-        answer = msgBoxA(answerMsg, vbYesNo, "Default Editor Confirmation", False)
-        If answer = vbNo Then
-            Exit Sub
-        End If
+        answerMsg = "You must close this widget and soft reload it, in order to change the underlying form visibility, do you want me to close and restart this widget? I can do it now for you."
+        answer = msgBoxA(answerMsg, vbYesNo, "Check Form Visibility Confirmation", True, "chkFormVisible")
     
-        'create new
-        Open retFileName For Output As #1
-        Close #1
+        sPutINISetting "Software\TenShillings", "formVisible", gsFormVisible, gsSettingsFile
+        
+        If answer = vbYes Then
+            Call reloadProgram
+        End If
     End If
 
     On Error GoTo 0
     Exit Sub
 
-btnSelectMonitor_Click_Error:
+chkFormVisible_Click_Error:
 
-    With Err
-         If .Number <> 0 Then
-            MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure btnSelectMonitor_Click of Form widgetPrefs"
-            Resume Next
-          End If
-    End With
-    
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure chkFormVisible_Click of Form widgetPrefs"
 End Sub
-
-
-
-
-
-
-
 
 
 
@@ -2147,16 +2182,16 @@ Private Sub optWidgetTooltips_Click(Index As Integer)
     Dim answerMsg As String: answerMsg = vbNullString
     On Error GoTo optWidgetTooltips_Click_Error
 
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
 
-    If pvtPrefsStartupFlg = False Then
-        gblWidgetTooltips = CStr(Index)
+    If pPrefsStartupFlg = False Then
+        gsWidgetTooltips = CStr(Index)
     
         optWidgetTooltips(0).Tag = CStr(Index)
         optWidgetTooltips(1).Tag = CStr(Index)
         optWidgetTooltips(2).Tag = CStr(Index)
         
-        sPutINISetting "Software\TenShillings", "widgetTooltips", gblWidgetTooltips, gblSettingsFile
+        sPutINISetting "Software\TenShillings", "widgetTooltips", gsWidgetTooltips, gsSettingsFile
 
         answer = vbYes
         answerMsg = "You must soft reload this widget, in order to change the tooltip setting, do you want me to reload this widget? I can do it now for you."
@@ -2190,7 +2225,7 @@ End Sub
 Private Sub chkWidgetFunctions_Click()
     On Error GoTo chkWidgetFunctions_Click_Error
 
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
 
     On Error GoTo 0
     Exit Sub
@@ -2215,15 +2250,15 @@ Private Sub optPrefsTooltips_Click(Index As Integer)
 
    On Error GoTo optPrefsTooltips_Click_Error
 
-    If pvtPrefsStartupFlg = False Then
+    If pPrefsStartupFlg = False Then
     
-        btnSave.Enabled = True ' enable the save button
-        gblPrefsTooltips = CStr(Index)
+        If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
+        gsPrefsTooltips = CStr(Index)
         optPrefsTooltips(0).Tag = CStr(Index)
         optPrefsTooltips(1).Tag = CStr(Index)
         optPrefsTooltips(2).Tag = CStr(Index)
         
-        sPutINISetting "Software\TenShillings", "prefsTooltips", gblPrefsTooltips, gblSettingsFile
+        sPutINISetting "Software\TenShillings", "prefsTooltips", gsPrefsTooltips, gsSettingsFile
         
         ' set the tooltips on the prefs screen
         Call setPrefsTooltips
@@ -2240,46 +2275,6 @@ End Sub
 
 
 '---------------------------------------------------------------------------------------
-' Procedure : chkEnableChimes_Click
-' Author    : beededea
-' Date      : 18/02/2025
-' Purpose   :
-'---------------------------------------------------------------------------------------
-'
-Private Sub chkEnableChimes_Click()
-   On Error GoTo chkEnableChimes_Click_Error
-
-    btnSave.Enabled = True ' enable the save button
-
-   On Error GoTo 0
-   Exit Sub
-
-chkEnableChimes_Click_Error:
-
-    MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure chkEnableChimes_Click of Form widgetPrefs"
-End Sub
-
-'---------------------------------------------------------------------------------------
-' Procedure : chkNumericDisplayRotation_Click
-' Author    : beededea
-' Date      : 18/02/2025
-' Purpose   :
-'---------------------------------------------------------------------------------------
-'
-Private Sub chkNumericDisplayRotation_Click()
-   On Error GoTo chkNumericDisplayRotation_Click_Error
-
-    btnSave.Enabled = True ' enable the save button
-
-   On Error GoTo 0
-   Exit Sub
-
-chkNumericDisplayRotation_Click_Error:
-
-    MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure chkNumericDisplayRotation_Click of Form widgetPrefs"
-End Sub
-
-'---------------------------------------------------------------------------------------
 ' Procedure : cmbMultiMonitorResize_Click
 ' Author    : beededea
 ' Date      : 10/01/2025
@@ -2289,27 +2284,14 @@ End Sub
 Private Sub cmbMultiMonitorResize_Click()
    On Error GoTo cmbMultiMonitorResize_Click_Error
 
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
     
-    If pvtPrefsStartupFlg = True Then Exit Sub
+    If pPrefsStartupFlg = True Then Exit Sub
     
-    gblMultiMonitorResize = CStr(cmbMultiMonitorResize.ListIndex)
+    gsMultiMonitorResize = CStr(cmbMultiMonitorResize.ListIndex)
     
-    If cmbMultiMonitorResize.ListIndex = 2 Then
-        If prefsMonitorStruct.IsPrimary = True Then
-            gblWidgetPrimaryHeightRatio = fMain.TenShillingsForm.WidgetRoot.Zoom
-            sPutINISetting "Software\TenShillings", "widgetPrimaryHeightRatio", gblWidgetPrimaryHeightRatio, gblSettingsFile
-            
-            'gblPrefsPrimaryHeightTwips = Trim$(cstr(widgetPrefs.Height))
-            sPutINISetting "Software\TenShillings", "prefsPrimaryHeightTwips", gblPrefsPrimaryHeightTwips, gblSettingsFile
-        Else
-            gblWidgetSecondaryHeightRatio = fMain.TenShillingsForm.WidgetRoot.Zoom
-            sPutINISetting "Software\TenShillings", "widgetSecondaryHeightRatio", gblWidgetSecondaryHeightRatio, gblSettingsFile
-            
-            'gblPrefsSecondaryHeightTwips = Trim$(cstr(widgetPrefs.Height))
-            sPutINISetting "Software\TenShillings", "prefsSecondaryHeightTwips", gblPrefsSecondaryHeightTwips, gblSettingsFile
-        End If
-    End If
+    ' saves the current ratios for the RC form and the absolute sizes for the Prefs form
+    Call saveMainFormsCurrentSizeAndRatios
 
    On Error GoTo 0
    Exit Sub
@@ -2319,45 +2301,7 @@ cmbMultiMonitorResize_Click_Error:
     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure cmbMultiMonitorResize_Click of Form widgetPrefs"
 End Sub
 
-'---------------------------------------------------------------------------------------
-' Procedure : chkVolumeBoost_Click
-' Author    : beededea
-' Date      : 18/02/2025
-' Purpose   :
-'---------------------------------------------------------------------------------------
-'
-Private Sub chkVolumeBoost_Click()
-   On Error GoTo chkVolumeBoost_Click_Error
 
-    btnSave.Enabled = True ' enable the save button
-
-   On Error GoTo 0
-   Exit Sub
-
-chkVolumeBoost_Click_Error:
-
-    MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure chkVolumeBoost_Click of Form widgetPrefs"
-End Sub
-
-'---------------------------------------------------------------------------------------
-' Procedure : chkEnableTicks_Click
-' Author    : beededea
-' Date      : 18/02/2025
-' Purpose   :
-'---------------------------------------------------------------------------------------
-'
-Private Sub chkEnableTicks_Click()
-   On Error GoTo chkEnableTicks_Click_Error
-
-    btnSave.Enabled = True ' enable the save button
-
-   On Error GoTo 0
-   Exit Sub
-
-chkEnableTicks_Click_Error:
-
-    MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure chkEnableTicks_Click of Form widgetPrefs"
-End Sub
 
 '---------------------------------------------------------------------------------------
 ' Procedure : chkShowHelp_Click
@@ -2369,11 +2313,11 @@ End Sub
 Private Sub chkShowHelp_Click()
    On Error GoTo chkShowHelp_Click_Error
 
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
     If chkShowHelp.Value = 1 Then
-        gblShowHelp = "1"
+        gsShowHelp = "1"
     Else
-        gblShowHelp = "0"
+        gsShowHelp = "0"
     End If
 
    On Error GoTo 0
@@ -2383,9 +2327,6 @@ chkShowHelp_Click_Error:
 
     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure chkShowHelp_Click of Form widgetPrefs"
 End Sub
-
-
-
 
 
 ' ----------------------------------------------------------------
@@ -2412,8 +2353,6 @@ Form_Initialize_Error:
     End Sub
 
 
-
-
 '---------------------------------------------------------------------------------------
 ' Procedure : Form_Load     WidgetPrefs
 ' Author    : beededea
@@ -2425,16 +2364,14 @@ Private Sub Form_Load()
     On Error GoTo Form_Load_Error
     
     Me.Visible = False
-    btnSave.Enabled = False ' disable the save button
-    Me.mnuAbout.Caption = "About TenShillings Widget Cairo" & gblRichClientEnvironment & " Cairo " & gblCodingEnvironment & " widget"
+    Me.mnuAbout.Caption = "About TenShillings Widget Cairo" & gsRichClientEnvironment & " Cairo " & gsCodingEnvironment & " widget"
 
-    pvtPrefsStartupFlg = True ' this is used to prevent some control initialisations from running code at startup
-    'pvtPrefsDynamicSizingFlg = False
+    pPrefsStartupFlg = True ' this is used to prevent some control initialisations from running code at startup
     IsLoaded = True
-    gblWindowLevelWasChanged = False
-    gblPrefsStartWidth = pvtcPrefsFormWidth
-    gblPrefsStartHeight = pvtcPrefsFormHeight
-    pvtPrefsFormResizedByDrag = False
+    gbWindowLevelWasChanged = False
+    gdPrefsStartWidth = pcPrefsFormWidth
+    gdPrefsStartHeight = pcPrefsFormHeight
+    pPrefsFormResizedByDrag = False
             
     ' subclass ALL forms created by intercepting WM_Create messages, identifying dialog forms to centre them in the middle of the monitor - specifically the font form.
     If Not InIDE Then subclassDialogForms
@@ -2444,9 +2381,6 @@ Private Sub Form_Load()
     
     ' set form resizing
     Call setFormResizingVars
-    
-    ' note the monitor primary at the preferences form_load and store as gblOldwidgetFormMonitorPrimary
-    Call identifyPrefsPrimaryMonitor
     
     ' reverts TwinBasic form themeing to that of the earlier classic look and feel
     #If TWINBASIC Then
@@ -2495,13 +2429,12 @@ Private Sub Form_Load()
     ' start the timers
     Call startPrefsTimers
     
-    widgetPrefsOldHeight = widgetPrefs.Height
-    widgetPrefsOldWidth = widgetPrefs.Width
+    glWidgetPrefsOldHeightTwips = widgetPrefs.Height
+    glWidgetPrefsOldWidthTwips = widgetPrefs.Width
     
     ' end the startup by un-setting the start global-ish flag
-    pvtPrefsStartupFlg = False
-    
-    btnSave.Enabled = False
+    pPrefsStartupFlg = False
+    btnSave.Enabled = False ' disable the save button
 
    On Error GoTo 0
    Exit Sub
@@ -2525,11 +2458,11 @@ Private Sub initialisePrefsVars()
 
    On Error GoTo initialisePrefsVars_Error
 
-    pvtPrefsDynamicSizingFlg = False
-    pvtLastFormHeight = 0
-    pvtPrefsStartupFlg = False
-    pvtAllowSizeChangeFlg = False
-    pvtAllowSkewChangeFlg = False
+    pPrefsDynamicSizingFlg = False
+    pLastFormHeight = 0
+    pPrefsStartupFlg = False
+    pAllowSizeChangeFlg = False
+    pAllowSkewChangeFlg = False
     pCmbMultiMonitorResizeBalloonTooltip = vbNullString
     pCmbScrollWheelDirectionBalloonTooltip = vbNullString
     pCmbWindowLevelBalloonTooltip = vbNullString
@@ -2539,7 +2472,7 @@ Private Sub initialisePrefsVars()
     pCmbWidgetLandscapeBalloonTooltip = vbNullString
     pCmbWidgetPortraitBalloonTooltip = vbNullString
     pCmbDebugBalloonTooltip = vbNullString
-    pvtPrefsFormResizedByDrag = False
+    pPrefsFormResizedByDrag = False
     mIsLoaded = False ' property
 
    On Error GoTo 0
@@ -2575,14 +2508,14 @@ Private Sub setFormResizingVars()
       .Visible = False
     End With
     
-    If gblDpiAwareness = "1" Then
-        pvtPrefsDynamicSizingFlg = True
+    If gsDpiAwareness = "1" Then
+        pPrefsDynamicSizingFlg = True
         chkEnableResizing.Value = 1
         lblDragCorner.Visible = True
     End If
     
-    widgetPrefsOldHeight = widgetPrefs.Height
-    widgetPrefsOldWidth = widgetPrefs.Width
+    glWidgetPrefsOldHeightTwips = widgetPrefs.Height
+    glWidgetPrefsOldWidthTwips = widgetPrefs.Width
 
    On Error GoTo 0
    Exit Sub
@@ -2597,7 +2530,7 @@ End Sub
 ' Procedure : identifyPrefsPrimaryMonitor
 ' Author    : beededea
 ' Date      : 20/02/2025
-' Purpose   : note the monitor primary at the preferences form_load and store as gblOldPrefsFormMonitorPrimary - will be resampled regularly later and compared
+' Purpose   : note the monitor primary at the preferences form_load and store as glOldPrefsFormMonitorPrimary - will be resampled regularly later and compared
 '---------------------------------------------------------------------------------------
 '
 Private Sub identifyPrefsPrimaryMonitor()
@@ -2606,10 +2539,10 @@ Private Sub identifyPrefsPrimaryMonitor()
     
     On Error GoTo identifyPrefsPrimaryMonitor_Error
     
-    'prefsFormHeight = gblPrefsStartHeight
+    'prefsFormHeight = gdPrefsStartHeight
 
-    prefsMonitorStruct = formScreenProperties(widgetPrefs, prefsFormMonitorID)
-    gblOldPrefsFormMonitorPrimary = prefsMonitorStruct.IsPrimary ' -1 true
+    gPrefsMonitorStruct = formScreenProperties(widgetPrefs, prefsFormMonitorID)
+    glOldPrefsFormMonitorPrimary = gPrefsMonitorStruct.IsPrimary ' -1 true
 
    On Error GoTo 0
    Exit Sub
@@ -2630,12 +2563,12 @@ Private Sub setPrefsHeight()
 
    On Error GoTo setPrefsHeight_Error
 
-    If gblDpiAwareness = "1" Then
-        gblPrefsFormResizedInCode = True
-        If gblPrefsPrimaryHeightTwips < gblPhysicalScreenHeightTwips Then
-            widgetPrefs.Height = CLng(gblPrefsPrimaryHeightTwips) ' 16450
+    If gsDpiAwareness = "1" Then
+        gbPrefsFormResizedInCode = True
+        If CLng(gsPrefsPrimaryHeightTwips) < glPhysicalScreenHeightTwips Then
+            widgetPrefs.Height = CLng(gsPrefsPrimaryHeightTwips) ' on first run this also sets the prefs to one third of the screen height (value set in readPrefsPosition)
         Else
-            widgetPrefs.Height = gblPhysicalScreenHeightTwips - 1000
+            widgetPrefs.Height = glPhysicalScreenHeightTwips - 1000
         End If
     End If
 
@@ -2656,10 +2589,10 @@ End Sub
 '
 Private Sub startPrefsTimers()
 
-    ' start the timer that records the prefs position every 10 seconds
+    ' start the timer that records the prefs position every 5 seconds
    On Error GoTo startPrefsTimers_Error
 
-    tmrWritePosition.Enabled = True
+    tmrWritePositionAndSize.Enabled = True
     
     ' start the timer that detects a MOVE event on the preferences form
     tmrPrefsScreenResolution.Enabled = True
@@ -2689,7 +2622,8 @@ End Sub
             On Error GoTo setVisualStyles_Error
 
             For Each Ctrl In widgetPrefs.Controls
-                If (TypeOf Ctrl Is textBox) Or (TypeOf Ctrl Is FileListBox) Or (TypeOf Ctrl Is ComboBox) Or (TypeOf Ctrl Is CheckBox) Or (TypeOf Ctrl Is OptionButton) Or (TypeOf Ctrl Is fraCheckBoxHolder) Or (TypeOf Ctrl Is ListBox) Then
+                If (TypeOf Ctrl Is CommandButton) Or (TypeOf Ctrl Is ListBox) Or (TypeOf Ctrl Is textBox) Or (TypeOf Ctrl Is FileListBox) Or (TypeOf Ctrl Is ComboBox) Or (TypeOf Ctrl Is CheckBox) Or (TypeOf Ctrl Is OptionButton) Or (TypeOf Ctrl Is Frame) Or (TypeOf Ctrl Is PictureBox) Or (TypeOf Ctrl Is Slider) Then
+                
                     Ctrl.VisualStyles = False
                 End If
             Next
@@ -2716,7 +2650,7 @@ Private Sub subClassControls()
     
    On Error GoTo subClassControls_Error
 
-    If InIDE Then
+    If InIDE And gbReload = False Then
         MsgBox "NOTE: Running in IDE so Sub classing is disabled" & vbCrLf & "Mousewheel will not scroll icon maps and balloon tooltips will not display on comboboxes" & vbCrLf & vbCrLf & _
             "In addition, the display screen will not show messages as it currently crashes when run within the IDE."
     Else
@@ -2767,40 +2701,40 @@ Public Sub MouseMoveOnComboText(sComboName As String)
         Case "cmbMultiMonitorResize"
             sTitle = "Help on the Drop Down Icon Filter"
             sText = pCmbMultiMonitorResizeBalloonTooltip
-            If gblPrefsTooltips = "0" Then CreateToolTip cmbMultiMonitorResize.hWnd, sText, , sTitle, , , , True
+            If gsPrefsTooltips = "0" Then CreateToolTip cmbMultiMonitorResize.hWnd, sText, , sTitle, , , , True
         Case "cmbScrollWheelDirection"
             sTitle = "Help on the Scroll Wheel Direction"
             sText = pCmbScrollWheelDirectionBalloonTooltip
-            If gblPrefsTooltips = "0" Then CreateToolTip cmbScrollWheelDirection.hWnd, sText, , sTitle, , , , True
+            If gsPrefsTooltips = "0" Then CreateToolTip cmbScrollWheelDirection.hWnd, sText, , sTitle, , , , True
         Case "cmbWindowLevel"
             sTitle = "Help on the Window Level"
             sText = pCmbWindowLevelBalloonTooltip
-            If gblPrefsTooltips = "0" Then CreateToolTip cmbWindowLevel.hWnd, sText, , sTitle, , , , True
+            If gsPrefsTooltips = "0" Then CreateToolTip cmbWindowLevel.hWnd, sText, , sTitle, , , , True
         Case "cmbHidingTime"
             sTitle = "Help on the Hiding Time"
             sText = pCmbHidingTimeBalloonTooltip
-            If gblPrefsTooltips = "0" Then CreateToolTip cmbHidingTime.hWnd, sText, , sTitle, , , , True
+            If gsPrefsTooltips = "0" Then CreateToolTip cmbHidingTime.hWnd, sText, , sTitle, , , , True
             
         Case "cmbAspectHidden"
             sTitle = "Help on Hiding in Landscape/Portrait Mode"
             sText = pCmbAspectHiddenBalloonTooltip
-            If gblPrefsTooltips = "0" Then CreateToolTip cmbAspectHidden.hWnd, sText, , sTitle, , , , True
+            If gsPrefsTooltips = "0" Then CreateToolTip cmbAspectHidden.hWnd, sText, , sTitle, , , , True
         Case "cmbWidgetPosition"
             sTitle = "Help on Widget Position in Landscape/Portrait Modes"
             sText = pCmbWidgetPositionBalloonTooltip
-            If gblPrefsTooltips = "0" Then CreateToolTip cmbWidgetPosition.hWnd, sText, , sTitle, , , , True
+            If gsPrefsTooltips = "0" Then CreateToolTip cmbWidgetPosition.hWnd, sText, , sTitle, , , , True
         Case "cmbWidgetLandscape"
             sTitle = "Help on Widget Locking in Landscape Mode"
             sText = pCmbWidgetLandscapeBalloonTooltip
-            If gblPrefsTooltips = "0" Then CreateToolTip cmbWidgetLandscape.hWnd, sText, , sTitle, , , , True
+            If gsPrefsTooltips = "0" Then CreateToolTip cmbWidgetLandscape.hWnd, sText, , sTitle, , , , True
         Case "cmbWidgetPortrait"
             sTitle = "Help on Widget Locking in Portrait Mode"
             sText = pCmbWidgetPortraitBalloonTooltip
-            If gblPrefsTooltips = "0" Then CreateToolTip cmbWidgetPortrait.hWnd, sText, , sTitle, , , , True
+            If gsPrefsTooltips = "0" Then CreateToolTip cmbWidgetPortrait.hWnd, sText, , sTitle, , , , True
         Case "cmbDebug"
             sTitle = "Help on Debug Mode"
             sText = pCmbDebugBalloonTooltip
-            If gblPrefsTooltips = "0" Then CreateToolTip cmbDebug.hWnd, sText, , sTitle, , , , True
+            If gsPrefsTooltips = "0" Then CreateToolTip cmbDebug.hWnd, sText, , sTitle, , , , True
             
     End Select
     
@@ -2828,17 +2762,17 @@ Public Sub positionPrefsMonitor()
     
     On Error GoTo positionPrefsMonitor_Error
     
-    If gblDpiAwareness = "1" Then
-        formLeftTwips = Val(gblPrefsHighDpiXPosTwips)
-        formTopTwips = Val(gblPrefsHighDpiYPosTwips)
+    If gsDpiAwareness = "1" Then
+        formLeftTwips = Val(gsPrefsHighDpiXPosTwips)
+        formTopTwips = Val(gsPrefsHighDpiYPosTwips)
     Else
-        formLeftTwips = Val(gblPrefsLowDpiXPosTwips)
-        formTopTwips = Val(gblPrefsLowDpiYPosTwips)
+        formLeftTwips = Val(gsPrefsLowDpiXPosTwips)
+        formTopTwips = Val(gsPrefsLowDpiYPosTwips)
     End If
     
     If formLeftTwips = 0 Then
-        If ((fMain.TenShillingsForm.Left + fMain.TenShillingsForm.Width) * gblScreenTwipsPerPixelX) + 200 + widgetPrefs.Width > gblPhysicalScreenWidthTwips Then
-            widgetPrefs.Left = (fMain.TenShillingsForm.Left * gblScreenTwipsPerPixelX) - (widgetPrefs.Width + 200)
+        If ((fMain.TenShillingsForm.Left + fMain.TenShillingsForm.Width) * glScreenTwipsPerPixelX) + 200 + widgetPrefs.Width > glPhysicalScreenWidthTwips Then
+            widgetPrefs.Left = (fMain.TenShillingsForm.Left * glScreenTwipsPerPixelX) - (widgetPrefs.Width + 200)
         End If
     End If
 
@@ -2847,7 +2781,7 @@ Public Sub positionPrefsMonitor()
     If formLeftTwips <> 0 Then
         widgetPrefs.Left = formLeftTwips
     Else
-        widgetPrefs.Left = gblPhysicalScreenWidthTwips / 2 - widgetPrefs.Width / 2
+        widgetPrefs.Left = glPhysicalScreenWidthTwips / 2 - widgetPrefs.Width / 2
     End If
     
     If formTopTwips <> 0 Then
@@ -2857,7 +2791,7 @@ Public Sub positionPrefsMonitor()
     End If
     
     'monitorCount = fGetMonitorCount
-    If gblMonitorCount > 1 Then Call SetFormOnMonitor(Me.hWnd, formLeftTwips / fTwipsPerPixelX, formTopTwips / fTwipsPerPixelY)
+    If glMonitorCount > 1 Then Call SetFormOnMonitor(Me.hWnd, formLeftTwips / fTwipsPerPixelX, formTopTwips / fTwipsPerPixelY)
     
     ' calculate the on-screen widget position
     If Me.Left < 0 Then
@@ -2866,32 +2800,34 @@ Public Sub positionPrefsMonitor()
     If Me.Top < 0 Then
         widgetPrefs.Top = 0
     End If
-    If Me.Left > gblVirtualScreenWidthTwips - 2500 Then
-        widgetPrefs.Left = gblVirtualScreenWidthTwips - 2500
+    If Me.Left > glVirtualScreenWidthTwips - 2500 Then
+        widgetPrefs.Left = glVirtualScreenWidthTwips - 2500
     End If
-    If Me.Top > gblVirtualScreenHeightTwips - 2500 Then
-        widgetPrefs.Top = gblVirtualScreenHeightTwips - 2500
+    If Me.Top > glVirtualScreenHeightTwips - 2500 Then
+        widgetPrefs.Top = glVirtualScreenHeightTwips - 2500
     End If
-    
     
     ' if just one monitor or the global switch is off then exit
-    If gblMonitorCount > 1 And LTrim$(gblMultiMonitorResize) = "2" Then
+    If glMonitorCount > 1 And LTrim$(gsMultiMonitorResize) = "2" Then
+    
+        ' note the monitor primary at the preferences form_load and store as glOldwidgetFormMonitorPrimary
+        Call identifyPrefsPrimaryMonitor
 
-        If prefsMonitorStruct.IsPrimary = True Then
-            gblPrefsFormResizedInCode = True
-            gblPrefsPrimaryHeightTwips = fGetINISetting("Software\TenShillings", "prefsPrimaryHeightTwips", gblSettingsFile)
-            If Val(gblPrefsPrimaryHeightTwips) <= 0 Then
-                widgetPrefs.Height = gblPrefsStartHeight
+        If gPrefsMonitorStruct.IsPrimary = True Then
+            gbPrefsFormResizedInCode = True
+            gsPrefsPrimaryHeightTwips = fGetINISetting("Software\TenShillings", "prefsPrimaryHeightTwips", gsSettingsFile)
+            If Val(gsPrefsPrimaryHeightTwips) <= 0 Then
+                widgetPrefs.Height = gdPrefsStartHeight
             Else
-                widgetPrefs.Height = CLng(gblPrefsPrimaryHeightTwips)
+                widgetPrefs.Height = CLng(gsPrefsPrimaryHeightTwips)
             End If
         Else
-            gblPrefsSecondaryHeightTwips = fGetINISetting("Software\TenShillings", "prefsSecondaryHeightTwips", gblSettingsFile)
-            gblPrefsFormResizedInCode = True
-            If Val(gblPrefsSecondaryHeightTwips) <= 0 Then
-                widgetPrefs.Height = gblPrefsStartHeight
+            gsPrefsSecondaryHeightTwips = fGetINISetting("Software\TenShillings", "prefsSecondaryHeightTwips", gsSettingsFile)
+            gbPrefsFormResizedInCode = True
+            If Val(gsPrefsSecondaryHeightTwips) <= 0 Then
+                widgetPrefs.Height = gdPrefsStartHeight
             Else
-                widgetPrefs.Height = CLng(gblPrefsSecondaryHeightTwips)
+                widgetPrefs.Height = CLng(gsPrefsSecondaryHeightTwips)
             End If
         End If
     End If
@@ -2922,20 +2858,20 @@ Private Sub chkDpiAwareness_Click()
 
     On Error GoTo chkDpiAwareness_Click_Error
 
-    btnSave.Enabled = True ' enable the save button
-    If pvtPrefsStartupFlg = False Then ' don't run this on startup
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
+    If pPrefsStartupFlg = False Then ' don't run this on startup
                     
         answer = vbYes
         answerMsg = "You must close this widget and HARD restart it, in order to change the widget's DPI awareness (a simple soft reload just won't cut it), do you want me to close and restart this widget? I can do it now for you."
         answer = msgBoxA(answerMsg, vbYesNo, "DpiAwareness Confirmation", True, "chkDpiAwarenessRestart")
         
         If chkDpiAwareness.Value = 0 Then
-            gblDpiAwareness = "0"
+            gsDpiAwareness = "0"
         Else
-            gblDpiAwareness = "1"
+            gsDpiAwareness = "1"
         End If
 
-        sPutINISetting "Software\TenShillings", "dpiAwareness", gblDpiAwareness, gblSettingsFile
+        sPutINISetting "Software\TenShillings", "dpiAwareness", gsDpiAwareness, gsSettingsFile
         
         If answer = vbNo Then
             answer = vbYes
@@ -2945,7 +2881,7 @@ Private Sub chkDpiAwareness_Click()
             Exit Sub
         Else
 
-            sPutINISetting "Software\TenShillings", "dpiAwareness", gblDpiAwareness, gblSettingsFile
+            sPutINISetting "Software\TenShillings", "dpiAwareness", gsDpiAwareness, gsSettingsFile
             'Call reloadProgram ' this is insufficient, image controls still fail to resize and autoscale correctly
             Call hardRestart
         End If
@@ -2977,11 +2913,11 @@ Private Sub chkShowTaskbar_Click()
 
    On Error GoTo chkShowTaskbar_Click_Error
 
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
     If chkShowTaskbar.Value = 1 Then
-        gblShowTaskbar = "1"
+        gsShowTaskbar = "1"
     Else
-        gblShowTaskbar = "0"
+        gsShowTaskbar = "0"
     End If
 
    On Error GoTo 0
@@ -3032,7 +2968,7 @@ End Sub
 Private Sub btnAboutDebugInfo_Click()
 
    On Error GoTo btnAboutDebugInfo_Click_Error
-   'If gblDebugFlg = 1 Then Debug.Print "%btnAboutDebugInfo_Click"
+   'If giDebugFlg = 1 Then Debug.Print "%btnAboutDebugInfo_Click"
 
     'mnuDebug_Click
     MsgBox "The debug mode is not yet enabled."
@@ -3074,7 +3010,7 @@ End Sub
 '
 Private Sub btnFacebook_Click()
    On Error GoTo btnFacebook_Click_Error
-   'If gblDebugFlg = 1 Then DebugPrint "%btnFacebook_Click"
+   'If giDebugFlg = 1 Then DebugPrint "%btnFacebook_Click"
 
     Call menuForm.mnuFacebook_Click
     
@@ -3147,7 +3083,7 @@ End Sub
 '
 Private Sub btnUpdate_Click()
    On Error GoTo btnUpdate_Click_Error
-   'If gblDebugFlg = 1 Then DebugPrint "%btnUpdate_Click"
+   'If giDebugFlg = 1 Then DebugPrint "%btnUpdate_Click"
 
     'MsgBox "The update button is not yet enabled."
     menuForm.mnuLatest_Click
@@ -3174,7 +3110,7 @@ End Sub
 Private Sub chkGenStartup_Click()
     On Error GoTo chkGenStartup_Click_Error
 
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
 
     On Error GoTo 0
     Exit Sub
@@ -3249,12 +3185,12 @@ Private Sub chkIgnoreMouse_Click()
    On Error GoTo chkIgnoreMouse_Click_Error
 
     If chkIgnoreMouse.Value = 0 Then
-        gblIgnoreMouse = "0"
+        gsIgnoreMouse = "0"
     Else
-        gblIgnoreMouse = "1"
+        gsIgnoreMouse = "1"
     End If
 
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
 
    On Error GoTo 0
    Exit Sub
@@ -3274,13 +3210,13 @@ End Sub
 Private Sub chkPreventDragging_Click()
     On Error GoTo chkPreventDragging_Click_Error
 
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
     ' immediately make the widget locked in place
     If chkPreventDragging.Value = 0 Then
         TenShillingsWidget.Locked = False
-        gblPreventDragging = "0"
+        gsPreventDragging = "0"
         menuForm.mnuLockWidget.Checked = False
-        If gblAspectRatio = "landscape" Then
+        If gsAspectRatio = "landscape" Then
             txtLandscapeHoffset.Text = vbNullString
             txtLandscapeVoffset.Text = vbNullString
         Else
@@ -3289,9 +3225,9 @@ Private Sub chkPreventDragging_Click()
         End If
     Else
         TenShillingsWidget.Locked = True
-        gblPreventDragging = "1"
+        gsPreventDragging = "1"
         menuForm.mnuLockWidget.Checked = True
-        If gblAspectRatio = "landscape" Then
+        If gsAspectRatio = "landscape" Then
             txtLandscapeHoffset.Text = fMain.TenShillingsForm.Left
             txtLandscapeVoffset.Text = fMain.TenShillingsForm.Top
         Else
@@ -3331,19 +3267,19 @@ Private Sub chkWidgetHidden_Click()
         fMain.TenShillingsForm.Visible = True
 
         frmTimer.revealWidgetTimer.Enabled = False
-        gblWidgetHidden = "0"
+        gsWidgetHidden = "0"
     Else
         'TenShillingsWidget.Hidden = True
         fMain.TenShillingsForm.Visible = False
 
 
         frmTimer.revealWidgetTimer.Enabled = True
-        gblWidgetHidden = "1"
+        gsWidgetHidden = "1"
     End If
     
-    sPutINISetting "Software\TenShillings", "widgetHidden", gblWidgetHidden, gblSettingsFile
+    sPutINISetting "Software\TenShillings", "widgetHidden", gsWidgetHidden, gsSettingsFile
     
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
 
    On Error GoTo 0
    Exit Sub
@@ -3365,10 +3301,10 @@ Private Sub cmbAspectHidden_Click()
 
    On Error GoTo cmbAspectHidden_Click_Error
 
-    If cmbAspectHidden.ListIndex = 1 And gblAspectRatio = "portrait" Then
+    If cmbAspectHidden.ListIndex = 1 And gsAspectRatio = "portrait" Then
         'TenShillingsWidget.Hidden = True
         fMain.TenShillingsForm.Visible = False
-    ElseIf cmbAspectHidden.ListIndex = 2 And gblAspectRatio = "landscape" Then
+    ElseIf cmbAspectHidden.ListIndex = 2 And gsAspectRatio = "landscape" Then
         'TenShillingsWidget.Hidden = True
         fMain.TenShillingsForm.Visible = False
     Else
@@ -3376,7 +3312,7 @@ Private Sub cmbAspectHidden_Click()
         fMain.TenShillingsForm.Visible = True
     End If
 
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
 
    On Error GoTo 0
    Exit Sub
@@ -3396,18 +3332,18 @@ End Sub
 Private Sub cmbDebug_Click()
     On Error GoTo cmbDebug_Click_Error
 
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
     If cmbDebug.ListIndex = 0 Then
-        txtDefaultEditor.Text = "eg. E:\vb6\TenShillings-" & gblRichClientEnvironment & "-Widget-VB6MkII\TenShillings-" & gblRichClientEnvironment & "-Widget-" & gblCodingEnvironment & ".vbp"
+        txtDefaultEditor.Text = "eg. E:\vb6\TenShillings-" & gsRichClientEnvironment & "-Widget-VB6MkII\TenShillings-" & gsRichClientEnvironment & "-Widget-" & gsCodingEnvironment & ".vbp"
         txtDefaultEditor.Enabled = False
         lblDebug(7).Enabled = False
         btnDefaultEditor.Enabled = False
         lblDebug(9).Enabled = False
     Else
         #If TWINBASIC Then
-            txtDefaultEditor.Text = gblDefaultTBEditor
+            txtDefaultEditor.Text = gsDefaultTBEditor
         #Else
-            txtDefaultEditor.Text = gblDefaultVB6Editor
+            txtDefaultEditor.Text = gsDefaultVB6Editor
         #End If
         txtDefaultEditor.Enabled = True
         lblDebug(7).Enabled = True
@@ -3441,7 +3377,7 @@ End Sub
 Private Sub cmbHidingTime_Click()
    On Error GoTo cmbHidingTime_Click_Error
 
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
 
    On Error GoTo 0
    Exit Sub
@@ -3461,7 +3397,7 @@ End Sub
 Private Sub cmbScrollWheelDirection_Click()
    On Error GoTo cmbScrollWheelDirection_Click_Error
 
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
     'TenShillingsWidget.ZoomDirection = cmbScrollWheelDirection.List(cmbScrollWheelDirection.ListIndex)
 
    On Error GoTo 0
@@ -3484,7 +3420,7 @@ End Sub
 Private Sub cmbWidgetLandscape_Click()
    On Error GoTo cmbWidgetLandscape_Click_Error
 
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
 
    On Error GoTo 0
    Exit Sub
@@ -3504,7 +3440,7 @@ End Sub
 Private Sub cmbWidgetPortrait_Click()
    On Error GoTo cmbWidgetPortrait_Click_Error
 
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
 
    On Error GoTo 0
    Exit Sub
@@ -3524,7 +3460,7 @@ End Sub
 Private Sub cmbWidgetPosition_Click()
     On Error GoTo cmbWidgetPosition_Click_Error
 
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
     If cmbWidgetPosition.ListIndex = 1 Then
         cmbWidgetLandscape.ListIndex = 0
         cmbWidgetPortrait.ListIndex = 0
@@ -3672,14 +3608,14 @@ Private Sub showLastTab()
 
    On Error GoTo showLastTab_Error
 
-    If gblLastSelectedTab = "general" Then Call picButtonMouseUpEvent("general", imgGeneral, imgGeneralClicked, fraGeneral, fraGeneralButton)  ' was imgGeneralMouseUpEvent
-    If gblLastSelectedTab = "config" Then Call picButtonMouseUpEvent("config", imgConfig, imgConfigClicked, fraConfig, fraConfigButton)     ' was imgConfigMouseUpEvent
-    If gblLastSelectedTab = "position" Then Call picButtonMouseUpEvent("position", imgPosition, imgPositionClicked, fraPosition, fraPositionButton)
-    If gblLastSelectedTab = "development" Then Call picButtonMouseUpEvent("development", imgDevelopment, imgDevelopmentClicked, fraDevelopment, fraDevelopmentButton)
-    If gblLastSelectedTab = "fonts" Then Call picButtonMouseUpEvent("fonts", imgFonts, imgFontsClicked, fraFonts, fraFontsButton)
-    If gblLastSelectedTab = "sounds" Then Call picButtonMouseUpEvent("sounds", imgSounds, imgSoundsClicked, fraSounds, fraSoundsButton)
-    If gblLastSelectedTab = "window" Then Call picButtonMouseUpEvent("window", imgWindow, imgWindowClicked, fraWindow, fraWindowButton)
-    If gblLastSelectedTab = "about" Then Call picButtonMouseUpEvent("about", imgAbout, imgAboutClicked, fraAbout, fraAboutButton)
+    If gsLastSelectedTab = "general" Then Call picButtonMouseUpEvent("general", imgGeneral, imgGeneralClicked, fraGeneral, fraGeneralButton)  ' was imgGeneralMouseUpEvent
+    If gsLastSelectedTab = "config" Then Call picButtonMouseUpEvent("config", imgConfig, imgConfigClicked, fraConfig, fraConfigButton)     ' was imgConfigMouseUpEvent
+    If gsLastSelectedTab = "position" Then Call picButtonMouseUpEvent("position", imgPosition, imgPositionClicked, fraPosition, fraPositionButton)
+    If gsLastSelectedTab = "development" Then Call picButtonMouseUpEvent("development", imgDevelopment, imgDevelopmentClicked, fraDevelopment, fraDevelopmentButton)
+    If gsLastSelectedTab = "fonts" Then Call picButtonMouseUpEvent("fonts", imgFonts, imgFontsClicked, fraFonts, fraFontsButton)
+    If gsLastSelectedTab = "sounds" Then Call picButtonMouseUpEvent("sounds", imgSounds, imgSoundsClicked, fraSounds, fraSoundsButton)
+    If gsLastSelectedTab = "window" Then Call picButtonMouseUpEvent("window", imgWindow, imgWindowClicked, fraWindow, fraWindowButton)
+    If gsLastSelectedTab = "about" Then Call picButtonMouseUpEvent("about", imgAbout, imgAboutClicked, fraAbout, fraAboutButton)
 
     '' TenShillingsWidget.RotateBusyTimer = True
     
@@ -3708,26 +3644,23 @@ Private Sub positionPrefsFramesButtons()
     Dim frameTop As Integer: frameTop = 0
     Dim frameLeft As Integer: frameLeft = 0
     Dim buttonTop As Integer:    buttonTop = 0
-    'Dim currentFrameHeight As Integer: currentFrameHeight = 0
     Dim rightHandAlignment As Long: rightHandAlignment = 0
     Dim leftHandGutterWidth As Long: leftHandGutterWidth = 0
        
     ' constrain the height/width ratio
-    gblConstraintRatio = pvtcPrefsFormHeight / pvtcPrefsFormWidth
+    gsConstraintRatio = pcPrefsFormHeight / pcPrefsFormWidth
     
     ' align frames rightmost and leftmost to the buttons at the top
     buttonTop = -15
-    frameTop = 1150
+    frameTop = 1250
     leftHandGutterWidth = 240
     frameLeft = leftHandGutterWidth ' use the first frame leftmost as reference
     rightHandAlignment = fraAboutButton.Left + fraAboutButton.Width ' use final button rightmost as reference
     frameWidth = rightHandAlignment - frameLeft
     fraScrollbarCover.Left = rightHandAlignment - 690
     
-    widgetPrefs.Width = rightHandAlignment + leftHandGutterWidth + 75 ' (not quite sure why we need the 75 twips padding) ' this triggers a resize '
-    
-    ' 9053 start
-    
+    ' widgetPrefs.Width = rightHandAlignment + leftHandGutterWidth + 75 ' (not quite sure why we need the 75 twips padding) ' this triggers a resize '
+     
     ' align the top buttons
     fraGeneralButton.Top = buttonTop
     fraConfigButton.Top = buttonTop
@@ -3892,162 +3825,168 @@ Private Sub btnSave_Click()
     On Error GoTo btnSave_Click_Error
 
     ' configuration
-    gblWidgetTooltips = CStr(optWidgetTooltips(0).Tag)
-    gblPrefsTooltips = CStr(optPrefsTooltips(0).Tag)
+    gsWidgetTooltips = CStr(optWidgetTooltips(0).Tag)
+    gsPrefsTooltips = CStr(optPrefsTooltips(0).Tag)
     
-    gblShowTaskbar = CStr(chkShowTaskbar.Value)
-    gblShowHelp = CStr(chkShowHelp.Value)
+    gsShowTaskbar = CStr(chkShowTaskbar.Value)
+    gsShowHelp = CStr(chkShowHelp.Value)
     
-    gblDpiAwareness = CStr(chkDpiAwareness.Value)
-    gblWidgetSize = CStr(sliWidgetSize.Value)
-    gblSkewDegrees = CStr(sliSkewDegrees.Value)
+    gsDpiAwareness = CStr(chkDpiAwareness.Value)
+    gsWidgetSize = CStr(sliWidgetSize.Value)
+    gsSkewDegrees = CStr(sliSkewDegrees.Value)
     
-    gblScrollWheelDirection = CStr(cmbScrollWheelDirection.ListIndex)
+    gsScrollWheelDirection = CStr(cmbScrollWheelDirection.ListIndex)
         
     ' general
-    gblWidgetFunctions = CStr(chkWidgetFunctions.Value)
-    gblStartup = CStr(chkGenStartup.Value)
+    gsWidgetFunctions = CStr(chkWidgetFunctions.Value)
+    gsStartup = CStr(chkGenStartup.Value)
     
     
     ' sounds
-    gblEnableSounds = CStr(chkEnableSounds.Value)
-'    gblEnableTicks = CStr(chkEnableTicks.Value)
-'    gblEnableChimes = CStr(chkEnableChimes.Value)
-'    gblEnableAlarms = CStr(chkEnableAlarms.Value)
-'    gblVolumeBoost = CStr(chkVolumeBoost.Value)
+    gsEnableSounds = CStr(chkEnableSounds.Value)
+'    gsEnableTicks = CStr(chkEnableTicks.Value)
+'    gsEnableChimes = CStr(chkEnableChimes.Value)
+'    gsEnableAlarms = CStr(chkEnableAlarms.Value)
+'    gsVolumeBoost = CStr(chkVolumeBoost.Value)
     
     'development
-    gblDebug = CStr(cmbDebug.ListIndex)
-    gblDblClickCommand = txtDblClickCommand.Text
-    gblOpenFile = txtOpenFile.Text
+    gsDebug = CStr(cmbDebug.ListIndex)
+    gsDblClickCommand = txtDblClickCommand.Text
+    gsOpenFile = txtOpenFile.Text
     #If TWINBASIC Then
-        gblDefaultTBEditor = txtDefaultEditor.Text
+        gsDefaultTBEditor = txtDefaultEditor.Text
     #Else
-        gblDefaultVB6Editor = txtDefaultEditor.Text
+        gsDefaultVB6Editor = txtDefaultEditor.Text
     #End If
     
     ' position
-    gblAspectHidden = CStr(cmbAspectHidden.ListIndex)
-    gblWidgetPosition = CStr(cmbWidgetPosition.ListIndex)
-    gblWidgetLandscape = CStr(cmbWidgetLandscape.ListIndex)
-    gblWidgetPortrait = CStr(cmbWidgetPortrait.ListIndex)
-    gblLandscapeFormHoffset = txtLandscapeHoffset.Text
-    gblLandscapeFormVoffset = txtLandscapeVoffset.Text
-    gblPortraitHoffset = txtPortraitHoffset.Text
-    gblPortraitYoffset = txtPortraitYoffset.Text
+    gsAspectHidden = CStr(cmbAspectHidden.ListIndex)
+    gsWidgetPosition = CStr(cmbWidgetPosition.ListIndex)
+    gsWidgetLandscape = CStr(cmbWidgetLandscape.ListIndex)
+    gsWidgetPortrait = CStr(cmbWidgetPortrait.ListIndex)
+    gsLandscapeFormHoffset = txtLandscapeHoffset.Text
+    gsLandscapeFormVoffset = txtLandscapeVoffset.Text
+    gsPortraitHoffset = txtPortraitHoffset.Text
+    gsPortraitYoffset = txtPortraitYoffset.Text
     
-'    gblvLocationPercPrefValue
-'    gblhLocationPercPrefValue
+'    gsVLocationPercPrefValue
+'    gsHLocationPercPrefValue
 
     ' fonts
-    gblPrefsFont = txtPrefsFont.Text
-    gblWidgetFont = gblPrefsFont
+    gsPrefsFont = txtPrefsFont.Text
+    gsWidgetFont = gsPrefsFont
     
-    gblDisplayScreenFont = txtDisplayScreenFont.Text
-    gblDisplayScreenFontSize = txtDisplayScreenFontSize.Text
+    gsDisplayScreenFont = txtDisplayScreenFont.Text
+    gsDisplayScreenFontSize = txtDisplayScreenFontSize.Text
     
-'    gblDisplayScreenFontSize
-'    gblDisplayScreenFontItalics
-'    gblDisplayScreenFontColour
+'    gsDisplayScreenFontSize
+'    gsDisplayScreenFontItalics
+'    gsDisplayScreenFontColour
 
     ' the sizing is not saved here again as it saved during the setting phase.
     
-'    If gblDpiAwareness = "1" Then
-'        gblPrefsFontSizeHighDPI = txtPrefsFontSize.Text
+'    If gsDpiAwareness = "1" Then
+'        gsPrefsFontSizeHighDPI = txtPrefsFontSize.Text
 '    Else
-'        gblPrefsFontSizeLowDPI = txtPrefsFontSize.Text
+'        gsPrefsFontSizeLowDPI = txtPrefsFontSize.Text
 '    End If
-    'gblPrefsFontItalics = txtFontSize.Text
+    'gsPrefsFontItalics = txtFontSize.Text
 
     ' Windows
-    gblWindowLevel = CStr(cmbWindowLevel.ListIndex)
-    gblPreventDragging = CStr(chkPreventDragging.Value)
-    gblOpacity = CStr(sliOpacity.Value)
-    gblWidgetHidden = CStr(chkWidgetHidden.Value)
-    gblHidingTime = CStr(cmbHidingTime.ListIndex)
-    gblIgnoreMouse = CStr(chkIgnoreMouse.Value)
+    gsWindowLevel = CStr(cmbWindowLevel.ListIndex)
+    gsPreventDragging = CStr(chkPreventDragging.Value)
+    gsOpacity = CStr(sliOpacity.Value)
+    gsWidgetHidden = CStr(chkWidgetHidden.Value)
+    gsHidingTime = CStr(cmbHidingTime.ListIndex)
+    gsIgnoreMouse = CStr(chkIgnoreMouse.Value)
+    gsFormVisible = CStr(chkFormVisible.Value)
     
-    gblMultiMonitorResize = CStr(cmbMultiMonitorResize.ListIndex)
+    gsMultiMonitorResize = CStr(cmbMultiMonitorResize.ListIndex)
      
             
-    If gblStartup = "1" Then
-        Call writeRegistry(HKEY_CURRENT_USER, "SOFTWARE\Microsoft\Windows\CurrentVersion\Run", "TenShillings" & gblRichClientEnvironment & "Widget" & gblCodingEnvironment, """" & App.Path & "\" & "TenShillings-" & gblRichClientEnvironment & "-Widget-" & gblCodingEnvironment & ".exe""")
+    If gsStartup = "1" Then
+        Call writeRegistry(HKEY_CURRENT_USER, "SOFTWARE\Microsoft\Windows\CurrentVersion\Run", "TenShillings" & gsRichClientEnvironment & "Widget" & gsCodingEnvironment, """" & App.Path & "\" & "TenShillings-" & gsRichClientEnvironment & "-Widget-" & gsCodingEnvironment & ".exe""")
     Else
-        Call writeRegistry(HKEY_CURRENT_USER, "SOFTWARE\Microsoft\Windows\CurrentVersion\Run", "TenShillings" & gblRichClientEnvironment & "Widget" & gblCodingEnvironment, vbNullString)
+        Call writeRegistry(HKEY_CURRENT_USER, "SOFTWARE\Microsoft\Windows\CurrentVersion\Run", "TenShillings" & gsRichClientEnvironment & "Widget" & gsCodingEnvironment, vbNullString)
     End If
 
     ' save the values from the general tab
-    If fFExists(gblSettingsFile) Then
-        sPutINISetting "Software\TenShillings", "widgetTooltips", gblWidgetTooltips, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "prefsTooltips", gblPrefsTooltips, gblSettingsFile
+    If fFExists(gsSettingsFile) Then
+        sPutINISetting "Software\TenShillings", "widgetTooltips", gsWidgetTooltips, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "prefsTooltips", gsPrefsTooltips, gsSettingsFile
 
-        sPutINISetting "Software\TenShillings", "showTaskbar", gblShowTaskbar, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "showHelp", gblShowHelp, gblSettingsFile
+        sPutINISetting "Software\TenShillings", "showTaskbar", gsShowTaskbar, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "showHelp", gsShowHelp, gsSettingsFile
         
-        sPutINISetting "Software\TenShillings", "dpiAwareness", gblDpiAwareness, gblSettingsFile
+        sPutINISetting "Software\TenShillings", "dpiAwareness", gsDpiAwareness, gsSettingsFile
         
         
-        sPutINISetting "Software\TenShillings", "widgetSize", gblWidgetSize, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "scrollWheelDirection", gblScrollWheelDirection, gblSettingsFile
+        sPutINISetting "Software\TenShillings", "widgetSize", gsWidgetSize, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "scrollWheelDirection", gsScrollWheelDirection, gsSettingsFile
                 
-        sPutINISetting "Software\TenShillings", "widgetFunctions", gblWidgetFunctions, gblSettingsFile
+        sPutINISetting "Software\TenShillings", "widgetFunctions", gsWidgetFunctions, gsSettingsFile
         
-        sPutINISetting "Software\TenShillings", "pointerAnimate", gblPointerAnimate, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "samplingInterval", gblSamplingInterval, gblSettingsFile
+        sPutINISetting "Software\TenShillings", "pointerAnimate", gsPointerAnimate, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "samplingInterval", gsSamplingInterval, gsSettingsFile
         
               
-        sPutINISetting "Software\TenShillings", "aspectHidden", gblAspectHidden, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "widgetPosition", gblWidgetPosition, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "widgetLandscape", gblWidgetLandscape, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "widgetPortrait", gblWidgetPortrait, gblSettingsFile
+        sPutINISetting "Software\TenShillings", "aspectHidden", gsAspectHidden, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "widgetPosition", gsWidgetPosition, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "widgetLandscape", gsWidgetLandscape, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "widgetPortrait", gsWidgetPortrait, gsSettingsFile
 
-        sPutINISetting "Software\TenShillings", "prefsFont", gblPrefsFont, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "widgetFont", gblWidgetFont, gblSettingsFile
+        sPutINISetting "Software\TenShillings", "prefsFont", gsPrefsFont, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "widgetFont", gsWidgetFont, gsSettingsFile
         
-        sPutINISetting "Software\TenShillings", "prefsFontSizeHighDPI", gblPrefsFontSizeHighDPI, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "prefsFontSizeLowDPI", gblPrefsFontSizeLowDPI, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "prefsFontItalics", gblPrefsFontItalics, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "prefsFontColour", gblPrefsFontColour, gblSettingsFile
+        sPutINISetting "Software\TenShillings", "prefsFontSizeHighDPI", gsPrefsFontSizeHighDPI, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "prefsFontSizeLowDPI", gsPrefsFontSizeLowDPI, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "prefsFontItalics", gsPrefsFontItalics, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "prefsFontColour", gsPrefsFontColour, gsSettingsFile
         
-        sPutINISetting "Software\TenShillings", "displayScreenFont", gblDisplayScreenFont, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "displayScreenFontSize", gblDisplayScreenFontSize, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "displayScreenFontItalics", gblDisplayScreenFontItalics, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "displayScreenFontColour", gblDisplayScreenFontColour, gblSettingsFile
+        sPutINISetting "Software\TenShillings", "displayScreenFont", gsDisplayScreenFont, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "displayScreenFontSize", gsDisplayScreenFontSize, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "displayScreenFontItalics", gsDisplayScreenFontItalics, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "displayScreenFontColour", gsDisplayScreenFontColour, gsSettingsFile
 
         'save the values from the Windows Config Items
-        sPutINISetting "Software\TenShillings", "windowLevel", gblWindowLevel, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "preventDragging", gblPreventDragging, gblSettingsFile
+        sPutINISetting "Software\TenShillings", "windowLevel", gsWindowLevel, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "preventDragging", gsPreventDragging, gsSettingsFile
         
-        sPutINISetting "Software\TenShillings", "opacity", gblOpacity, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "widgetHidden", gblWidgetHidden, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "hidingTime", gblHidingTime, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "ignoreMouse", gblIgnoreMouse, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "multiMonitorResize", gblMultiMonitorResize, gblSettingsFile
+        sPutINISetting "Software\TenShillings", "opacity", gsOpacity, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "widgetHidden", gsWidgetHidden, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "hidingTime", gsHidingTime, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "ignoreMouse", gsIgnoreMouse, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "formVisible", gsFormVisible, gsSettingsFile
+        
+        sPutINISetting "Software\TenShillings", "multiMonitorResize", gsMultiMonitorResize, gsSettingsFile
         
         
-        sPutINISetting "Software\TenShillings", "startup", gblStartup, gblSettingsFile
+        sPutINISetting "Software\TenShillings", "startup", gsStartup, gsSettingsFile
 
-        sPutINISetting "Software\TenShillings", "enableSounds", gblEnableSounds, gblSettingsFile
-'        sPutINISetting "Software\TenShillings", "enableTicks", gblEnableTicks, gblSettingsFile
-'        sPutINISetting "Software\TenShillings", "enableChimes", gblEnableChimes, gblSettingsFile
-'        sPutINISetting "Software\TenShillings", "enableAlarms", gblEnableAlarms, gblSettingsFile
-'        sPutINISetting "Software\TenShillings", "volumeBoost", gblVolumeBoost, gblSettingsFile
+        sPutINISetting "Software\TenShillings", "enableSounds", gsEnableSounds, gsSettingsFile
+'        sPutINISetting "Software\TenShillings", "enableTicks", gsEnableTicks, gsSettingsFile
+'        sPutINISetting "Software\TenShillings", "enableChimes", gsEnableChimes, gsSettingsFile
+'        sPutINISetting "Software\TenShillings", "enableAlarms", gsEnableAlarms, gsSettingsFile
+'        sPutINISetting "Software\TenShillings", "volumeBoost", gsVolumeBoost, gsSettingsFile
         
-        sPutINISetting "Software\TenShillings", "lastSelectedTab", gblLastSelectedTab, gblSettingsFile
+        sPutINISetting "Software\TenShillings", "lastSelectedTab", gsLastSelectedTab, gsSettingsFile
         
-        sPutINISetting "Software\TenShillings", "debug", gblDebug, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "dblClickCommand", gblDblClickCommand, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "openFile", gblOpenFile, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "defaultVB6Editor", gblDefaultVB6Editor, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "defaultTBEditor", gblDefaultTBEditor, gblSettingsFile
+        sPutINISetting "Software\TenShillings", "debug", gsDebug, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "dblClickCommand", gsDblClickCommand, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "openFile", gsOpenFile, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "defaultVB6Editor", gsDefaultVB6Editor, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "defaultTBEditor", gsDefaultTBEditor, gsSettingsFile
         
-        sPutINISetting "Software\TenShillings", "widgetHighDpiXPos", gblWidgetHighDpiXPos, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "widgetHighDpiYPos", gblWidgetHighDpiYPos, gblSettingsFile
+        sPutINISetting "Software\TenShillings", "widgetHighDpiXPos", gsWidgetHighDpiXPos, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "widgetHighDpiYPos", gsWidgetHighDpiYPos, gsSettingsFile
         
-        sPutINISetting "Software\TenShillings", "widgetLowDpiXPos", gblWidgetLowDpiXPos, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "widgetLowDpiYPos", gblWidgetLowDpiYPos, gblSettingsFile
+        sPutINISetting "Software\TenShillings", "widgetLowDpiXPos", gsWidgetLowDpiXPos, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "widgetLowDpiYPos", gsWidgetLowDpiYPos, gsSettingsFile
                        
     End If
+    
+    ' saves the current ratios for the RC form and the absolute sizes for the Prefs form
+    Call saveMainFormsCurrentSizeAndRatios
     
     ' set the tooltips on the prefs screen
     Call setPrefsTooltips
@@ -4055,12 +3994,13 @@ Private Sub btnSave_Click()
     ' sets the characteristics of the widget and menus immediately after saving
     Call adjustMainControls(1)
     
-    Me.SetFocus
+    If widgetPrefs.IsVisible Then Me.SetFocus
+    
     btnSave.Enabled = False ' disable the save button showing it has successfully saved
     
-    ' reload here if the gblWindowLevel Was Changed
-    If gblWindowLevelWasChanged = True Then
-        gblWindowLevelWasChanged = False
+    ' reload here if the gsWindowLevel Was Changed
+    If gbWindowLevelWasChanged = True Then
+        gbWindowLevelWasChanged = False
         Call reloadProgram
     End If
     
@@ -4084,7 +4024,7 @@ End Sub
 Private Sub chkEnableSounds_Click()
    On Error GoTo chkEnableSounds_Click_Error
 
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
 
    On Error GoTo 0
    Exit Sub
@@ -4105,8 +4045,8 @@ End Sub
 ' ----------------------------------------------------------------
 Private Sub cmbWindowLevel_Click()
     On Error GoTo cmbWindowLevel_Click_Error
-    btnSave.Enabled = True ' enable the save button
-    If pvtPrefsStartupFlg = False Then gblWindowLevelWasChanged = True
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
+    If pPrefsStartupFlg = False Then gbWindowLevelWasChanged = True
     
     On Error GoTo 0
     Exit Sub
@@ -4136,47 +4076,47 @@ Private Sub btnPrefsFont_Click()
     
     On Error GoTo btnPrefsFont_Click_Error
 
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
     
     ' set the preliminary vars to feed and populate the changefont routine
-    fntFont = gblPrefsFont
-    ' gblWidgetFont
+    fntFont = gsPrefsFont
+    ' gsWidgetFont
     
-    If gblDpiAwareness = "1" Then
-        fntSize = Val(gblPrefsFontSizeHighDPI)
+    If gsDpiAwareness = "1" Then
+        fntSize = Val(gsPrefsFontSizeHighDPI)
     Else
-        fntSize = Val(gblPrefsFontSizeLowDPI)
+        fntSize = Val(gsPrefsFontSizeLowDPI)
     End If
     
     If fntSize = 0 Then fntSize = 8
-    fntItalics = CBool(gblPrefsFontItalics)
-    fntColour = CLng(gblPrefsFontColour)
+    fntItalics = CBool(gsPrefsFontItalics)
+    fntColour = CLng(gsPrefsFontColour)
         
     Call changeFont(widgetPrefs, True, fntFont, fntSize, fntWeight, fntStyle, fntColour, fntItalics, fntUnderline, fntFontResult)
     
-    gblPrefsFont = CStr(fntFont)
-    gblWidgetFont = gblPrefsFont
+    gsPrefsFont = CStr(fntFont)
+    gsWidgetFont = gsPrefsFont
     
-    If gblDpiAwareness = "1" Then
-        gblPrefsFontSizeHighDPI = CStr(fntSize)
+    If gsDpiAwareness = "1" Then
+        gsPrefsFontSizeHighDPI = CStr(fntSize)
         Call Form_Resize
     Else
-        gblPrefsFontSizeLowDPI = CStr(fntSize)
+        gsPrefsFontSizeLowDPI = CStr(fntSize)
     End If
     
-    gblPrefsFontItalics = CStr(fntItalics)
-    gblPrefsFontColour = CStr(fntColour)
+    gsPrefsFontItalics = CStr(fntItalics)
+    gsPrefsFontColour = CStr(fntColour)
     
     ' changes the displayed font to an adjusted base font size after a resize
-    Call PrefsForm_Resize_Event
+    Call PrefsFormResizeEvent
 
-    If fFExists(gblSettingsFile) Then ' does the tool's own settings.ini exist?
-        sPutINISetting "Software\TenShillings", "prefsFont", gblPrefsFont, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "widgetFont", gblWidgetFont, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "prefsFontSizeHighDPI", gblPrefsFontSizeHighDPI, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "prefsFontSizeLowDPI", gblPrefsFontSizeLowDPI, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "prefsFontItalics", gblPrefsFontItalics, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "PrefsFontColour", gblPrefsFontColour, gblSettingsFile
+    If fFExists(gsSettingsFile) Then ' does the tool's own settings.ini exist?
+        sPutINISetting "Software\TenShillings", "prefsFont", gsPrefsFont, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "widgetFont", gsWidgetFont, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "prefsFontSizeHighDPI", gsPrefsFontSizeHighDPI, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "prefsFontSizeLowDPI", gsPrefsFontSizeLowDPI, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "prefsFontItalics", gsPrefsFontItalics, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "PrefsFontColour", gsPrefsFontColour, gsSettingsFile
     End If
     
     If fntFont = vbNullString Then fntFont = "arial"
@@ -4218,34 +4158,34 @@ Private Sub btnDisplayScreenFont_Click()
     
     On Error GoTo btnDisplayScreenFont_Click_Error
 
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
     
     ' set the preliminary vars to feed and populate the changefont routine
-    fntFont = gblDisplayScreenFont
+    fntFont = gsDisplayScreenFont
     
-    fntSize = Val(gblDisplayScreenFontSize)
+    fntSize = Val(gsDisplayScreenFontSize)
     If fntSize = 0 Then fntSize = 5
-    fntItalics = CBool(gblDisplayScreenFontItalics)
-    fntColour = CLng(gblDisplayScreenFontColour)
+    fntItalics = CBool(gsDisplayScreenFontItalics)
+    fntColour = CLng(gsDisplayScreenFontColour)
     
     displayFontSelector fntFont, fntSize, fntWeight, fntStyle, fntColour, fntItalics, fntUnderline, fntFontResult
     If fntFontResult = False Then Exit Sub
             
-    gblDisplayScreenFont = CStr(fntFont)
-    gblDisplayScreenFontSize = CStr(fntSize)
-    gblDisplayScreenFontItalics = CStr(fntItalics)
-    gblDisplayScreenFontColour = CStr(fntColour)
+    gsDisplayScreenFont = CStr(fntFont)
+    gsDisplayScreenFontSize = CStr(fntSize)
+    gsDisplayScreenFontItalics = CStr(fntItalics)
+    gsDisplayScreenFontColour = CStr(fntColour)
     
-    If gblTenShillingsWidgetAvailable = True Then
-        fMain.TenShillingsForm.Widgets("lblTerminalText").Widget.FontSize = gblDisplayScreenFontSize
-        fMain.TenShillingsForm.Widgets("lblTerminalText").Widget.FontName = gblDisplayScreenFont
+    If gbThisWidgetAvailable = True Then
+        fMain.TenShillingsForm.Widgets("lblTerminalText").Widget.FontSize = gsDisplayScreenFontSize
+        fMain.TenShillingsForm.Widgets("lblTerminalText").Widget.FontName = gsDisplayScreenFont
     End If
 
-    If fFExists(gblSettingsFile) Then ' does the tool's own settings.ini exist?
-        sPutINISetting "Software\TenShillings", "displayScreenFont", gblDisplayScreenFont, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "displayScreenFontSize", gblDisplayScreenFontSize, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "displayScreenFontItalics", gblDisplayScreenFontItalics, gblSettingsFile
-        sPutINISetting "Software\TenShillings", "displayScreenFontColour", gblDisplayScreenFontColour, gblSettingsFile
+    If fFExists(gsSettingsFile) Then ' does the tool's own settings.ini exist?
+        sPutINISetting "Software\TenShillings", "displayScreenFont", gsDisplayScreenFont, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "displayScreenFontSize", gsDisplayScreenFontSize, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "displayScreenFontItalics", gsDisplayScreenFontItalics, gsSettingsFile
+        sPutINISetting "Software\TenShillings", "displayScreenFontColour", gsDisplayScreenFontColour, gsSettingsFile
     End If
     
     If fntFont = vbNullString Then fntFont = "courier new"
@@ -4272,132 +4212,134 @@ End Sub
 '---------------------------------------------------------------------------------------
 '
 Private Sub adjustPrefsControls(Optional ByVal restartState As Boolean)
-    Dim I As Integer: I = 0
+    ' Dim I As Integer: I = 0
     Dim fntWeight As Integer: fntWeight = 0
     Dim fntStyle As Boolean: fntStyle = False
     Dim sliWidgetSizeOldValue As Long: sliWidgetSizeOldValue = 0
-    Dim prefsFormMonitorID As Long: prefsFormMonitorID = 0
+    'Dim prefsFormMonitorID As Long: prefsFormMonitorID = 0
     
     On Error GoTo adjustPrefsControls_Error
     
     ' note the monitor ID at PrefsForm form_load and store as the prefsFormMonitorID
-    'prefsMonitorStruct = formScreenProperties(widgetPrefs, prefsFormMonitorID)
+    'gPrefsMonitorStruct = formScreenProperties(widgetPrefs, prefsFormMonitorID)
     
-    'widgetPrefs.Height = CLng(gblPrefsPrimaryHeightTwips)
+    'widgetPrefs.Height = CLng(gsPrefsPrimaryHeightTwips)
             
     ' general tab
-    chkWidgetFunctions.Value = Val(gblWidgetFunctions)
-    chkGenStartup.Value = Val(gblStartup)
+    chkWidgetFunctions.Value = Val(gsWidgetFunctions)
+    chkGenStartup.Value = Val(gsStartup)
             
      ' check whether the size has been previously altered via ctrl+mousewheel on the widget
     sliWidgetSizeOldValue = sliWidgetSize.Value
-    sliWidgetSize.Value = Val(gblWidgetSize)
+    sliWidgetSize.Value = Val(gsWidgetSize)
     If sliWidgetSize.Value <> sliWidgetSizeOldValue Then
         btnSave.Visible = True
     End If
     
-    sliSkewDegrees.Value = Val(gblSkewDegrees)
+    sliSkewDegrees.Value = Val(gsSkewDegrees)
         
-    cmbScrollWheelDirection.ListIndex = Val(gblScrollWheelDirection)
+    cmbScrollWheelDirection.ListIndex = Val(gsScrollWheelDirection)
     
-    optWidgetTooltips(CStr(gblWidgetTooltips)).Value = True
-    optWidgetTooltips(0).Tag = CStr(gblWidgetTooltips)
-    optWidgetTooltips(1).Tag = CStr(gblWidgetTooltips)
-    optWidgetTooltips(2).Tag = CStr(gblWidgetTooltips)
+    optWidgetTooltips(CStr(gsWidgetTooltips)).Value = True
+    optWidgetTooltips(0).Tag = CStr(gsWidgetTooltips)
+    optWidgetTooltips(1).Tag = CStr(gsWidgetTooltips)
+    optWidgetTooltips(2).Tag = CStr(gsWidgetTooltips)
         
-    optPrefsTooltips(CStr(gblPrefsTooltips)).Value = True
-    optPrefsTooltips(0).Tag = CStr(gblPrefsTooltips)
-    optPrefsTooltips(1).Tag = CStr(gblPrefsTooltips)
-    optPrefsTooltips(2).Tag = CStr(gblPrefsTooltips)
+    optPrefsTooltips(CStr(gsPrefsTooltips)).Value = True
+    optPrefsTooltips(0).Tag = CStr(gsPrefsTooltips)
+    optPrefsTooltips(1).Tag = CStr(gsPrefsTooltips)
+    optPrefsTooltips(2).Tag = CStr(gsPrefsTooltips)
     
-    chkShowTaskbar.Value = Val(gblShowTaskbar)
-    chkShowHelp.Value = Val(gblShowHelp)
-    chkDpiAwareness.Value = Val(gblDpiAwareness)
+    chkShowTaskbar.Value = Val(gsShowTaskbar)
+    chkShowHelp.Value = Val(gsShowHelp)
+    chkDpiAwareness.Value = Val(gsDpiAwareness)
 
     ' sounds tab
-    chkEnableSounds.Value = Val(gblEnableSounds)
+    chkEnableSounds.Value = Val(gsEnableSounds)
     
     ' development
-    cmbDebug.ListIndex = Val(gblDebug)
-    txtDblClickCommand.Text = gblDblClickCommand
-    txtOpenFile.Text = gblOpenFile
+    cmbDebug.ListIndex = Val(gsDebug)
+    txtDblClickCommand.Text = gsDblClickCommand
+    txtOpenFile.Text = gsOpenFile
     #If TWINBASIC Then
-        txtDefaultEditor.Text = gblDefaultTBEditor
+        txtDefaultEditor.Text = gsDefaultTBEditor
     #Else
-        txtDefaultEditor.Text = gblDefaultVB6Editor
+        txtDefaultEditor.Text = gsDefaultVB6Editor
     #End If
     
-    lblGitHub.Caption = "You can find the code for the TenShillings Widget on github, visit by double-clicking this link https://github.com/yereverluvinunclebert/TenShillings-" & gblRichClientEnvironment & "-Widget-" & gblCodingEnvironment
+    lblGitHub.Caption = "You can find the code for the TenShillings Widget on github, visit by double-clicking this link https://github.com/yereverluvinunclebert/TenShillings-" & gsRichClientEnvironment & "-Widget-" & gsCodingEnvironment
      
      If Not restartState = True Then
         ' fonts tab
-        If gblPrefsFont <> vbNullString Then
-            txtPrefsFont.Text = gblPrefsFont
-            If gblDpiAwareness = "1" Then
-                Call changeFormFont(widgetPrefs, gblPrefsFont, Val(gblPrefsFontSizeHighDPI), fntWeight, fntStyle, gblPrefsFontItalics, gblPrefsFontColour)
-                txtPrefsFontSize.Text = gblPrefsFontSizeHighDPI
+        If gsPrefsFont <> vbNullString Then
+            txtPrefsFont.Text = gsPrefsFont
+            If gsDpiAwareness = "1" Then
+                Call changeFormFont(widgetPrefs, gsPrefsFont, Val(gsPrefsFontSizeHighDPI), fntWeight, fntStyle, gsPrefsFontItalics, gsPrefsFontColour)
+                txtPrefsFontSize.Text = gsPrefsFontSizeHighDPI
             Else
-                Call changeFormFont(widgetPrefs, gblPrefsFont, Val(gblPrefsFontSizeLowDPI), fntWeight, fntStyle, gblPrefsFontItalics, gblPrefsFontColour)
-                txtPrefsFontSize.Text = gblPrefsFontSizeLowDPI
+                Call changeFormFont(widgetPrefs, gsPrefsFont, Val(gsPrefsFontSizeLowDPI), fntWeight, fntStyle, gsPrefsFontItalics, gsPrefsFontColour)
+                txtPrefsFontSize.Text = gsPrefsFontSizeLowDPI
             End If
         End If
         
-        txtDisplayScreenFontSize.Text = gblDisplayScreenFontSize
+        txtDisplayScreenFontSize.Text = gsDisplayScreenFontSize
     
-        txtDisplayScreenFont.Font.Name = gblDisplayScreenFont
-        'txtDisplayScreenFont.Font.Size = Val(gblDisplayScreenFont)
+        txtDisplayScreenFont.Font.Name = gsDisplayScreenFont
+        'txtDisplayScreenFont.Font.Size = Val(gsDisplayScreenFont)
     End If
     
     ' position tab
     
     
-    cmbAspectHidden.ListIndex = Val(gblAspectHidden)
-    cmbWidgetPosition.ListIndex = Val(gblWidgetPosition)
+    cmbAspectHidden.ListIndex = Val(gsAspectHidden)
+    cmbWidgetPosition.ListIndex = Val(gsWidgetPosition)
         
-    If gblPreventDragging = "1" Then
-        If gblAspectRatio = "landscape" Then
+    If gsPreventDragging = "1" Then
+        If gsAspectRatio = "landscape" Then
 '            txtLandscapeHoffset.Text = fMain.TenShillingsForm.Left
 '            txtLandscapeVoffset.Text = fMain.TenShillingsForm.Top
-            If gblDpiAwareness = "1" Then
-                txtLandscapeHoffset.ToolTipText = "Last Sampled Form X Horizontal Position : " & gblWidgetHighDpiXPos & "px"
-                txtLandscapeVoffset.ToolTipText = "Last Sampled Form Y Vertical Position : " & gblWidgetHighDpiYPos & "px"
+            If gsDpiAwareness = "1" Then
+                txtLandscapeHoffset.ToolTipText = "Last Sampled Form X Horizontal Position : " & gsWidgetHighDpiXPos & "px"
+                txtLandscapeVoffset.ToolTipText = "Last Sampled Form Y Vertical Position : " & gsWidgetHighDpiYPos & "px"
             Else
-                txtLandscapeHoffset.ToolTipText = "Last Sampled Form X Horizontal Position : " & gblWidgetLowDpiXPos & "px"
-                txtLandscapeVoffset.ToolTipText = "Last Sampled Form Y Vertical Position : " & gblWidgetLowDpiYPos & "px"
+                txtLandscapeHoffset.ToolTipText = "Last Sampled Form X Horizontal Position : " & gsWidgetLowDpiXPos & "px"
+                txtLandscapeVoffset.ToolTipText = "Last Sampled Form Y Vertical Position : " & gsWidgetLowDpiYPos & "px"
             End If
         Else
 '            txtPortraitHoffset.Text = fMain.TenShillingsForm.Left
 '            txtPortraitYoffset.Text = fMain.TenShillingsForm.Top
-            If gblDpiAwareness = "1" Then
-                txtPortraitHoffset.ToolTipText = "Last Sampled Form X Horizontal Position : " & gblWidgetHighDpiXPos & "px"
-                txtPortraitYoffset.ToolTipText = "Last Sampled Form Y Vertical Position : " & gblWidgetHighDpiYPos & "px"
+            If gsDpiAwareness = "1" Then
+                txtPortraitHoffset.ToolTipText = "Last Sampled Form X Horizontal Position : " & gsWidgetHighDpiXPos & "px"
+                txtPortraitYoffset.ToolTipText = "Last Sampled Form Y Vertical Position : " & gsWidgetHighDpiYPos & "px"
             Else
-                txtPortraitHoffset.ToolTipText = "Last Sampled Form X Horizontal Position : " & gblWidgetLowDpiXPos & "px"
-                txtPortraitYoffset.ToolTipText = "Last Sampled Form Y Vertical Position : " & gblWidgetLowDpiYPos & "px"
+                txtPortraitHoffset.ToolTipText = "Last Sampled Form X Horizontal Position : " & gsWidgetLowDpiXPos & "px"
+                txtPortraitYoffset.ToolTipText = "Last Sampled Form Y Vertical Position : " & gsWidgetLowDpiYPos & "px"
             End If
         End If
     End If
     
     'cmbWidgetLandscape
     
-    cmbWidgetLandscape.ListIndex = Val(gblWidgetLandscape)
-    cmbWidgetPortrait.ListIndex = Val(gblWidgetPortrait)
-    txtLandscapeHoffset.Text = gblLandscapeFormHoffset
-    txtLandscapeVoffset.Text = gblLandscapeFormVoffset
-    txtPortraitHoffset.Text = gblPortraitHoffset
-    txtPortraitYoffset.Text = gblPortraitYoffset
+    cmbWidgetLandscape.ListIndex = Val(gsWidgetLandscape)
+    cmbWidgetPortrait.ListIndex = Val(gsWidgetPortrait)
+    txtLandscapeHoffset.Text = gsLandscapeFormHoffset
+    txtLandscapeVoffset.Text = gsLandscapeFormVoffset
+    txtPortraitHoffset.Text = gsPortraitHoffset
+    txtPortraitYoffset.Text = gsPortraitYoffset
 
     ' Windows tab
     
-    cmbWindowLevel.ListIndex = Val(gblWindowLevel)
-    chkIgnoreMouse.Value = Val(gblIgnoreMouse)
-    chkPreventDragging.Value = Val(gblPreventDragging)
-    sliOpacity.Value = Val(gblOpacity)
-    chkWidgetHidden.Value = Val(gblWidgetHidden)
-    cmbHidingTime.ListIndex = Val(gblHidingTime)
-    cmbMultiMonitorResize.ListIndex = Val(gblMultiMonitorResize)
+    cmbWindowLevel.ListIndex = Val(gsWindowLevel)
+    chkIgnoreMouse.Value = Val(gsIgnoreMouse)
+    chkFormVisible.Value = Val(gsFormVisible)
     
-    If gblMonitorCount > 1 Then
+    chkPreventDragging.Value = Val(gsPreventDragging)
+    sliOpacity.Value = Val(gsOpacity)
+    chkWidgetHidden.Value = Val(gsWidgetHidden)
+    cmbHidingTime.ListIndex = Val(gsHidingTime)
+    cmbMultiMonitorResize.ListIndex = Val(gsMultiMonitorResize)
+    
+    If glMonitorCount > 1 Then
         cmbMultiMonitorResize.Visible = True
         lblWindowLevel(10).Visible = True
         lblWindowLevel(11).Visible = True
@@ -4429,7 +4371,7 @@ End Sub
 
 Private Sub populatePrefsComboBoxes()
 
-    Dim I As Integer: I = 0
+    'Dim I As Integer: I = 0
     
     On Error GoTo populatePrefsComboBoxes_Error
     
@@ -4509,43 +4451,43 @@ populatePrefsComboBoxes_Error:
                 
 End Sub
 
-    
-'---------------------------------------------------------------------------------------
-' Procedure : readFileWriteComboBox
-' Author    : beededea
-' Date      : 28/07/2023
-' Purpose   : Open and load the Array with the timezones text File
-'---------------------------------------------------------------------------------------
 '
-Private Sub readFileWriteComboBox(ByRef thisComboBox As Control, ByVal thisFileName As String)
-    Dim strArr() As String
-    Dim lngCount As Long: lngCount = 0
-    Dim lngIdx As Long: lngIdx = 0
-        
-    On Error GoTo readFileWriteComboBox_Error
+''---------------------------------------------------------------------------------------
+'' Procedure : readFileWriteComboBox
+'' Author    : beededea
+'' Date      : 28/07/2023
+'' Purpose   : Open and load the Array with the timezones text File
+''---------------------------------------------------------------------------------------
+''
+'Private Sub readFileWriteComboBox(ByRef thisComboBox As Control, ByVal thisFileName As String)
+'    Dim strArr() As String
+'    Dim lngCount As Long: lngCount = 0
+'    Dim lngIdx As Long: lngIdx = 0
+'
+'    On Error GoTo readFileWriteComboBox_Error
+'
+'    If fFExists(thisFileName) = True Then
+'       ' the files must be DOS CRLF delineated
+'       Open thisFileName For Input As #1
+'           strArr() = Split(Input(LOF(1), 1), vbCrLf)
+'       Close #1
+'
+'       lngCount = UBound(strArr)
+'
+'       thisComboBox.Clear
+'       For lngIdx = 0 To lngCount
+'           thisComboBox.AddItem strArr(lngIdx)
+'       Next lngIdx
+'    End If
+'
+'   On Error GoTo 0
+'   Exit Sub
+'
+'readFileWriteComboBox_Error:
+'
+'    MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure readFileWriteComboBox of Form widgetPrefs"
 
-    If fFExists(thisFileName) = True Then
-       ' the files must be DOS CRLF delineated
-       Open thisFileName For Input As #1
-           strArr() = Split(Input(LOF(1), 1), vbCrLf)
-       Close #1
-    
-       lngCount = UBound(strArr)
-    
-       thisComboBox.Clear
-       For lngIdx = 0 To lngCount
-           thisComboBox.AddItem strArr(lngIdx)
-       Next lngIdx
-    End If
-
-   On Error GoTo 0
-   Exit Sub
-
-readFileWriteComboBox_Error:
-
-    MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure readFileWriteComboBox of Form widgetPrefs"
-
-End Sub
+'End Sub
 
 '
 '---------------------------------------------------------------------------------------
@@ -4608,13 +4550,21 @@ End Sub
 '
 Private Sub Form_Resize()
 
-    pvtPrefsFormResizedByDrag = True
+    On Error GoTo Form_Resize_Error
+
+    pPrefsFormResizedByDrag = True
          
     ' do not call the resizing function when the form is resized by dragging the border
     ' only call this if the resize is done in code
         
-    If InIDE Or gblPrefsFormResizedInCode = True Then
-        Call PrefsForm_Resize_Event
+    If InIDE Or gbPrefsFormResizedInCode = True Then
+        Call PrefsFormResizeEvent
+        If gbPrefsFormResizedInCode = True Then Exit Sub
+    End If
+    
+    ' when resizing the form enable the save button to allow the recently set width/height to be saved.
+    If glMonitorCount > 1 And Val(gsMultiMonitorResize) > 0 And widgetPrefs.IsVisible = True Then
+        btnSave.Enabled = True
     End If
             
     On Error GoTo 0
@@ -4631,7 +4581,7 @@ Form_Resize_Error:
 End Sub
 
 '---------------------------------------------------------------------------------------
-' Procedure : PrefsForm_Resize_Event
+' Procedure : PrefsFormResizeEvent
 ' Author    : beededea
 ' Date      : 10/10/2024
 ' Purpose   : Called mostly by WM_EXITSIZEMOVE, the subclassed (intercepted) message that indicates that the window has just been moved.
@@ -4641,30 +4591,30 @@ End Sub
 '
 '---------------------------------------------------------------------------------------
 '
-Public Sub PrefsForm_Resize_Event()
+Public Sub PrefsFormResizeEvent()
 
     Dim currentFontSize As Long: currentFontSize = 0
     
-    On Error GoTo PrefsForm_Resize_Event_Error
+    On Error GoTo PrefsFormResizeEvent_Error
 
     ' When minimised and a resize is called then simply exit.
     If Me.WindowState = vbMinimized Then Exit Sub
         
-    If pvtPrefsDynamicSizingFlg = True And pvtPrefsFormResizedByDrag = True Then
+    If pPrefsDynamicSizingFlg = True And pPrefsFormResizedByDrag = True Then
     
-        widgetPrefs.Width = widgetPrefs.Height / gblConstraintRatio ' maintain the aspect ratio, note: this change calls this routine again...
+        widgetPrefs.Width = widgetPrefs.Height / gsConstraintRatio ' maintain the aspect ratio, note: this change calls this routine again...
         
-        If gblDpiAwareness = "1" Then
-            currentFontSize = gblPrefsFontSizeHighDPI
+        If gsDpiAwareness = "1" Then
+            currentFontSize = gsPrefsFontSizeHighDPI
         Else
-            currentFontSize = gblPrefsFontSizeLowDPI
+            currentFontSize = gsPrefsFontSizeLowDPI
         End If
 
         'make tab frames invisible so that the control resizing is not apparent to the user
         Call makeFramesInvisible
-        Call resizeControls(Me, prefsControlPositions(), gblPrefsStartWidth, gblPrefsStartHeight, currentFontSize)
+        Call resizeControls(widgetPrefs, gcPrefsControlPositions(), gdPrefsStartWidth, gdPrefsStartHeight, currentFontSize)
 
-        Call tweakPrefsControlPositions(Me, gblPrefsStartWidth, gblPrefsStartHeight)
+        Call tweakgcPrefsControlPositions(Me, gdPrefsStartWidth, gdPrefsStartHeight)
         'Call loadHigherResPrefsImages ' if you want higher res icons then load them here, current max. is 1010 twips or 67 pixels
         Call makeFramesVisible
         
@@ -4672,22 +4622,22 @@ Public Sub PrefsForm_Resize_Event()
         If Me.WindowState = 0 Then ' normal
             If widgetPrefs.Width > 9090 Then widgetPrefs.Width = 9090
             If widgetPrefs.Width < 9085 Then widgetPrefs.Width = 9090
-            If pvtLastFormHeight <> 0 Then
-               gblPrefsFormResizedInCode = True
-               widgetPrefs.Height = pvtLastFormHeight
+            If pLastFormHeight <> 0 Then
+               gbPrefsFormResizedInCode = True
+               widgetPrefs.Height = pLastFormHeight
             End If
         End If
     End If
     
-    gblPrefsFormResizedInCode = False
-    pvtPrefsFormResizedByDrag = False
+    gbPrefsFormResizedInCode = False
+    pPrefsFormResizedByDrag = False
 
    On Error GoTo 0
    Exit Sub
 
-PrefsForm_Resize_Event_Error:
+PrefsFormResizeEvent_Error:
 
-    MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure PrefsForm_Resize_Event of Form widgetPrefs"
+    MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure PrefsFormResizeEvent of Form widgetPrefs"
 
 End Sub
 
@@ -4702,43 +4652,45 @@ Private Sub makeFramesInvisible()
     
    On Error GoTo makeFramesInvisible_Error
 
-        If gblLastSelectedTab = "general" Then
+        If gsLastSelectedTab = "general" Then
             fraGeneral.Visible = False
             fraGeneralButton.Visible = False
         End If
-        If gblLastSelectedTab = "config" Then
+        If gsLastSelectedTab = "config" Then
             fraConfig.Visible = False
             fraConfigButton.Visible = False
         End If
-        If gblLastSelectedTab = "position" Then
+        If gsLastSelectedTab = "position" Then
             fraPosition.Visible = False
             fraPositionButton.Visible = False
         End If
             
-        If gblLastSelectedTab = "development" Then
+        If gsLastSelectedTab = "development" Then
             fraDevelopment.Visible = False
             fraDevelopmentButton.Visible = False
         End If
 
-        If gblLastSelectedTab = "fonts" Then
+        If gsLastSelectedTab = "fonts" Then
             fraFonts.Visible = False
             fraFontsButton.Visible = False
         End If
 
-        If gblLastSelectedTab = "sounds" Then
+        If gsLastSelectedTab = "sounds" Then
             fraSounds.Visible = False
             fraSoundsButton.Visible = False
         End If
 
-        If gblLastSelectedTab = "window" Then
+        If gsLastSelectedTab = "window" Then
             fraWindow.Visible = False
             fraWindowButton.Visible = False
         End If
 
-        If gblLastSelectedTab = "about" Then
+        If gsLastSelectedTab = "about" Then
             fraAbout.Visible = False
             fraAboutButton.Visible = False
-            End If
+        End If
+        
+        fraIconGroup.Visible = False
 
    On Error GoTo 0
    Exit Sub
@@ -4759,43 +4711,45 @@ Private Sub makeFramesVisible()
     
    On Error GoTo makeFramesVisible_Error
 
-    If gblLastSelectedTab = "general" Then
+    If gsLastSelectedTab = "general" Then
         fraGeneral.Visible = True
         fraGeneralButton.Visible = True
     End If
-    If gblLastSelectedTab = "config" Then
+    If gsLastSelectedTab = "config" Then
         fraConfig.Visible = True
         fraConfigButton.Visible = True
     End If
-    If gblLastSelectedTab = "position" Then
+    If gsLastSelectedTab = "position" Then
         fraPosition.Visible = True
         fraPositionButton.Visible = True
     End If
         
-    If gblLastSelectedTab = "development" Then
+    If gsLastSelectedTab = "development" Then
         fraDevelopment.Visible = True
         fraDevelopmentButton.Visible = True
     End If
 
-    If gblLastSelectedTab = "fonts" Then
+    If gsLastSelectedTab = "fonts" Then
         fraFonts.Visible = True
         fraFontsButton.Visible = True
     End If
 
-    If gblLastSelectedTab = "sounds" Then
+    If gsLastSelectedTab = "sounds" Then
         fraSounds.Visible = True
         fraSoundsButton.Visible = True
     End If
 
-    If gblLastSelectedTab = "window" Then
+    If gsLastSelectedTab = "window" Then
         fraWindow.Visible = True
         fraWindowButton.Visible = True
     End If
 
-    If gblLastSelectedTab = "about" Then
+    If gsLastSelectedTab = "about" Then
         fraAbout.Visible = True
         fraAboutButton.Visible = True
     End If
+    
+    fraIconGroup.Visible = True
 
    On Error GoTo 0
    Exit Sub
@@ -4805,63 +4759,70 @@ makeFramesVisible_Error:
     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure makeFramesVisible of Form widgetPrefs"
 End Sub
 '---------------------------------------------------------------------------------------
-' Procedure : Form_Moved
+' Procedure : FormResizedOrMoved
 ' Author    : beededea
 ' Date      : 16/07/2024
 ' Purpose   : Non VB6-standard event caught by subclassing and intercepting the WM_EXITSIZEMOVE (WM_MOVED) event
+'             If the user drags the corner then this routine is called
+'             If the user drags the corner then this routine is called
 '---------------------------------------------------------------------------------------
 '
-Public Sub Form_Moved(sForm As String)
+Public Sub FormResizedOrMoved(sForm As String)
 
-    On Error GoTo Form_Moved_Error
+    On Error GoTo FormResizedOrMoved_Error
         
     'passing a form name as it allows us to potentially subclass another form's movement
     Select Case sForm
         Case "widgetPrefs"
             ' call a resize of all controls only when the form resize (by dragging) has completed (mouseUP)
-            If pvtPrefsFormResizedByDrag = True Then
+            If pPrefsFormResizedByDrag = True Then
             
-                ' test the current form height and width, if the same then it is a form_moved and not a form_resize.
-                If widgetPrefs.Height = widgetPrefsOldHeight And widgetPrefs.Width = widgetPrefsOldWidth Then
+                ' test the current form height and width, if the same then it is a Form Moved on the same monitor and not a form_resize.
+                If widgetPrefs.Height = glWidgetPrefsOldHeightTwips And widgetPrefs.Width = glWidgetPrefsOldWidthTwips Then
                     Exit Sub
                 Else
-                    widgetPrefsOldHeight = widgetPrefs.Height
-                    widgetPrefsOldWidth = widgetPrefs.Width
+                
+                    glWidgetPrefsOldHeightTwips = widgetPrefs.Height
+                    glWidgetPrefsOldWidthTwips = widgetPrefs.Width
                     
-                    Call PrefsForm_Resize_Event
-                    pvtPrefsFormResizedByDrag = False
+                    Call PrefsFormResizeEvent
+                    pPrefsFormResizedByDrag = False
                     
                 End If
+            Else
+                ' call the procedure to resize the form automatically if it now resides on a different sized monitor
+                Call positionPrefsByMonitorSize
+                widgetPrefs.btnSave.Enabled = False
             End If
             
-            ' call the procedure to resize the form automatically if it now resides on a different sized monitor
-            Call positionPrefsByMonitorSize
-           
+        Case "frmMessage"
+            MsgBox " FORM RESIZED"
         Case Else
+        
     End Select
     
    On Error GoTo 0
    Exit Sub
 
-Form_Moved_Error:
+FormResizedOrMoved_Error:
 
-    MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure Form_Moved of Form widgetPrefs"
+    MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure FormResizedOrMoved of Form widgetPrefs"
 End Sub
 
 '---------------------------------------------------------------------------------------
-' Procedure : tweakPrefsControlPositions
+' Procedure : tweakgcPrefsControlPositions
 ' Author    : beededea
 ' Date      : 22/09/2023
 ' Purpose   : final tweak the bottom frame top and left positions
 '---------------------------------------------------------------------------------------
 '
-Private Sub tweakPrefsControlPositions(ByVal thisForm As Form, ByVal m_FormWid As Single, ByVal m_FormHgt As Single)
+Private Sub tweakgcPrefsControlPositions(ByVal thisForm As Form, ByVal m_FormWid As Single, ByVal m_FormHgt As Single)
 
     ' not sure why but the resizeControls routine can lead to incorrect positioning of frames and buttons
     Dim x_scale As Single: x_scale = 0
     Dim y_scale As Single: y_scale = 0
     
-    On Error GoTo tweakPrefsControlPositions_Error
+    On Error GoTo tweakgcPrefsControlPositions_Error
 
     ' Get the form's current scale factors.
     x_scale = thisForm.ScaleWidth / m_FormWid
@@ -4902,9 +4863,9 @@ Private Sub tweakPrefsControlPositions(ByVal thisForm As Form, ByVal m_FormWid A
    On Error GoTo 0
    Exit Sub
 
-tweakPrefsControlPositions_Error:
+tweakgcPrefsControlPositions_Error:
 
-    MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure tweakPrefsControlPositions of Form widgetPrefs"
+    MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure tweakgcPrefsControlPositions of Form widgetPrefs"
 
 End Sub
 
@@ -4955,7 +4916,7 @@ Private Sub optWidgetTooltips_MouseMove(Index As Integer, Button As Integer, Shi
     Dim thisToolTip As String: thisToolTip = vbNullString
     On Error GoTo optWidgetTooltips_MouseMove_Error
 
-    If gblPrefsTooltips = "0" Then
+    If gsPrefsTooltips = "0" Then
         If Index = 0 Then
             thisToolTip = "This setting enables the balloon tooltips for elements within the Steampunk GUI. These tooltips are multi-line and in general more attractive than standard windows style tooltips, note that their font size will match the Windows system font size."
             CreateToolTip optWidgetTooltips(Index).hWnd, thisToolTip, _
@@ -4990,7 +4951,7 @@ End Sub
 Private Sub btnResetMessages_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
     On Error GoTo btnResetMessages_MouseMove_Error
 
-    If gblPrefsTooltips = "0" Then CreateToolTip btnResetMessages.hWnd, "The various pop-up messages that this program generates can be manually hidden. This button restores them to their original visible state.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip btnResetMessages.hWnd, "The various pop-up messages that this program generates can be manually hidden. This button restores them to their original visible state.", _
                   TTIconInfo, "Help on the message reset button", , , , True
 
     On Error GoTo 0
@@ -5006,7 +4967,7 @@ Private Sub Form_MouseMove(Button As Integer, Shift As Integer, x As Single, y A
 End Sub
 
 Private Sub chkEnableResizing_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip chkEnableResizing.hWnd, "This allows you to resize the whole prefs window by dragging the bottom right corner of the window. It provides an alternative method of supporting high DPI screens.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip chkEnableResizing.hWnd, "This allows you to resize the whole prefs window by dragging the bottom right corner of the window. It provides an alternative method of supporting high DPI screens.", _
                   TTIconInfo, "Help on Resizing", , , , True
 End Sub
 
@@ -5014,29 +4975,107 @@ End Sub
 
 
 
+''---------------------------------------------------------------------------------------
+'' Procedure : sliSkewDegrees_Change
+'' Author    : beededea
+'' Date      : 06/09/2025
+'' Purpose   :
+''---------------------------------------------------------------------------------------
+''
+'Private Sub sliSkewDegrees_Change()
+'
+'    On Error GoTo sliSkewDegrees_Change_Error
+'
+'    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
+'
+'    ' pAllowSkewChangeFlg prevents the slider altering the skew on the tenshillings widget unless the slider is the active user control.
+'    ' It does this in order to avoid reciprocal back and forth between the main widget form and the prefs form,
+'
+'    ' ie. the slider slides but does not itself change the widget rotation, that is happening elsewhere
+'    ' the widget rotation is modified in W_MouseWheel in cwTenShillings
+'
+'    ' the pAllowSkewChangeFlg is only set when this control receives focus and the flag is unset when the user selects any another control.
+'
+'    If pAllowSkewChangeFlg = True Then
+'        TenShillingsWidget.SkewDegrees = sliSkewDegrees.Value
+'    End If
+'
+'    Call saveMainRCFormSize
+'
+'    On Error GoTo 0
+'    Exit Sub
+'
+'sliSkewDegrees_Change_Error:
+'
+'     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure sliSkewDegrees_Change of Form widgetPrefs"
+'End Sub
+
+
+Private Sub sliSkewDegrees_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+    If gsPrefsTooltips = "0" Then CreateToolTip sliSkewDegrees.hWnd, "Adjust to rotate the whole widget. Any adjustment in skew made here takes place instantly (you can also use the Mousewheel when hovering over the widget itself).", _
+                  TTIconInfo, "Help on the Size Rotate Slider", , , , True
+End Sub
+
+
+
+
+
 '---------------------------------------------------------------------------------------
-' Procedure : sliSkewDegrees_Change
+' Procedure : sliSkewDegrees_Scroll
 ' Author    : beededea
-' Date      : 06/09/2025
+' Date      : 10/10/2025
 ' Purpose   :
 '---------------------------------------------------------------------------------------
 '
-Private Sub sliSkewDegrees_Change()
+Private Sub sliSkewDegrees_Scroll()
+    On Error GoTo sliSkewDegrees_Scroll_Error
 
-    On Error GoTo sliSkewDegrees_Change_Error
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
 
-    btnSave.Enabled = True ' enable the save button
-    
-    ' pvtAllowSkewChangeFlg prevents the slider altering the skew on the tenshillings widget unless the slider is the active user control.
+    ' pAllowSkewChangeFlg prevents the slider altering the skew on the tenshillings widget unless the slider is the active user control.
     ' It does this in order to avoid reciprocal back and forth between the main widget form and the prefs form,
-    
+
     ' ie. the slider slides but does not itself change the widget rotation, that is happening elsewhere
     ' the widget rotation is modified in W_MouseWheel in cwTenShillings
-    
-    ' the pvtAllowSkewChangeFlg is only set when this control receives focus and the flag is unset when the user selects any another control.
-       
-    If pvtAllowSkewChangeFlg = True Then
+
+    ' the pAllowSkewChangeFlg is only set when this control receives focus and the flag is unset when the user selects any another control.
+
+    If pAllowSkewChangeFlg = True Then
         TenShillingsWidget.SkewDegrees = sliSkewDegrees.Value
+    End If
+
+    Call saveMainRCFormSize
+
+    On Error GoTo 0
+    Exit Sub
+
+sliSkewDegrees_Scroll_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure sliSkewDegrees_Scroll of Form widgetPrefs"
+
+End Sub
+
+'---------------------------------------------------------------------------------------
+' Procedure : sliWidgetSize_Scroll
+' Author    : beededea
+' Date      : 10/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Private Sub sliWidgetSize_Scroll()
+    On Error GoTo sliWidgetSize_Scroll_Error
+
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
+    
+    ' pAllowSizeChangeFlg prevents the slider altering the skew on the tenshillings widget unless the slider is the active user control.
+    ' It does this in order to avoid reciprocal back and forth between the main widget form and the prefs form
+    
+    ' ie. the slider slides but does not itself change the widget size, that is happening elsewhere
+    ' the widget size is modified in W_MouseWheel in cwTenShillings
+    
+    ' the pAllowSizeChangeFlg is only set when this control receives focus and the flag is unset when the user selects any another control.
+    If pAllowSizeChangeFlg = True Then
+        Me.WidgetSize = sliWidgetSize.Value / 100
     End If
     
     Call saveMainRCFormSize
@@ -5044,28 +5083,23 @@ Private Sub sliSkewDegrees_Change()
     On Error GoTo 0
     Exit Sub
 
-sliSkewDegrees_Change_Error:
+sliWidgetSize_Scroll_Error:
 
-     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure sliSkewDegrees_Change of Form widgetPrefs"
-End Sub
-
-Private Sub sliSkewDegrees_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip sliSkewDegrees.hWnd, "Adjust to rotate the whole widget. Any adjustment in skew made here takes place instantly (you can also use the Mousewheel when hovering over the widget itself).", _
-                  TTIconInfo, "Help on the Size Rotate Slider", , , , True
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure sliWidgetSize_Scroll of Form widgetPrefs"
 End Sub
 
 Private Sub txtPrefsFont_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip txtPrefsFont.hWnd, "This is a read-only text box. It displays the current font as set when you click the font selector button. This is in operation for informational purposes only. When resizing the form (drag bottom right) the font size will change in relation to form height. The base font determines the initial size, the resulting resized font will dynamically change.  My preferred font for this utility is Centurion Light SF at 8pt size.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip txtPrefsFont.hWnd, "This is a read-only text box. It displays the current font as set when you click the font selector button. This is in operation for informational purposes only. When resizing the form (drag bottom right) the font size will change in relation to form height. The base font determines the initial size, the resulting resized font will dynamically change.  My preferred font for this utility is Centurion Light SF at 8pt size.", _
                   TTIconInfo, "Help on the Currently Selected Font", , , , True
 End Sub
 
 Private Sub txtPrefsFontCurrentSize_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip txtPrefsFontCurrentSize.hWnd, "This is a read-only text box. It displays the current font size as set when dynamic form resizing is enabled. Drag the right hand corner of the window downward and the form will auto-resize. This text box will display the resized font currently in operation for informational purposes only.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip txtPrefsFontCurrentSize.hWnd, "This is a read-only text box. It displays the current font size as set when dynamic form resizing is enabled. Drag the right hand corner of the window downward and the form will auto-resize. This text box will display the resized font currently in operation for informational purposes only.", _
                   TTIconInfo, "Help on Setting the Font size Dynamically", , , , True
 End Sub
 
 Private Sub txtPrefsFontSize_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip txtPrefsFontSize.hWnd, "This is a read-only text box. It displays the current base font size as set when dynamic form resizing is enabled. The adjacent text box will display the automatically resized font currently in operation, for informational purposes only.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip txtPrefsFontSize.hWnd, "This is a read-only text box. It displays the current base font size as set when dynamic form resizing is enabled. The adjacent text box will display the automatically resized font currently in operation, for informational purposes only.", _
                   TTIconInfo, "Help on the Base Font Size", , , , True
 End Sub
 
@@ -5094,96 +5128,103 @@ End Sub
 
 
 Private Sub btnAboutDebugInfo_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip btnAboutDebugInfo.hWnd, "Here you can switch on Debug mode, not yet functional for this widget.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip btnAboutDebugInfo.hWnd, "Here you can switch on Debug mode, not yet functional for this widget.", _
                   TTIconInfo, "Help on the Debug Info. Buttton", , , , True
 End Sub
 
 
 
 Private Sub btnClose_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip btnClose.hWnd, "Close the Preference Utility", _
+    If gsPrefsTooltips = "0" Then CreateToolTip btnClose.hWnd, "Close the Preference Utility", _
                   TTIconInfo, "Help on the Close Buttton", , , , True
 End Sub
 
-Private Sub btnDefaultVB6Editor_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip btnDefaultEditor.hWnd, "Clicking on this button will cause a file explorer window to appear allowing you to select a Visual Basic Project (VBP) file for opening via the right click menu edit option. Once selected the adjacent text field will be automatically filled with the chosen path and file.", _
-                  TTIconInfo, "Help on the VBP File Explorer Button", , , , True
-End Sub
+'Private Sub btnDefaultVB6Editor_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+'    If gsPrefsTooltips = "0" Then CreateToolTip btnDefaultEditor.hWnd, "Clicking on this button will cause a file explorer window to appear allowing you to select a Visual Basic Project (VBP) file for opening via the right click menu edit option. Once selected the adjacent text field will be automatically filled with the chosen path and file.", _
+'                  TTIconInfo, "Help on the VBP File Explorer Button", , , , True
+'End Sub
 
 Private Sub btnDisplayScreenFont_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip btnDisplayScreenFont.hWnd, "This is the font selector button, if you click it the font selection window will pop up for you to select your chosen font. When resizing the main widget the display screen font size will change in relation to widget size. The base font determines the initial size, the resulting resized font will dynamically change. ", _
+    If gsPrefsTooltips = "0" Then CreateToolTip btnDisplayScreenFont.hWnd, "This is the font selector button, if you click it the font selection window will pop up for you to select your chosen font. When resizing the main widget the display screen font size will change in relation to widget size. The base font determines the initial size, the resulting resized font will dynamically change. ", _
                   TTIconInfo, "Help on the Font Selector Button", , , , True
 End Sub
 
 Private Sub btnDonate_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip btnDonate.hWnd, "Here you can visit my KofI page and donate a Coffee if you like my creations.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip btnDonate.hWnd, "Here you can visit my KofI page and donate a Coffee if you like my creations.", _
                   TTIconInfo, "Help on the Donate Buttton", , , , True
 End Sub
 
 Private Sub btnFacebook_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip btnFacebook.hWnd, "Here you can visit the Facebook page for the steampunk Widget community.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip btnFacebook.hWnd, "Here you can visit the Facebook page for the steampunk Widget community.", _
                   TTIconInfo, "Help on the Update Buttton", , , , True
 End Sub
 
 Private Sub btnGithubHome_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip btnGithubHome.hWnd, "Here you can visit the widget's home page on github, when you click the button it will open a browser window and take you to the github home page.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip btnGithubHome.hWnd, "Here you can visit the widget's home page on github, when you click the button it will open a browser window and take you to the github home page.", _
                   TTIconInfo, "Help on the Update Buttton", , , , True
 End Sub
 
 Private Sub btnHelp_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip btnHelp.hWnd, "Opens the help document, this will open as a compiled HTML file.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip btnHelp.hWnd, "Opens the help document, this will open as a compiled HTML file.", _
                   TTIconInfo, "Help on the Help Buttton", , , , True
 End Sub
 
 
 
 Private Sub btnOpenFile_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip btnOpenFile.hWnd, "Clicking on this button will cause a file explorer window to appear allowing you to select any file you would like to execute on a shift+DBlClick. Once selected the adjacent text field will be automatically filled with the chosen path and file.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip btnOpenFile.hWnd, "Clicking on this button will cause a file explorer window to appear allowing you to select any file you would like to execute on a shift+DBlClick. Once selected the adjacent text field will be automatically filled with the chosen path and file.", _
                   TTIconInfo, "Help on the shift+DBlClick File Explorer Button", , , , True
 End Sub
 
 Private Sub btnPrefsFont_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip btnPrefsFont.hWnd, "This is the font selector button, if you click it the font selection window will pop up for you to select your chosen font. Centurion Light SF is a good one and my personal favourite. When resizing the form (drag bottom right) the font size will change in relation to form height. The base font determines the initial size, the resulting resized font will dynamically change. ", _
+    If gsPrefsTooltips = "0" Then CreateToolTip btnPrefsFont.hWnd, "This is the font selector button, if you click it the font selection window will pop up for you to select your chosen font. Centurion Light SF is a good one and my personal favourite. When resizing the form (drag bottom right) the font size will change in relation to form height. The base font determines the initial size, the resulting resized font will dynamically change. ", _
                   TTIconInfo, "Help on Setting the Font Selector Button", , , , True
 End Sub
 
 Private Sub btnSave_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip btnSave.hWnd, "Save the changes you have made to the preferences", _
+    If gsPrefsTooltips = "0" Then CreateToolTip btnSave.hWnd, "Save the changes you have made to the preferences", _
                   TTIconInfo, "Help on the Save Buttton", , , , True
 End Sub
 
 Private Sub btnUpdate_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip btnUpdate.hWnd, "Here you can able to download a new version of the program from github, when you click the button it will open a browser window and take you to the github page.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip btnUpdate.hWnd, "Here you can able to download a new version of the program from github, when you click the button it will open a browser window and take you to the github page.", _
                   TTIconInfo, "Help on the Update Buttton", , , , True
 End Sub
 
 
 Private Sub chkDpiAwareness_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip chkDpiAwareness.hWnd, "Check here to make the program DPI aware. NOT required on small to medium screens that are less than 1920 bytes wide. Try it and see which suits your system. RESTART required.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip chkDpiAwareness.hWnd, "Check here to make the program DPI aware. NOT required on small to medium screens that are less than 1920 bytes wide. Try it and see which suits your system. RESTART required.", _
                   TTIconInfo, "Help on DPI Awareness Mode", , , , True
 End Sub
 
 
 
 Private Sub chkEnableSounds_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip chkEnableSounds.hWnd, "Check this box to enable or disable all of the sounds used during any animation on the main steampunk GUI, as well as all other chimes, tick sounds &c.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip chkEnableSounds.hWnd, "Check this box to enable or disable all of the sounds used during any animation on the main steampunk GUI, as well as all other chimes, tick sounds &c.", _
                   TTIconInfo, "Help on Enabling/Disabling Sounds", , , , True
 End Sub
 
 
 
 Private Sub chkGenStartup_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip chkGenStartup.hWnd, "Check this box to enable the automatic start of the program when Windows is started.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip chkGenStartup.hWnd, "Check this box to enable the automatic start of the program when Windows is started.", _
                   TTIconInfo, "Help on the Widget Automatic Start Toggle", , , , True
 End Sub
 
 Private Sub chkIgnoreMouse_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip chkIgnoreMouse.hWnd, "Checking this box causes the program to ignore all mouse events. A strange option, a left-over from the Yahoo Widgets days that offered this additional option. Replicated here as a homage to the old widget platform.", _
-                  TTIconInfo, "Help on the Ignore Mouse optWidgetTooltips", , , , True
+    If gsPrefsTooltips = "0" Then CreateToolTip chkIgnoreMouse.hWnd, "Checking this box causes the program to ignore all mouse events. A strange option, a left-over from the Yahoo Widgets days that offered this additional option. Replicated here as a homage to the old widget platform.", _
+                  TTIconInfo, "Help on the Ignore Mouse button", , , , True
 End Sub
 
+
+Private Sub chkFormVisible_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+    If gsPrefsTooltips = "0" Then CreateToolTip chkFormVisible.hWnd, "Checking this box makes the underlying form visible. This only helps when developing/debugging. Requires a restart.", _
+                  TTIconInfo, "Help on the Form Visible button", , , , True
+End Sub
+
+
 Private Sub chkPreventDragging_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip chkPreventDragging.hWnd, "Checking this box causes the program to lock in place and ignore all attempts to move it with the mouse. " & vbCrLf & vbCrLf & _
+    If gsPrefsTooltips = "0" Then CreateToolTip chkPreventDragging.hWnd, "Checking this box causes the program to lock in place and ignore all attempts to move it with the mouse. " & vbCrLf & vbCrLf & _
         "The widget can be locked into a certain position in either landscape/portrait mode, ensuring that the widget always appears exactly where you want it to.  " & vbCrLf & vbCrLf & _
         "Using the fields adjacent, you can assign a default x/y position for both Landscape or Portrait mode.  " & vbCrLf & vbCrLf & _
         "When the widget is locked in place (using the Widget Position Locked option in the Window Tab), this value is set automatically.  " & vbCrLf & vbCrLf & _
@@ -5192,12 +5233,12 @@ Private Sub chkPreventDragging_MouseMove(Button As Integer, Shift As Integer, x 
 End Sub
 
 Private Sub chkShowHelp_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip chkShowHelp.hWnd, "Checking this box causes the rather attractive help canvas to appear every time the widget is started.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip chkShowHelp.hWnd, "Checking this box causes the rather attractive help canvas to appear every time the widget is started.", _
                   TTIconInfo, "Help on the Ignore Mouse option", , , , True
 End Sub
 
 Private Sub chkShowTaskbar_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip chkShowTaskbar.hWnd, "Check the box to show the widget in the Windows taskbar. A typical user may have multiple desktop widgets and it makes no sense to fill the taskbar with taskbar entries, this option allows you to enable a single one or two at your whim.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip chkShowTaskbar.hWnd, "Check the box to show the widget in the Windows taskbar. A typical user may have multiple desktop widgets and it makes no sense to fill the taskbar with taskbar entries, this option allows you to enable a single one or two at your whim.", _
                   TTIconInfo, "Help on the Showing Entries in the Taskbar", , , , True
 End Sub
 
@@ -5205,66 +5246,66 @@ End Sub
 
 
 Private Sub chkWidgetFunctions_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip chkWidgetFunctions.hWnd, "When checked this box enables this widget's functionality. Any adjustment takes place instantly.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip chkWidgetFunctions.hWnd, "When checked this box enables this widget's functionality. Any adjustment takes place instantly.", _
                   TTIconInfo, "Help on the Widget Function Toggle", , , , True
 End Sub
 
 Private Sub chkWidgetHidden_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip chkWidgetHidden.hWnd, "Checking this box causes the program to hide for a certain number of minutes. More useful from the widget's right click menu where you can hide the widget at will. Seemingly, a strange option, a left-over from the Yahoo Widgets days that offered this additional option. Replicated here as a homage to the old widget platform.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip chkWidgetHidden.hWnd, "Checking this box causes the program to hide for a certain number of minutes. More useful from the widget's right click menu where you can hide the widget at will. Seemingly, a strange option, a left-over from the Yahoo Widgets days that offered this additional option. Replicated here as a homage to the old widget platform.", _
                   TTIconInfo, "Help on the Hidden option", , , , True
 End Sub
 Private Sub fraAbout_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
     fraScrollbarCover.Visible = True
-    If gblPrefsTooltips = "0" Then CreateToolTip fraAbout.hWnd, "The About tab tells you all about this program and its creation using " & gblCodingEnvironment & ".", _
+    If gsPrefsTooltips = "0" Then CreateToolTip fraAbout.hWnd, "The About tab tells you all about this program and its creation using " & gsCodingEnvironment & ".", _
                   TTIconInfo, "Help on the About Tab", , , , True
 End Sub
 Private Sub fraConfigInner_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip fraConfigInner.hWnd, "The configuration panel is the location for optional configuration items. These items change how the widget operates, configure them to suit your needs and your mode of operation.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip fraConfigInner.hWnd, "The configuration panel is the location for optional configuration items. These items change how the widget operates, configure them to suit your needs and your mode of operation.", _
                   TTIconInfo, "Help on Configuration", , , , True
 End Sub
 Private Sub fraConfig_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip fraConfig.hWnd, "The configuration panel is the location for important configuration items. These items change how the widget operates, configure them to suit your needs and your mode of operation.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip fraConfig.hWnd, "The configuration panel is the location for important configuration items. These items change how the widget operates, configure them to suit your needs and your mode of operation.", _
                   TTIconInfo, "Help on Configuration", , , , True
 End Sub
 Private Sub fraDevelopment_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip fraDevelopment.hWnd, "This tab contains elements that will assist in debugging and developing this program further. ", _
+    If gsPrefsTooltips = "0" Then CreateToolTip fraDevelopment.hWnd, "This tab contains elements that will assist in debugging and developing this program further. ", _
                   TTIconInfo, "Help on the Development Tab", , , , True
 End Sub
-Private Sub fraDefaultVB6Editor_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    lblGitHub.ForeColor = &H80000012
-End Sub
+'Private Sub fraDefaultVB6Editor_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
+'    lblGitHub.ForeColor = &H80000012
+'End Sub
 Private Sub fraDevelopmentInner_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip fraDevelopmentInner.hWnd, "This tab contains elements that will assist in debugging and developing this program further. ", _
+    If gsPrefsTooltips = "0" Then CreateToolTip fraDevelopmentInner.hWnd, "This tab contains elements that will assist in debugging and developing this program further. ", _
                   TTIconInfo, "Help on the Development Tab", , , , True
 
 End Sub
 Private Sub fraFonts_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip fraFonts.hWnd, "This tab allows you to set a specific font for the preferences only as there are no textual elements in the main program. We suggest Centurion Light SF at 8pt, which you will find bundled in the gbl program folder. Choose a small 8pt font for each.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip fraFonts.hWnd, "This tab allows you to set a specific font for the preferences only as there are no textual elements in the main program. We suggest Centurion Light SF at 8pt, which you will find bundled in the gs program folder. Choose a small 8pt font for each.", _
                   TTIconInfo, "Help on Setting the Fonts", , , , True
 End Sub
 
 Private Sub fraFontsInner_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip fraFontsInner.hWnd, "This tab allows you to set a specific font for the preferences only as there are no textual elements in the main program. We suggest Centurion Light SF at 8pt, which you will find bundled in the gbl program folder. Choose a small 8pt font for each.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip fraFontsInner.hWnd, "This tab allows you to set a specific font for the preferences only as there are no textual elements in the main program. We suggest Centurion Light SF at 8pt, which you will find bundled in the gs program folder. Choose a small 8pt font for each.", _
                   TTIconInfo, "Help on Setting the Fonts", , , , True
 End Sub
 
 
 Private Sub fraGeneral_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip fraGeneral.hWnd, "The General Panel contains the most important user-configurable items required for the program to operate correctly.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip fraGeneral.hWnd, "The General Panel contains the most important user-configurable items required for the program to operate correctly.", _
                   TTIconInfo, "Help on Essential Configuration", , , , True
 End Sub
 
 Private Sub fraGeneralInner_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip fraGeneralInner.hWnd, "The General Panel contains the most important user-configurable items required for the program to operate correctly.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip fraGeneralInner.hWnd, "The General Panel contains the most important user-configurable items required for the program to operate correctly.", _
                   TTIconInfo, "Help on Essential Configuration", , , , True
 End Sub
 
 Private Sub fraPosition_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-     If gblPrefsTooltips = "0" Then CreateToolTip fraPosition.hWnd, "This tab allows you to determine the X and Y positioning of your widget in landscape and portrait screen modes. Best left well alone unless you use Windows on a tablet.", _
+     If gsPrefsTooltips = "0" Then CreateToolTip fraPosition.hWnd, "This tab allows you to determine the X and Y positioning of your widget in landscape and portrait screen modes. Best left well alone unless you use Windows on a tablet.", _
                   TTIconInfo, "Help on Tablet Positioning", , , , True
 End Sub
 Private Sub fraPositionInner_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip fraPositionInner.hWnd, "This tab allows you to determine the X and Y positioning of your widget in landscape and portrait screen modes. Best left well alone unless you use Windows on a tablet.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip fraPositionInner.hWnd, "This tab allows you to determine the X and Y positioning of your widget in landscape and portrait screen modes. Best left well alone unless you use Windows on a tablet.", _
                   TTIconInfo, "Help on Tablet Positioning", , , , True
 End Sub
 
@@ -5273,55 +5314,55 @@ Private Sub fraScrollbarCover_MouseMove(Button As Integer, Shift As Integer, x A
 
 End Sub
 Private Sub fraSounds_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
- If gblPrefsTooltips = "0" Then CreateToolTip fraSounds.hWnd, "The sound panel allows you to configure the sounds that occur within gbl. Some of the animations have associated sounds, you can control these here..", _
+ If gsPrefsTooltips = "0" Then CreateToolTip fraSounds.hWnd, "The sound panel allows you to configure the sounds that occur within gs. Some of the animations have associated sounds, you can control these here..", _
                   TTIconInfo, "Help on Configuring Sounds", , , , True
 End Sub
 Private Sub fraSoundsInner_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-     If gblPrefsTooltips = "0" Then CreateToolTip fraSoundsInner.hWnd, "The sound panel allows you to configure the sounds that occur within gbl. Some of the animations have associated sounds, you can control these here..", _
+     If gsPrefsTooltips = "0" Then CreateToolTip fraSoundsInner.hWnd, "The sound panel allows you to configure the sounds that occur within gs. Some of the animations have associated sounds, you can control these here..", _
                   TTIconInfo, "Help on Configuring Sounds", , , , True
 End Sub
 Private Sub fraWindow_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-     If gblPrefsTooltips = "0" Then CreateToolTip fraWindow.hWnd, "The Opacity and Window Level of the program are rather strange characteristics to change in a Windows program, however this widget is a copy of a Yahoo Widget of the same name. All widgets have similar window tab options including the capability to change the opacity and window level. Whether these options are useful to you or anyone is a moot point but as this tool aims to replicate the YWE version functionality it has been reproduced here. It is here as more of an experiment as to how to implement a feature, one carried over from the Yahoo Widget (javascript) version of this program.", _
+     If gsPrefsTooltips = "0" Then CreateToolTip fraWindow.hWnd, "The Opacity and Window Level of the program are rather strange characteristics to change in a Windows program, however this widget is a copy of a Yahoo Widget of the same name. All widgets have similar window tab options including the capability to change the opacity and window level. Whether these options are useful to you or anyone is a moot point but as this tool aims to replicate the YWE version functionality it has been reproduced here. It is here as more of an experiment as to how to implement a feature, one carried over from the Yahoo Widget (javascript) version of this program.", _
                   TTIconInfo, "Help on YWE Quirk Mode Options", , , , True
 End Sub
 Private Sub fraWindowInner_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-     If gblPrefsTooltips = "0" Then CreateToolTip fraWindowInner.hWnd, "The Opacity and Window Level of the program are rather strange characteristics to change in a Windows program, however this widget is a copy of a Yahoo Widget of the same name. All widgets have similar window tab options including the capability to change the opacity and window level. Whether these options are useful to you or anyone is a moot point but as this tool aims to replicate the YWE version functionality it has been reproduced here. It is here as more of an experiment as to how to implement a feature, one carried over from the Yahoo Widget (javascript) version of this program.", _
+     If gsPrefsTooltips = "0" Then CreateToolTip fraWindowInner.hWnd, "The Opacity and Window Level of the program are rather strange characteristics to change in a Windows program, however this widget is a copy of a Yahoo Widget of the same name. All widgets have similar window tab options including the capability to change the opacity and window level. Whether these options are useful to you or anyone is a moot point but as this tool aims to replicate the YWE version functionality it has been reproduced here. It is here as more of an experiment as to how to implement a feature, one carried over from the Yahoo Widget (javascript) version of this program.", _
                   TTIconInfo, "Help on YWE Quirk Mode Options", , , , True
 End Sub
 
 
 Private Sub fraGeneralButton_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip fraGeneralButton.hWnd, "Clicking on the General icon reveals the General Tab where the essential items can be configured, alarms, startup &c.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip fraGeneralButton.hWnd, "Clicking on the General icon reveals the General Tab where the essential items can be configured, alarms, startup &c.", _
                   TTIconInfo, "Help on the General Tab Icon", , , , True
 End Sub
 
 Private Sub fraConfigButton_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip fraConfigButton.hWnd, "Clicking on the Config icon reveals the Configuration Tab where the optional items can be configured, DPI, tooltips &c.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip fraConfigButton.hWnd, "Clicking on the Config icon reveals the Configuration Tab where the optional items can be configured, DPI, tooltips &c.", _
                   TTIconInfo, "Help on the Configuration Tab Icon", , , , True
 End Sub
 
 Private Sub fraFontsButton_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip fraFontsButton.hWnd, "Clicking on the Fonts icon reveals the Fonts Tab where the font related items can be configured, size, type, popups &c.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip fraFontsButton.hWnd, "Clicking on the Fonts icon reveals the Fonts Tab where the font related items can be configured, size, type, popups &c.", _
                   TTIconInfo, "Help on the Font Tab Icon", , , , True
 End Sub
 Private Sub fraSoundsButton_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip fraSoundsButton.hWnd, "Clicking on the Sounds icon reveals the Sounds Tab where sound related items can be configured, volume, type &c.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip fraSoundsButton.hWnd, "Clicking on the Sounds icon reveals the Sounds Tab where sound related items can be configured, volume, type &c.", _
                   TTIconInfo, "Help on the Sounds Tab Icon", , , , True
 End Sub
 Private Sub fraPositionButton_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip fraPositionButton.hWnd, "Clicking on the Position icon reveals the Position Tab where items related to Positioning can be configured, aspect ratios, landscape, &c.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip fraPositionButton.hWnd, "Clicking on the Position icon reveals the Position Tab where items related to Positioning can be configured, aspect ratios, landscape, &c.", _
                   TTIconInfo, "Help on the Position Tab Icon", , , , True
 End Sub
 Private Sub fraDevelopmentButton_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip fraDevelopmentButton.hWnd, "Clicking on the Development icon reveals the Development Tab where items relating to Development can be configured, debug, VBP location, &c.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip fraDevelopmentButton.hWnd, "Clicking on the Development icon reveals the Development Tab where items relating to Development can be configured, debug, VBP location, &c.", _
                   TTIconInfo, "Help on the Development Tab Icon", , , , True
 End Sub
 Private Sub fraWindowButton_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip fraWindowButton.hWnd, "Clicking on the Window icon reveals the Window Tab where items relating to window sizing and layering can be configured &c.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip fraWindowButton.hWnd, "Clicking on the Window icon reveals the Window Tab where items relating to window sizing and layering can be configured &c.", _
                   TTIconInfo, "Help on the Window Tab Icon", , , , True
 End Sub
 Private Sub fraAboutButton_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip fraAboutButton.hWnd, "Clicking on the About icon reveals the About Tab where information about this desktop widget can be revealed.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip fraAboutButton.hWnd, "Clicking on the About icon reveals the About Tab where information about this desktop widget can be revealed.", _
                   TTIconInfo, "Help on the About Tab Icon", , , , True
 End Sub
 Private Sub lblGitHub_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
@@ -5340,7 +5381,7 @@ Private Sub optPrefsTooltips_MouseMove(Index As Integer, Button As Integer, Shif
 
     On Error GoTo optPrefsTooltips_MouseMove_Error
 
-    If gblPrefsTooltips = "0" Then
+    If gsPrefsTooltips = "0" Then
         If Index = 0 Then
             thisToolTip = "This setting enables the balloon tooltips for elements within the Steampunk GUI. These tooltips are multi-line and in general more attractive than standard windows style tooltips, note that their font size will match the Windows system font size."
             CreateToolTip optPrefsTooltips(Index).hWnd, thisToolTip, _
@@ -5348,7 +5389,7 @@ Private Sub optPrefsTooltips_MouseMove(Index As Integer, Button As Integer, Shif
         ElseIf Index = 1 Then
             thisToolTip = "This setting enables the standard Windows-style square tooltips for elements within the Steampunk GUI. These tooltips are single-line and the font size is limited to the Windows font size."
             CreateToolTip optPrefsTooltips(Index).hWnd, thisToolTip, _
-                  TTIconInfo, "Help on " & gblCodingEnvironment & " Native Tooltips on the Preference Utility", , , , True
+                  TTIconInfo, "Help on " & gsCodingEnvironment & " Native Tooltips on the Preference Utility", , , , True
         ElseIf Index = 2 Then
             thisToolTip = "This setting disables the balloon tooltips for elements within the Steampunk GUI."
             CreateToolTip optPrefsTooltips(Index).hWnd, thisToolTip, _
@@ -5365,12 +5406,12 @@ optPrefsTooltips_MouseMove_Error:
 End Sub
 
 Private Sub sliWidgetSize_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip sliWidgetSize.hWnd, "Adjust to a percentage of the original size. Any adjustment in size made here takes place instantly (you can also use Ctrl+Mousewheel when hovering over the widget itself).", _
+    If gsPrefsTooltips = "0" Then CreateToolTip sliWidgetSize.hWnd, "Adjust to a percentage of the original size. Any adjustment in size made here takes place instantly (you can also use Ctrl+Mousewheel when hovering over the widget itself).", _
                   TTIconInfo, "Help on the Size sliSkewDegrees", , , , True
 End Sub
 
 Private Sub sliOpacity_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip sliOpacity.hWnd, "Sliding this causes the program's opacity to change from solidly opaque to fully transparent or some way in-between. Seemingly, a strange option for a windows program, a useful left-over from the Yahoo Widgets days that offered this additional option. Replicated here as a homage to the old widget platform.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip sliOpacity.hWnd, "Sliding this causes the program's opacity to change from solidly opaque to fully transparent or some way in-between. Seemingly, a strange option for a windows program, a useful left-over from the Yahoo Widgets days that offered this additional option. Replicated here as a homage to the old widget platform.", _
                   TTIconInfo, "Help on the Opacity sliSkewDegrees", , , , True
 
 End Sub
@@ -5381,47 +5422,47 @@ End Sub
 
 
 Private Sub txtDblClickCommand_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip txtDblClickCommand.hWnd, "Field to hold the any double click command that you have assigned to this widget. For example: taskmgr or %systemroot%\syswow64\ncpa.cpl", _
+    If gsPrefsTooltips = "0" Then CreateToolTip txtDblClickCommand.hWnd, "Field to hold the any double click command that you have assigned to this widget. For example: taskmgr or %systemroot%\syswow64\ncpa.cpl", _
                   TTIconInfo, "Help on the Double Click Command", , , , True
 End Sub
 
 Private Sub txtDefaultEditor_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip txtDefaultEditor.hWnd, "Field to hold the path to a Visual Basic Project (VBP) file you would like to execute on a right click menu, edit option, if you select the adjacent button a file explorer will appear allowing you to select the VBP file, this field is automatically filled with the chosen file.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip txtDefaultEditor.hWnd, "Field to hold the path to a Visual Basic Project (VBP) file you would like to execute on a right click menu, edit option, if you select the adjacent button a file explorer will appear allowing you to select the VBP file, this field is automatically filled with the chosen file.", _
                   TTIconInfo, "Help on the Default Editor Field", , , , True
 End Sub
 
 Private Sub txtDisplayScreenFont_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip txtDisplayScreenFont.hWnd, "This is a read-only text box. It displays the current font - as set when you click the font selector button. This field is in operation for informational purposes only. When resizing the main widget (CTRL+ mouse scroll wheel) the font size will change in relation to widget size. The base font determines the initial size, the resulting resized font will dynamically change. My preferred font for the display screen is Courier New at 6pt size.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip txtDisplayScreenFont.hWnd, "This is a read-only text box. It displays the current font - as set when you click the font selector button. This field is in operation for informational purposes only. When resizing the main widget (CTRL+ mouse scroll wheel) the font size will change in relation to widget size. The base font determines the initial size, the resulting resized font will dynamically change. My preferred font for the display screen is Courier New at 6pt size.", _
                   TTIconInfo, "Help on the Display Screen Font", , , , True
 End Sub
 
 Private Sub txtDisplayScreenFontSize_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip txtDisplayScreenFontSize.hWnd, "This is a read-only text box. It displays the current base font size as set when dynamic form resizing is enabled. The adjacent text box will display the automatically resized font currently in operation, for informational purposes only.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip txtDisplayScreenFontSize.hWnd, "This is a read-only text box. It displays the current base font size as set when dynamic form resizing is enabled. The adjacent text box will display the automatically resized font currently in operation, for informational purposes only.", _
                   TTIconInfo, "Help on the Base Font Size for Display Screen", , , , True
 End Sub
 
 Private Sub txtLandscapeHoffset_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip txtLandscapeHoffset.hWnd, "Field to hold the horizontal offset for the widget position in landscape mode. When you lock the widget using the lock button above, this field is automatically filled.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip txtLandscapeHoffset.hWnd, "Field to hold the horizontal offset for the widget position in landscape mode. When you lock the widget using the lock button above, this field is automatically filled.", _
                   TTIconInfo, "Help on the Landscape X Horizontal Field", , , , True
 End Sub
 
 Private Sub txtLandscapeVoffset_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip txtLandscapeVoffset.hWnd, "Field to hold the vertical offset for the widget position in landscape mode. When you lock the widget using the lock button above, this field is automatically filled.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip txtLandscapeVoffset.hWnd, "Field to hold the vertical offset for the widget position in landscape mode. When you lock the widget using the lock button above, this field is automatically filled.", _
                   TTIconInfo, "Help on the Landscape Y Vertical Field", , , , True
 End Sub
 
 Private Sub txtOpenFile_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip txtOpenFile.hWnd, "Field to hold the path to a file you would like to execute on a shift+DBlClick, if you select the adjacent button a file explorer will appear allowing you to select any file, this field is automatically filled with the chosen file.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip txtOpenFile.hWnd, "Field to hold the path to a file you would like to execute on a shift+DBlClick, if you select the adjacent button a file explorer will appear allowing you to select any file, this field is automatically filled with the chosen file.", _
                   TTIconInfo, "Help on the shift+DBlClick Field", , , , True
 End Sub
 
 Private Sub txtPortraitHoffset_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip txtPortraitHoffset.hWnd, "Field to hold the horizontal offset for the widget position in Portrait mode. When you lock the widget using the lock button above, this field is automatically filled.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip txtPortraitHoffset.hWnd, "Field to hold the horizontal offset for the widget position in Portrait mode. When you lock the widget using the lock button above, this field is automatically filled.", _
                   TTIconInfo, "Help on the Portrait X Horizontal Field", , , , True
 End Sub
 
 Private Sub txtPortraitYoffset_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
-    If gblPrefsTooltips = "0" Then CreateToolTip txtPortraitYoffset.hWnd, "Field to hold the vertical offset for the widget position in Portrait mode. When you lock the widget using the lock button above, this field is automatically filled.", _
+    If gsPrefsTooltips = "0" Then CreateToolTip txtPortraitYoffset.hWnd, "Field to hold the vertical offset for the widget position in Portrait mode. When you lock the widget using the lock button above, this field is automatically filled.", _
                   TTIconInfo, "Help on the Portrait Y Vertical Field", , , , True
 End Sub
 
@@ -5470,7 +5511,7 @@ Private Sub lblDragCorner_MouseDown(Button As Integer, Shift As Integer, x As Si
     On Error GoTo lblDragCorner_MouseDown_Error
     
     If Button = vbLeftButton Then
-        pvtPrefsFormResizedByDrag = True
+        pPrefsFormResizedByDrag = True
         ReleaseCapture
         SendMessage Me.hWnd, WM_NCLBUTTONDOWN, HTBOTTOMRIGHT, 0
     End If
@@ -5635,13 +5676,13 @@ Private Sub lblGitHub_dblClick()
     
     On Error GoTo lblGitHub_dblClick_Error
     
-    If gblWidgetFunctions = "0" Or gblIgnoreMouse = "1" Then Exit Sub
+    If gsWidgetFunctions = "0" Or gsIgnoreMouse = "1" Then Exit Sub
 
     answer = vbYes
     answerMsg = "This option opens a browser window and take you straight to Github. Proceed?"
     answer = msgBoxA(answerMsg, vbExclamation + vbYesNo, "Proceed to Github? ", True, "lblGitHubDblClick")
     If answer = vbYes Then
-        Call ShellExecute(Me.hWnd, "Open", "https://github.com/yereverluvinunclebert/TenShillings-" & gblRichClientEnvironment & "-Widget-" & gblCodingEnvironment, vbNullString, App.Path, 1)
+        Call ShellExecute(Me.hWnd, "Open", "https://github.com/yereverluvinunclebert/TenShillings-" & gsRichClientEnvironment & "-Widget-" & gsCodingEnvironment, vbNullString, App.Path, 1)
     End If
 
    On Error GoTo 0
@@ -5673,8 +5714,8 @@ Private Sub tmrPrefsScreenResolution_Timer()
 '
 '    Static oldPrefsFormMonitorID As Long
 ''    Static oldPrefsFormMonitorPrimary As Long
-'    Static oldPrefsMonitorStructWidthTwips As Long
-'    Static oldPrefsMonitorStructHeightTwips As Long
+'    Static oldgPrefsMonitorStructWidthTwips As Long
+'    Static oldgPrefsMonitorStructHeightTwips As Long
 '    Static oldPrefsWidgetLeftPixels As Long
 '
 '    Dim prefsFormMonitorID As Long: prefsFormMonitorID = 0
@@ -5686,7 +5727,7 @@ Private Sub tmrPrefsScreenResolution_Timer()
 '    Dim answer As VbMsgBoxResult: answer = vbNo
 '    Dim answerMsg As String: answerMsg = vbNullString
 '
-'    On Error GoTo tmrPrefsScreenResolution_Timer_Error
+    On Error GoTo tmrPrefsScreenResolution_Timer_Error
 '
 '    ' calls a routine that tests for a change in the monitor upon which the form sits, if so, resizes
 '    If widgetPrefs.IsVisible = False Then Exit Sub
@@ -5696,35 +5737,35 @@ Private Sub tmrPrefsScreenResolution_Timer()
 '    ' we are also hopefully calling this routine on a mouseUP event after a form move, where the above line will not apply.
 '
 '    ' if just one monitor or the global switch is off then exit
-'    If monitorCount > 1 And (LTrim$(gblMultiMonitorResize) = "1" Or LTrim$(gblMultiMonitorResize) = "2") Then
+'    If monitorCount > 1 And (LTrim$(gsMultiMonitorResize) = "1" Or LTrim$(gsMultiMonitorResize) = "2") Then
 '
 '        ' turn off the timer that saves the prefs height and position
 '        tmrPrefsMonitorSaveHeight.Enabled = False
-'        tmrWritePosition.Enabled = False
+'        tmrWritePositionAndSize.Enabled = False
 '        tmrPrefsScreenResolution.Enabled = False ' turn off this very timer here
 '
 '        ' populate the OLD vars if empty, to allow valid comparison next run
 '        If oldWidgetPrefsLeft <= 0 Then oldWidgetPrefsLeft = widgetPrefs.Left
 '        If oldWidgetPrefsTop <= 0 Then oldWidgetPrefsTop = widgetPrefs.Top
 '
-'        ' test whether the form has been moved (VB6 has no FORM_MOVING nor FORM_MOVED EVENTS)
+'        ' test whether the form has been moved (VB6 has no FORM_MOVING nor FormResizedOrMoved EVENTS)
 '        If widgetPrefs.Left <> oldWidgetPrefsLeft Or widgetPrefs.Top <> oldWidgetPrefsTop Then
 '
 '               ' note the monitor ID at PrefsForm form_load and store as the prefsFormMonitorID
-'                prefsMonitorStruct = formScreenProperties(widgetPrefs, prefsFormMonitorID)
+'                gPrefsMonitorStruct = formScreenProperties(widgetPrefs, prefsFormMonitorID)
 '
-'                'prefsFormMonitorPrimary = prefsMonitorStruct.IsPrimary ' -1 true
+'                'prefsFormMonitorPrimary = gPrefsMonitorStruct.IsPrimary ' -1 true
 '
 '                ' sample the physical monitor resolution
-'                monitorStructWidthTwips = prefsMonitorStruct.Width
-'                monitorStructHeightTwips = prefsMonitorStruct.Height
+'                monitorStructWidthTwips = gPrefsMonitorStruct.Width
+'                monitorStructHeightTwips = gPrefsMonitorStruct.Height
 '
 '                'if the old monitor ID has not been stored already (form load) then do so now
 '                If oldPrefsFormMonitorID = 0 Then oldPrefsFormMonitorID = prefsFormMonitorID
 '
 '                ' same with other 'old' vars
-'                If oldPrefsMonitorStructWidthTwips = 0 Then oldPrefsMonitorStructWidthTwips = monitorStructWidthTwips
-'                If oldPrefsMonitorStructHeightTwips = 0 Then oldPrefsMonitorStructHeightTwips = monitorStructHeightTwips
+'                If oldgPrefsMonitorStructWidthTwips = 0 Then oldgPrefsMonitorStructWidthTwips = monitorStructWidthTwips
+'                If oldgPrefsMonitorStructHeightTwips = 0 Then oldgPrefsMonitorStructHeightTwips = monitorStructHeightTwips
 '                If oldPrefsWidgetLeftPixels = 0 Then oldPrefsWidgetLeftPixels = widgetPrefs.Left
 '
 '                ' if the monitor ID has changed
@@ -5734,21 +5775,21 @@ Private Sub tmrPrefsScreenResolution_Timer()
 ''                    ' screenWrite ("Prefs Stored monitor primary status = " & CBool(oldPrefsFormMonitorPrimary))
 ''                    ' screenWrite ("Prefs Current monitor primary status = " & CBool(prefsFormMonitorPrimary))
 '
-'                    If LTrim$(gblMultiMonitorResize) = "1" Then
+'                    If LTrim$(gsMultiMonitorResize) = "1" Then
 '                        'if the resolution is different then calculate new size proportion
-'                        If monitorStructWidthTwips <> oldPrefsMonitorStructWidthTwips Or monitorStructHeightTwips <> oldPrefsMonitorStructHeightTwips Then
+'                        If monitorStructWidthTwips <> oldgPrefsMonitorStructWidthTwips Or monitorStructHeightTwips <> oldgPrefsMonitorStructHeightTwips Then
 '                            'now calculate the size of the widget according to the screen HeightTwips.
-'                            resizeProportion = prefsMonitorStruct.Height / oldPrefsMonitorStructHeightTwips
+'                            resizeProportion = gPrefsMonitorStruct.Height / oldgPrefsMonitorStructHeightTwips
 '                            newPrefsHeight = widgetPrefs.Height * resizeProportion
 '                            widgetPrefs.Height = newPrefsHeight
 '                        End If
-'                    ElseIf LTrim$(gblMultiMonitorResize) = "2" Then
+'                    ElseIf LTrim$(gsMultiMonitorResize) = "2" Then
 '                        ' set the size according to saved values
-'                        If prefsMonitorStruct.IsPrimary = True Then
-'                            widgetPrefs.Height = Val(gblPrefsPrimaryHeightTwips)
+'                        If gPrefsMonitorStruct.IsPrimary = True Then
+'                            widgetPrefs.Height = Val(gsPrefsPrimaryHeightTwips)
 '                        Else
-'                            'gblPrefsSecondaryHeightTwips = "15000"
-'                            widgetPrefs.Height = Val(gblPrefsSecondaryHeightTwips)
+'                            'gsPrefsSecondaryHeightTwips = "15000"
+'                            widgetPrefs.Height = Val(gsPrefsSecondaryHeightTwips)
 '                        End If
 '                    End If
 '
@@ -5757,8 +5798,8 @@ Private Sub tmrPrefsScreenResolution_Timer()
 '                ' set the current values as 'old' for comparison on next run
 '                'oldPrefsFormMonitorPrimary = prefsFormMonitorPrimary
 '                oldPrefsFormMonitorID = prefsFormMonitorID
-'                oldPrefsMonitorStructWidthTwips = monitorStructWidthTwips
-'                oldPrefsMonitorStructHeightTwips = monitorStructHeightTwips
+'                oldgPrefsMonitorStructWidthTwips = monitorStructWidthTwips
+'                oldgPrefsMonitorStructHeightTwips = monitorStructHeightTwips
 '                oldPrefsWidgetLeftPixels = widgetPrefs.Left
 '            End If
 '
@@ -5769,7 +5810,7 @@ Private Sub tmrPrefsScreenResolution_Timer()
 '
 '    tmrPrefsScreenResolution.Enabled = True
 '    tmrPrefsMonitorSaveHeight.Enabled = True
-'    tmrWritePosition.Enabled = True
+'    tmrWritePositionAndSize.Enabled = True
     
     On Error GoTo 0
     Exit Sub
@@ -5878,19 +5919,19 @@ End Sub
 
 
 Private Sub sliSkewDegrees_GotFocus()
-    pvtAllowSkewChangeFlg = True
+    pAllowSkewChangeFlg = True
 End Sub
 
 Private Sub sliSkewDegrees_LostFocus()
-    pvtAllowSkewChangeFlg = False
+    pAllowSkewChangeFlg = False
 End Sub
 
 Private Sub sliWidgetSize_GotFocus()
-    pvtAllowSizeChangeFlg = True
+    pAllowSizeChangeFlg = True
 End Sub
 
 Private Sub sliWidgetSize_LostFocus()
-    pvtAllowSizeChangeFlg = False
+    pAllowSizeChangeFlg = False
 End Sub
 
 
@@ -5914,12 +5955,12 @@ Private Sub sliOpacity_Click()
     
     On Error GoTo sliOpacity_Change_Error
 
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
 
-    If pvtPrefsStartupFlg = False Then
-        gblOpacity = CStr(sliOpacity.Value)
+    If pPrefsStartupFlg = False Then
+        gsOpacity = CStr(sliOpacity.Value)
     
-        sPutINISetting "Software\TenShillings", "opacity", gblOpacity, gblSettingsFile
+        sPutINISetting "Software\TenShillings", "opacity", gsOpacity, gsSettingsFile
         
         'Call setOpacity(sliOpacity.Value) ' this works but reveals the background form itself
         
@@ -5953,7 +5994,7 @@ End Sub
 Private Sub sliOpacity_Change()
    On Error GoTo sliOpacity_Change_Error
 
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
 
    On Error GoTo 0
    Exit Sub
@@ -5970,32 +6011,19 @@ End Sub
 ' Purpose   : sliSkewDegrees to change the size of the whole widget.
 '---------------------------------------------------------------------------------------
 '
-Public Sub sliWidgetSize_Change()
-    On Error GoTo sliWidgetSize_Change_Error
-
-    btnSave.Enabled = True ' enable the save button
-    
-    ' pvtAllowSizeChangeFlg prevents the slider altering the skew on the tenshillings widget unless the slider is the active user control.
-    ' It does this in order to avoid reciprocal back and forth between the main widget form and the prefs form
-    
-    ' ie. the slider slides but does not itself change the widget size, that is happening elsewhere
-    ' the widget size is modified in W_MouseWheel in cwTenShillings
-    
-    ' the pvtAllowSizeChangeFlg is only set when this control receives focus and the flag is unset when the user selects any another control.
-    If pvtAllowSizeChangeFlg = True Then
-        Me.WidgetSize = sliWidgetSize.Value / 100
-    End If
-    
-    Call saveMainRCFormSize
-
-    On Error GoTo 0
-    Exit Sub
-
-sliWidgetSize_Change_Error:
-
-     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure sliWidgetSize_Change of Form widgetPrefs"
-
-End Sub
+'Public Sub sliWidgetSize_Change()
+'    On Error GoTo sliWidgetSize_Change_Error
+'
+'
+'
+'    On Error GoTo 0
+'    Exit Sub
+'
+'sliWidgetSize_Change_Error:
+'
+'     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure sliWidgetSize_Change of Form widgetPrefs"
+'
+'End Sub
 
 '---------------------------------------------------------------------------------------
 ' Property  : WidgetSize
@@ -6041,38 +6069,38 @@ End Property
 
 
 Private Sub txtDblClickCommand_Change()
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
 
 End Sub
 
 Private Sub txtDefaultEditor_Change()
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
 
 End Sub
 
 Private Sub txtLandscapeHoffset_Change()
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
 
 End Sub
 
 Private Sub txtLandscapeVoffset_Change()
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
 End Sub
 Private Sub txtOpenFile_Change()
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
 End Sub
 
 Private Sub txtPortraitHoffset_Change()
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
 End Sub
 
 Private Sub txtPortraitYoffset_Change()
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
 
 End Sub
 
 Private Sub txtPrefsFont_Change()
-    btnSave.Enabled = True ' enable the save button
+    If gbStartupFlg = False Then btnSave.Enabled = True ' enable the save button
 End Sub
 
 
@@ -6127,7 +6155,7 @@ Public Sub setPrefsTooltips()
         pCmbWidgetPositionBalloonTooltip = "Tablets only. The widget can be positioned proportionally when switching between portrait/landscape. If you want to enable this, disable the options below."
         pCmbAspectHiddenBalloonTooltip = "Here you can choose whether the widget is hidden by default in either landscape or portrait mode or not at all. This allows you to have certain widgets that do not obscure the screen in one mode or another. If you accidentally set it so you can't find it on screen then change the setting here to none."
         
-        pCmbDebugBalloonTooltip = "Here you can set debug mode. This will enable the editor field and allow you to assign a VBP/TwinProj file for the " & gblCodingEnvironment & " IDE editor"
+        pCmbDebugBalloonTooltip = "Here you can set debug mode. This will enable the editor field and allow you to assign a VBP/TwinProj file for the " & gsCodingEnvironment & " IDE editor"
         
     Else
         ' module level balloon tooltip variables for subclassed comboBoxes ONLY.
@@ -6221,6 +6249,8 @@ Public Sub setPrefsTooltips()
         chkEnableResizing.ToolTipText = "Provides an alternative method of supporting high DPI screens."
         chkPreventDragging.ToolTipText = "Checking this box turns off the ability to drag the program with the mouse. The locking in position effect takes place instantly."
         chkIgnoreMouse.ToolTipText = "Checking this box causes the program to ignore all mouse events."
+        chkFormVisible.ToolTipText = "Checking this box causes the underlying form to show itself, useful only when debugging."
+        
         sliOpacity.ToolTipText = "Set the transparency of the program. Any change in opacity takes place instantly."
         cmbScrollWheelDirection.ToolTipText = "To change the direction of the mouse scroll wheel when resizing the widget."
         
@@ -6311,6 +6341,7 @@ Public Sub setPrefsTooltips()
         chkEnableResizing.ToolTipText = vbNullString
         chkPreventDragging.ToolTipText = vbNullString
         chkIgnoreMouse.ToolTipText = vbNullString
+        chkFormVisible.ToolTipText = vbNullString
         sliOpacity.ToolTipText = vbNullString
         cmbScrollWheelDirection.ToolTipText = vbNullString
         
@@ -6404,13 +6435,13 @@ End Sub
 '
 Private Sub loadPrefsAboutText()
     On Error GoTo loadPrefsAboutText_Error
-    'If gblDebugFlg = 1 Then Debug.Print "%loadPrefsAboutText"
+    'If giDebugFlg = 1 Then Debug.Print "%loadPrefsAboutText"
     
     lblMajorVersion.Caption = App.Major
     lblMinorVersion.Caption = App.Minor
     lblRevisionNum.Caption = App.Revision
     
-    lblAbout(1).Caption = "(32bit WoW64 using " & gblCodingEnvironment & " + " & gblRichClientEnvironment & ")"
+    lblAbout(1).Caption = "(32bit WoW64 using " & gsCodingEnvironment & " + " & gsRichClientEnvironment & ")"
     
     Call LoadFileToTB(txtAboutText, App.Path & "\resources\txt\about.txt", False)
     
@@ -6451,8 +6482,8 @@ Private Sub picButtonMouseUpEvent(ByVal thisTabName As String, ByRef thisPicName
     
     Call clearBorderStyle
 
-    gblLastSelectedTab = thisTabName
-    sPutINISetting "Software\TenShillings", "lastSelectedTab", gblLastSelectedTab, gblSettingsFile
+    gsLastSelectedTab = thisTabName
+    sPutINISetting "Software\TenShillings", "lastSelectedTab", gsLastSelectedTab, gsSettingsFile
 
     thisFraName.Visible = True
     
@@ -6463,9 +6494,9 @@ Private Sub picButtonMouseUpEvent(ByVal thisTabName As String, ByRef thisPicName
     #End If
 
     ' Get the form's current scale factors.
-    y_scale = Me.ScaleHeight / gblPrefsStartHeight
+    y_scale = Me.ScaleHeight / gdPrefsStartHeight
     
-    If gblDpiAwareness = "1" Then
+    If gsDpiAwareness = "1" Then
         btnHelp.Top = fraGeneral.Top + fraGeneral.Height + (100 * y_scale)
     Else
         btnHelp.Top = thisFraName.Top + thisFraName.Height + (200 * y_scale)
@@ -6488,15 +6519,15 @@ Private Sub picButtonMouseUpEvent(ByVal thisTabName As String, ByRef thisPicName
     captionHeight = widgetPrefs.Height - Me.ScaleHeight - BorderWidth
         
     ' under windows 10+ the internal window calcs are all wrong due to the bigger title bars
-    If pvtPrefsDynamicSizingFlg = False Then
+    If pPrefsDynamicSizingFlg = False Then
         padding = 200 ' add normal padding below the help button to position the bottom of the form
 
-        pvtLastFormHeight = btnHelp.Top + btnHelp.Height + captionHeight + BorderWidth + padding
-        gblPrefsFormResizedInCode = True
-        widgetPrefs.Height = pvtLastFormHeight
+        pLastFormHeight = btnHelp.Top + btnHelp.Height + captionHeight + BorderWidth + padding
+        gbPrefsFormResizedInCode = True
+        widgetPrefs.Height = pLastFormHeight
     End If
     
-    If gblDpiAwareness = "0" Then
+    If gsDpiAwareness = "0" Then
         If thisTabName = "about" Then
             lblAsterix.Visible = False
             chkEnableResizing.Visible = True
@@ -6535,7 +6566,7 @@ Private Sub themeTimer_Timer()
 
     SysClr = GetSysColor(COLOR_BTNFACE)
 
-    If SysClr <> gblStoreThemeColour Then
+    If SysClr <> glStoreThemeColour Then
         Call setThemeColour
     End If
 
@@ -6656,18 +6687,18 @@ Private Sub mnuAuto_Click()
    On Error GoTo mnuAuto_Click_Error
 
     If themeTimer.Enabled = True Then
-            MsgBox "Automatic Theme Selection is now Disabled"
-            mnuAuto.Caption = "Auto Theme Disabled - Click to Enable"
-            mnuAuto.Checked = False
-            
-            themeTimer.Enabled = False
+        MsgBox "Automatic Theme Selection is now Disabled"
+        mnuAuto.Caption = "Auto Theme Disabled - Click to Enable"
+        mnuAuto.Checked = False
+        
+        themeTimer.Enabled = False
     Else
-            MsgBox "Auto Theme Selection Enabled. If the o/s theme changes the utility should automatically skin the utility to suit the theme."
-            mnuAuto.Caption = "Auto Theme Enabled - Click to Disable"
-            mnuAuto.Checked = True
-            
-            themeTimer.Enabled = True
-            Call setThemeColour
+        MsgBox "Auto Theme Selection Enabled. If the o/s theme changes the utility should automatically skin the utility to suit the theme."
+        mnuAuto.Caption = "Auto Theme Enabled - Click to Disable"
+        mnuAuto.Checked = True
+        
+        themeTimer.Enabled = True
+        Call setThemeColour
     End If
 
    On Error GoTo 0
@@ -6694,7 +6725,7 @@ Private Sub mnuDark_Click()
     mnuLight.Caption = "Light Theme Enable"
     themeTimer.Enabled = False
     
-    gblSkinTheme = "dark"
+    gsSkinTheme = "dark"
 
     Call setThemeShade(212, 208, 199)
 
@@ -6723,7 +6754,7 @@ Private Sub mnuLight_Click()
     mnuLight.Caption = "Light Theme Enabled"
     themeTimer.Enabled = False
     
-    gblSkinTheme = "light"
+    gsSkinTheme = "light"
 
     Call setThemeShade(240, 240, 240)
 
@@ -6787,7 +6818,7 @@ Private Sub setThemeShade(ByVal redC As Integer, ByVal greenC As Integer, ByVal 
     sliSkewDegrees.BackColor = RGB(redC, greenC, blueC)
     txtAboutText.BackColor = RGB(redC, greenC, blueC)
     
-    sPutINISetting "Software\TenShillings", "skinTheme", gblSkinTheme, gblSettingsFile
+    sPutINISetting "Software\TenShillings", "skinTheme", gsSkinTheme, gsSettingsFile
 
     On Error GoTo 0
     Exit Sub
@@ -6818,14 +6849,14 @@ Private Sub setThemeColour()
     Dim SysClr As Long: SysClr = 0
     
    On Error GoTo setThemeColour_Error
-   'If gblDebugFlg = 1  Then Debug.Print "%setThemeColour"
+   'If giDebugFlg = 1  Then Debug.Print "%setThemeColour"
 
     If IsThemeActive() = False Then
         'MsgBox "Windows Classic Theme detected"
         'set themed buttons to none
         Call setThemeShade(212, 208, 199)
         SysClr = GetSysColor(COLOR_BTNFACE)
-        gblSkinTheme = "dark"
+        gsSkinTheme = "dark"
         
         mnuDark.Caption = "Dark Theme Enabled"
         mnuLight.Caption = "Light Theme Enable"
@@ -6836,7 +6867,7 @@ Private Sub setThemeColour()
         mnuLight.Caption = "Light Theme Enabled"
     End If
 
-    gblStoreThemeColour = SysClr
+    glStoreThemeColour = SysClr
 
    On Error GoTo 0
    Exit Sub
@@ -6855,18 +6886,18 @@ End Sub
 Private Sub adjustPrefsTheme()
    On Error GoTo adjustPrefsTheme_Error
 
-    If gblSkinTheme <> vbNullString Then
-        If gblSkinTheme = "dark" Then
+    If gsSkinTheme <> vbNullString Then
+        If gsSkinTheme = "dark" Then
             Call setThemeShade(212, 208, 199)
         Else
             Call setThemeShade(240, 240, 240)
         End If
     Else
-        If gblClassicThemeCapable = True Then
+        If gbClassicThemeCapable = True Then
             mnuAuto.Caption = "Auto Theme Enabled - Click to Disable"
             themeTimer.Enabled = True
         Else
-            gblSkinTheme = "light"
+            gsSkinTheme = "light"
             Call setModernThemeColours
         End If
     End If
@@ -6901,10 +6932,10 @@ Private Sub setModernThemeColours()
     SysClr = GetSysColor(COLOR_BTNFACE)
     If SysClr = 13160660 Then
         Call setThemeShade(212, 208, 199)
-        gblSkinTheme = "dark"
+        gsSkinTheme = "dark"
     Else ' 15790320
         Call setThemeShade(240, 240, 240)
-        gblSkinTheme = "light"
+        gsSkinTheme = "light"
     End If
 
    On Error GoTo 0
@@ -6973,24 +7004,25 @@ End Sub
 
 
 '---------------------------------------------------------------------------------------
-' Procedure : tmrWritePosition_Timer
+' Procedure : tmrWritePositionAndSize_Timer
 ' Author    : beededea
 ' Date      : 27/05/2023
-' Purpose   : periodically read the prefs form position and store
+' Purpose   : periodically read the prefs form position/height and store
 '---------------------------------------------------------------------------------------
 '
-Private Sub tmrWritePosition_Timer()
-    ' save the current X and y position of this form to allow repositioning when restarting
-    On Error GoTo tmrWritePosition_Timer_Error
+Private Sub tmrWritePositionAndSize_Timer()
+    
+    On Error GoTo tmrWritePositionAndSize_Timer_Error
    
+    ' save the current X and y position of this form to allow repositioning when restarting
     If widgetPrefs.IsVisible = True Then Call writePrefsPositionAndSize
 
    On Error GoTo 0
    Exit Sub
 
-tmrWritePosition_Timer_Error:
+tmrWritePositionAndSize_Timer_Error:
 
-    MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure tmrWritePosition_Timer of Form widgetPrefs"
+    MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure tmrWritePositionAndSize_Timer of Form widgetPrefs"
 
 End Sub
 
@@ -7007,13 +7039,13 @@ Private Sub chkEnableResizing_Click()
    On Error GoTo chkEnableResizing_Click_Error
 
     If chkEnableResizing.Value = 1 Then
-        pvtPrefsDynamicSizingFlg = True
+        pPrefsDynamicSizingFlg = True
         txtPrefsFontCurrentSize.Visible = True
         'lblCurrentFontsTab.Visible = True
         'Call writePrefsPositionAndSize
         chkEnableResizing.Caption = "Disable Corner Resizing"
     Else
-        pvtPrefsDynamicSizingFlg = False
+        pPrefsDynamicSizingFlg = False
         txtPrefsFontCurrentSize.Visible = False
         'lblCurrentFontsTab.Visible = False
         Unload widgetPrefs
@@ -7048,7 +7080,7 @@ End Sub
 Private Sub setframeHeights()
    On Error GoTo setframeHeights_Error
 
-    If pvtPrefsDynamicSizingFlg = True Then
+    If pPrefsDynamicSizingFlg = True Then
         fraGeneral.Height = fraAbout.Height
         fraFonts.Height = fraAbout.Height
         fraConfig.Height = fraAbout.Height
@@ -7065,24 +7097,27 @@ Private Sub setframeHeights()
         fraDevelopment.Width = fraAbout.Width
         fraWindow.Width = fraAbout.Width
     
-        'If gblDpiAwareness = "1" Then
+        'If gsDpiAwareness = "1" Then
             ' save the initial positions of ALL the controls on the prefs form
-            Call SaveSizes(widgetPrefs, prefsControlPositions(), gblPrefsStartWidth, gblPrefsStartHeight)
+            Call SaveSizes(widgetPrefs, gcPrefsControlPositions(), gdPrefsStartWidth, gdPrefsStartHeight)
         'End If
     Else
-        fraGeneral.Height = 1749
+        fraGeneral.Height = 2205
         fraConfig.Height = 8686
         fraSounds.Height = 3985
         fraPosition.Height = 7544
         fraFonts.Height = 5643
         
-        ' the lowest window controls are not displayed on a single monitor
-        If gblMonitorCount > 1 Then
-            fraWindow.Height = 8138
-            fraWindowInner.Height = 7500
+'        fraWindow.Height = 8700
+'        fraWindowInner.Height = 8085
+        
+'        ' the lowest window controls are not displayed on a single monitor
+        If glMonitorCount > 1 Then
+            fraWindow.Height = 8700
+            fraWindowInner.Height = 8085
         Else
-            fraWindow.Height = 6586
-            fraWindowInner.Height = 6000
+            fraWindow.Height = 7225
+            fraWindowInner.Height = 6345
         End If
 
         fraDevelopment.Height = 6297
@@ -7114,20 +7149,10 @@ Private Sub setPrefsIconImagesDark()
 '    #If TWINBASIC Then
 '
 '        Set imgGeneral.Picture = LoadPicture(App.path & "\Resources\images\general-icon-dark-1010.jpg")
-
-'
 '        Set imgConfig.Picture = LoadPicture(App.path & "\Resources\images\config-icon-dark-1010.jpg")
-
-'
 '        Set imgFonts.Picture = LoadPicture(App.path & "\Resources\images\font-icon-dark-1010.jpg")
-
-'
 '        Set imgSounds.Picture = LoadPicture(App.path & "\Resources\images\sounds-icon-dark-1010.jpg")
-
-'
 '        Set imgPosition.Picture = LoadPicture(App.path & "\Resources\images\position-icon-dark-1010.jpg")
-
-'
 '        Set imgDevelopment.Picture = LoadPicture(App.path & "\Resources\images\development-icon-dark-1010.jpg")
 
 '
@@ -7168,57 +7193,21 @@ Private Sub setPrefsIconImagesDark()
 '    #Else
         
         Set imgGeneral.Picture = Cairo.ImageList("general-icon-dark").Picture
-
-    
         Set imgConfig.Picture = Cairo.ImageList("config-icon-dark").Picture
-
-        
-'        Set imgConfig.Picture = LoadPicture(App.path & "\Resources\images\config-icon-dark-1010.jpg")
-
-        
         Set imgFonts.Picture = Cairo.ImageList("font-icon-dark").Picture
-
-        
         Set imgSounds.Picture = Cairo.ImageList("sounds-icon-dark").Picture
-
-        
         Set imgPosition.Picture = Cairo.ImageList("position-icon-dark").Picture
-
-        
         Set imgDevelopment.Picture = Cairo.ImageList("development-icon-dark").Picture
-
-        
         Set imgWindow.Picture = Cairo.ImageList("windows-icon-dark").Picture
-
-        
         Set imgAbout.Picture = Cairo.ImageList("about-icon-dark").Picture
-
-        
-    '
         Set imgGeneralClicked.Picture = Cairo.ImageList("general-icon-dark-clicked").Picture
-
-        
         Set imgConfigClicked.Picture = Cairo.ImageList("config-icon-dark-clicked").Picture
-
-        
         Set imgFontsClicked.Picture = Cairo.ImageList("font-icon-dark-clicked").Picture
-
-        
         Set imgSoundsClicked.Picture = Cairo.ImageList("sounds-icon-dark-clicked").Picture
-
-        
         Set imgPositionClicked.Picture = Cairo.ImageList("position-icon-dark-clicked").Picture
-
-        
         Set imgDevelopmentClicked.Picture = Cairo.ImageList("development-icon-dark-clicked").Picture
-
-        
         Set imgWindowClicked.Picture = Cairo.ImageList("windows-icon-dark-clicked").Picture
-
-        
         Set imgAboutClicked.Picture = Cairo.ImageList("about-icon-dark-clicked").Picture
-
-        
     
 '    #End If
 
@@ -7370,32 +7359,32 @@ End Sub
 ' Purpose   : save the current height of this form to allow resizing when restarting or placing on another monitor
 '---------------------------------------------------------------------------------------
 '
-Private Sub tmrPrefsMonitorSaveHeight_Timer()
-
-    'Dim prefsFormMonitorID As Long: prefsFormMonitorID = 0
-    
-    On Error GoTo tmrPrefsMonitorSaveHeight_Timer_Error
-    
-    If widgetPrefs.IsVisible = False Then Exit Sub
-
-    If LTrim$(gblMultiMonitorResize) <> "2" Then Exit Sub
- 
-    If prefsMonitorStruct.IsPrimary = True Then
-        gblPrefsPrimaryHeightTwips = Trim$(CStr(widgetPrefs.Height))
-        sPutINISetting "Software\TenShillings", "prefsPrimaryHeightTwips", gblPrefsPrimaryHeightTwips, gblSettingsFile
-    Else
-        gblPrefsSecondaryHeightTwips = Trim$(CStr(widgetPrefs.Height))
-        sPutINISetting "Software\TenShillings", "prefsSecondaryHeightTwips", gblPrefsSecondaryHeightTwips, gblSettingsFile
-    End If
-
-   On Error GoTo 0
-   Exit Sub
-
-tmrPrefsMonitorSaveHeight_Timer_Error:
-
-    MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure tmrPrefsMonitorSaveHeight_Timer of Form widgetPrefs"
-
-End Sub
+'Private Sub tmrPrefsMonitorSaveHeight_Timer()
+'
+'    'Dim prefsFormMonitorID As Long: prefsFormMonitorID = 0
+'
+'    On Error GoTo tmrPrefsMonitorSaveHeight_Timer_Error
+'
+'    If widgetPrefs.IsVisible = False Then Exit Sub
+'
+'    If LTrim$(gsMultiMonitorResize) <> "2" Then Exit Sub
+'
+'    If gPrefsMonitorStruct.IsPrimary = True Then
+'        gsPrefsPrimaryHeightTwips = CStr(widgetPrefs.Height)
+'        sPutINISetting "Software\TenShillings", "prefsPrimaryHeightTwips", gsPrefsPrimaryHeightTwips, gsSettingsFile
+'    Else
+'        gsPrefsSecondaryHeightTwips = CStr(widgetPrefs.Height)
+'        sPutINISetting "Software\TenShillings", "prefsSecondaryHeightTwips", gsPrefsSecondaryHeightTwips, gsSettingsFile
+'    End If
+'
+'   On Error GoTo 0
+'   Exit Sub
+'
+'tmrPrefsMonitorSaveHeight_Timer_Error:
+'
+'    MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure tmrPrefsMonitorSaveHeight_Timer of Form widgetPrefs"
+'
+'End Sub
 
 
 

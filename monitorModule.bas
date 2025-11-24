@@ -20,9 +20,8 @@ End Enum
 
 Public Const MONITORINFOF_PRIMARY As Integer = 1
 
-Public prefsMonitorStruct As UDTMonitor
-Public widgetMonitorStruct As UDTMonitor
-
+Public gPrefsMonitorStruct As UDTMonitor
+Public gWidgetMonitorStruct As UDTMonitor
 
 Public Type UDTMonitor
     handle As Long
@@ -67,8 +66,8 @@ Public Declare Function ReleaseDC Lib "user32" (ByVal hWnd As Long, ByVal hDC As
 Public Declare Function GetDeviceCaps Lib "gdi32" (ByVal hDC As Long, ByVal nIndex As Long) As Long
 'Private Declare Function CreateDC Lib "gdi32" Alias "CreateDCA" (ByVal lpDriverName As String, ByVal lpDeviceName As String, ByVal lpOutput As String, ByVal lpInitData As Long) As Long
 Private Declare Function UnionRect Lib "user32" (lprcDst As RECT, lprcSrc1 As RECT, lprcSrc2 As RECT) As Long
-Private Declare Function OffsetRect Lib "user32" (lpRect As RECT, ByVal X As Long, ByVal Y As Long) As Long
-Private Declare Function MoveWindow Lib "user32" (ByVal hWnd As Long, ByVal X As Long, ByVal Y As Long, ByVal nWidth As Long, ByVal nHeight As Long, ByVal bRepaint As Long) As Long
+Private Declare Function OffsetRect Lib "user32" (lpRect As RECT, ByVal x As Long, ByVal y As Long) As Long
+Private Declare Function MoveWindow Lib "user32" (ByVal hWnd As Long, ByVal x As Long, ByVal y As Long, ByVal nWidth As Long, ByVal nHeight As Long, ByVal bRepaint As Long) As Long
 Private Declare Function GetWindowRect Lib "user32.dll" (ByVal hWnd As Long, lpRect As RECT) As Long
 Private Declare Function MonitorFromRect Lib "user32" (rc As RECT, ByVal dwFlags As dwFlags) As Long
 Private Declare Function GetMonitorInfo Lib "user32" Alias "GetMonitorInfoA" (ByVal hMonitor As Long, MonInfo As tagMONITORINFO) As Long
@@ -79,12 +78,10 @@ Private rcVS         As RECT 'coordinates for Virtual Screen
 ' vars to obtain correct screen width (to correct VB6 bug) STARTS
 Public Const HORZRES As Integer = 8
 Public Const VERTRES As Integer = 10
-Public Const DESKTOPHORZRES As Integer = &H76
+'Public Const DESKTOPHORZRES As Integer = &H76
 
-Public gblScreenTwipsPerPixelX As Long ' .07 DAEB 26/04/2021 common.bas changed to use pixels alone, removed all unnecessary twip conversion
-Public gblScreenTwipsPerPixelY As Long ' .07 DAEB 26/04/2021 common.bas changed to use pixels alone, removed all unnecessary twip conversion
-'Public physicalScreenWidthTwips As Long
-'Public physicalScreenHeightTwips As Long
+Private m_lglScreenTwipsPerPixelX As Long ' .07 DAEB 26/04/2021 common.bas changed to use pixels alone, removed all unnecessary twip conversion
+Private m_lglScreenTwipsPerPixelY As Long ' .07 DAEB 26/04/2021 common.bas changed to use pixels alone, removed all unnecessary twip conversion
 
 
 
@@ -309,11 +306,11 @@ Public Function cWidgetFormScreenProperties(ByVal frm As cWidgetForm, ByRef moni
     Dim hMonitor As Long: hMonitor = 0
     Dim MONITORINFO As tagMONITORINFO
     Dim Frect As RECT
-    Dim ad As Double: ad = 0
+    'Dim ad As Double: ad = 0
     
     On Error GoTo cWidgetFormScreenProperties_Error
    
-    'If gblDebugFlg = 1 Then MsgBox "%" & " func cWidgetFormScreenProperties"
+    'If giDebugFlg = 1 Then MsgBox "%" & " func cWidgetFormScreenProperties"
     
     ' reads the size and position of the user supplied form window
     GetWindowRect frm.hWnd, Frect
@@ -327,13 +324,13 @@ Public Function cWidgetFormScreenProperties(ByVal frm As cWidgetForm, ByRef moni
     With cWidgetFormScreenProperties
         .handle = hMonitor
         'convert all dimensions from pixels to twips
-        .Left = MONITORINFO.rcMonitor.Left * gblScreenTwipsPerPixelX
-        .Right = MONITORINFO.rcMonitor.Right * gblScreenTwipsPerPixelX
-        .Top = MONITORINFO.rcMonitor.Top * gblScreenTwipsPerPixelY
-        .Bottom = MONITORINFO.rcMonitor.Bottom * gblScreenTwipsPerPixelY
+        .Left = MONITORINFO.rcMonitor.Left * glScreenTwipsPerPixelX
+        .Right = MONITORINFO.rcMonitor.Right * glScreenTwipsPerPixelX
+        .Top = MONITORINFO.rcMonitor.Top * glScreenTwipsPerPixelY
+        .Bottom = MONITORINFO.rcMonitor.Bottom * glScreenTwipsPerPixelY
 
-        .Height = (MONITORINFO.rcMonitor.Bottom - MONITORINFO.rcMonitor.Top) * gblScreenTwipsPerPixelY
-        .Width = (MONITORINFO.rcMonitor.Right - MONITORINFO.rcMonitor.Left) * gblScreenTwipsPerPixelX
+        .Height = (MONITORINFO.rcMonitor.Bottom - MONITORINFO.rcMonitor.Top) * glScreenTwipsPerPixelY
+        .Width = (MONITORINFO.rcMonitor.Right - MONITORINFO.rcMonitor.Left) * glScreenTwipsPerPixelX
 
         .IsPrimary = MONITORINFO.dwFlags And MONITORINFOF_PRIMARY
     End With
@@ -371,11 +368,11 @@ Public Function formScreenProperties(ByVal frm As Form, ByRef monitorID As Long)
     Dim hMonitor As Long: hMonitor = 0
     Dim MONITORINFO As tagMONITORINFO
     Dim Frect As RECT
-    Dim ad As Double: ad = 0
+    'Dim ad As Double: ad = 0
     
     On Error GoTo formScreenProperties_Error
    
-    If gblDebugFlg = 1 Then MsgBox "%" & " func formScreenProperties"
+    If giDebugFlg = 1 Then MsgBox "%" & " func formScreenProperties"
     
     ' reads the size and position of the user supplied form window
     GetWindowRect frm.hWnd, Frect
@@ -389,13 +386,13 @@ Public Function formScreenProperties(ByVal frm As Form, ByRef monitorID As Long)
     With formScreenProperties
         .handle = hMonitor
         'convert all dimensions from pixels to twips
-        .Left = MONITORINFO.rcMonitor.Left * gblScreenTwipsPerPixelX
-        .Right = MONITORINFO.rcMonitor.Right * gblScreenTwipsPerPixelX
-        .Top = MONITORINFO.rcMonitor.Top * gblScreenTwipsPerPixelY
-        .Bottom = MONITORINFO.rcMonitor.Bottom * gblScreenTwipsPerPixelY
+        .Left = MONITORINFO.rcMonitor.Left * glScreenTwipsPerPixelX
+        .Right = MONITORINFO.rcMonitor.Right * glScreenTwipsPerPixelX
+        .Top = MONITORINFO.rcMonitor.Top * glScreenTwipsPerPixelY
+        .Bottom = MONITORINFO.rcMonitor.Bottom * glScreenTwipsPerPixelY
 
-        .Height = (MONITORINFO.rcMonitor.Bottom - MONITORINFO.rcMonitor.Top) * gblScreenTwipsPerPixelY
-        .Width = (MONITORINFO.rcMonitor.Right - MONITORINFO.rcMonitor.Left) * gblScreenTwipsPerPixelX
+        .Height = (MONITORINFO.rcMonitor.Bottom - MONITORINFO.rcMonitor.Top) * glScreenTwipsPerPixelY
+        .Width = (MONITORINFO.rcMonitor.Right - MONITORINFO.rcMonitor.Left) * glScreenTwipsPerPixelX
 
         .IsPrimary = MONITORINFO.dwFlags And MONITORINFOF_PRIMARY
     End With
@@ -434,11 +431,8 @@ Public Sub positionPrefsByMonitorSize()
 
     Static oldWidgetPrefsLeft As Long
     Static oldWidgetPrefsTop As Long
-    Static beenMovingFlg As Boolean
-    
-    'Static oldPrefsFormMonitorID As Long
-    Static oldPrefsMonitorStructWidthTwips As Long
-    Static oldPrefsMonitorStructHeightTwips As Long
+    Static oldgPrefsMonitorStructWidthTwips As Long
+    Static oldgPrefsMonitorStructHeightTwips As Long
     Static oldPrefsWidgetLeftPixels As Long
         
     Dim prefsFormMonitorID As Long: prefsFormMonitorID = 0
@@ -447,70 +441,67 @@ Public Sub positionPrefsByMonitorSize()
     Dim monitorStructHeightTwips As Long: monitorStructHeightTwips = 0
     Dim resizeProportion As Double: resizeProportion = 0
     Dim newPrefsHeight As Single: newPrefsHeight = 0
-    Dim answer As VbMsgBoxResult: answer = vbNo
-    Dim answerMsg As String: answerMsg = vbNullString
     
     ' calls a routine that tests for a change in the monitor upon which the form sits, if so, resizes
     On Error GoTo positionPrefsByMonitorSize_Error
+        
+    ' turn off the timer that saves the prefs height and position
+    widgetPrefs.tmrWritePositionAndSize.Enabled = False
 
     ' if just one monitor or the global switch is off then exit
-    If gblMonitorCount > 1 And (LTrim$(gblMultiMonitorResize) = "1" Or LTrim$(gblMultiMonitorResize) = "2") Then
-    
-        ' turn off the timer that saves the prefs height and position
-        widgetPrefs.tmrPrefsMonitorSaveHeight.Enabled = False
-        widgetPrefs.tmrWritePosition.Enabled = False
-   
+    If glMonitorCount > 1 And (LTrim$(gsMultiMonitorResize) = "1" Or LTrim$(gsMultiMonitorResize) = "2") Then
+
         ' populate the OLD vars if empty, to allow valid comparison next run
         If oldWidgetPrefsLeft <= 0 Then oldWidgetPrefsLeft = widgetPrefs.Left
         If oldWidgetPrefsTop <= 0 Then oldWidgetPrefsTop = widgetPrefs.Top
 
        ' note the monitor ID at PrefsForm form_load and store as the prefsFormMonitorID
-        prefsMonitorStruct = formScreenProperties(widgetPrefs, prefsFormMonitorID)
+        gPrefsMonitorStruct = formScreenProperties(widgetPrefs, prefsFormMonitorID)
         
         ' test whether the current monitor is the primary
-        prefsFormMonitorPrimary = prefsMonitorStruct.IsPrimary ' -1 true
+        prefsFormMonitorPrimary = gPrefsMonitorStruct.IsPrimary ' -1 true
         
         ' sample the physical monitor resolution
-        monitorStructWidthTwips = prefsMonitorStruct.Width
-        monitorStructHeightTwips = prefsMonitorStruct.Height
+        monitorStructWidthTwips = gPrefsMonitorStruct.Width
+        monitorStructHeightTwips = gPrefsMonitorStruct.Height
         
         ' store other values as 'old' vars for latter comparison and usage
-        If oldPrefsMonitorStructWidthTwips = 0 Then oldPrefsMonitorStructWidthTwips = monitorStructWidthTwips
-        If oldPrefsMonitorStructHeightTwips = 0 Then oldPrefsMonitorStructHeightTwips = monitorStructHeightTwips
+        If oldgPrefsMonitorStructWidthTwips = 0 Then oldgPrefsMonitorStructWidthTwips = monitorStructWidthTwips
+        If oldgPrefsMonitorStructHeightTwips = 0 Then oldgPrefsMonitorStructHeightTwips = monitorStructHeightTwips
         If oldPrefsWidgetLeftPixels = 0 Then oldPrefsWidgetLeftPixels = widgetPrefs.Left
     
         ' if the monitor ID has changed
-        If gblOldPrefsFormMonitorPrimary <> prefsFormMonitorPrimary Then
+        If glOldPrefsFormMonitorPrimary <> prefsFormMonitorPrimary Then
     
-            ' screenWrite ("Prefs Stored monitor primary status = " & CBool(gblOldPrefsFormMonitorPrimary))
+            ' screenWrite ("Prefs Stored monitor primary status = " & CBool(glOldPrefsFormMonitorPrimary))
             ' screenWrite ("Prefs Current monitor primary status = " & CBool(prefsFormMonitorPrimary))
            
-            If LTrim$(gblMultiMonitorResize) = "1" Then
+            If LTrim$(gsMultiMonitorResize) = "1" Then
                 'if the resolution is different then calculate new size proportion
-                If monitorStructWidthTwips <> oldPrefsMonitorStructWidthTwips Or monitorStructHeightTwips <> oldPrefsMonitorStructHeightTwips Then
+                If monitorStructWidthTwips <> oldgPrefsMonitorStructWidthTwips Or monitorStructHeightTwips <> oldgPrefsMonitorStructHeightTwips Then
                     'now calculate the size of the widget according to the screen HeightTwips.
-                    resizeProportion = prefsMonitorStruct.Height / oldPrefsMonitorStructHeightTwips
+                    resizeProportion = gPrefsMonitorStruct.Height / oldgPrefsMonitorStructHeightTwips
                     newPrefsHeight = widgetPrefs.Height * resizeProportion
-                    gblPrefsFormResizedInCode = True
+                    gbPrefsFormResizedInCode = True
                     widgetPrefs.Height = newPrefsHeight
                 End If
-            ElseIf LTrim$(gblMultiMonitorResize) = "2" Then
+            ElseIf LTrim$(gsMultiMonitorResize) = "2" Then
                 ' set the widget size according to saved values
-                gblPrefsFormResizedInCode = True
-                If prefsMonitorStruct.IsPrimary = True Then
-                    widgetPrefs.Height = CLng(gblPrefsPrimaryHeightTwips)
+                gbPrefsFormResizedInCode = True
+                If gPrefsMonitorStruct.IsPrimary = True Then
+                    widgetPrefs.Height = CLng(gsPrefsPrimaryHeightTwips)
                 Else
-                    widgetPrefs.Height = CLng(gblPrefsSecondaryHeightTwips)
+                    widgetPrefs.Height = CLng(gsPrefsSecondaryHeightTwips)
                 End If
             End If
             
         End If
         
         ' set the current values as 'old' for comparison on next run
-        gblOldPrefsFormMonitorPrimary = prefsFormMonitorPrimary
+        glOldPrefsFormMonitorPrimary = prefsFormMonitorPrimary
         
-        oldPrefsMonitorStructWidthTwips = monitorStructWidthTwips
-        oldPrefsMonitorStructHeightTwips = monitorStructHeightTwips
+        oldgPrefsMonitorStructWidthTwips = monitorStructWidthTwips
+        oldgPrefsMonitorStructHeightTwips = monitorStructHeightTwips
         oldPrefsWidgetLeftPixels = widgetPrefs.Left
 
     End If
@@ -518,9 +509,11 @@ Public Sub positionPrefsByMonitorSize()
     oldWidgetPrefsLeft = widgetPrefs.Left
     oldWidgetPrefsTop = widgetPrefs.Top
     
-    ' restart any timers that position the prefs and store position/size values
-    widgetPrefs.tmrPrefsMonitorSaveHeight.Enabled = True
-    widgetPrefs.tmrWritePosition.Enabled = True
+    ' store position/size values now
+    If widgetPrefs.IsVisible = True Then Call writePrefsPositionAndSize
+    
+    ' restart any timers that position the prefs and store position/size values in 5 seconds time
+    widgetPrefs.tmrWritePositionAndSize.Enabled = True
 
    On Error GoTo 0
    Exit Sub
@@ -569,7 +562,7 @@ positionPrefsByMonitorSize_Error:
 Public Function fVirtualScreenWidth(ByRef inPixels As Boolean) As Long
     ' This works even on Tablet PC.  The problem is: when the tablet screen is rotated, the "Screen" object of VB doesn't pick it up.
     Dim Pixels As Long: Pixels = 0
-    Const SM_CXVIRTUALSCREEN = 78
+    Const SM_CXVIRTUALSCREEN As Long = 78
     '
    On Error GoTo fVirtualScreenWidth_Error
 
@@ -577,7 +570,7 @@ Public Function fVirtualScreenWidth(ByRef inPixels As Boolean) As Long
     If inPixels = True Then
         fVirtualScreenWidth = Pixels
     Else
-        fVirtualScreenWidth = Pixels * gblScreenTwipsPerPixelX
+        fVirtualScreenWidth = Pixels * glScreenTwipsPerPixelX
     End If
 
    On Error GoTo 0
@@ -617,7 +610,7 @@ Public Function fVirtualScreenHeight(ByRef inPixels As Boolean, Optional ByRef b
     If inPixels = True Then
         fVirtualScreenHeight = fVirtualScreenHeight
     Else
-        fVirtualScreenHeight = fVirtualScreenHeight * gblScreenTwipsPerPixelY
+        fVirtualScreenHeight = fVirtualScreenHeight * glScreenTwipsPerPixelY
     End If
 
    On Error GoTo 0
@@ -631,14 +624,14 @@ End Function
 
 
 '---------------------------------------------------------------------------------------
-' Procedure : positionRCFormByMonitorSize
+' Procedure : resizeLocateRCFormByMoveToNewMonitor
 ' Author    : beededea
 ' Date      : 20/08/2024
 ' Purpose   : at startup obtains monitor ID and characteristics
 '             in addition, if there is more than one screen, size the form by a ratio according to the form's physical monitor properties
 '---------------------------------------------------------------------------------------
 '
-Public Sub positionRCFormByMonitorSize()
+Public Sub resizeLocateRCFormByMoveToNewMonitor()
     
     Static oldMonitorStructWidthTwips As Long
     Static oldMonitorStructHeightTwips As Long
@@ -651,72 +644,59 @@ Public Sub positionRCFormByMonitorSize()
     Dim monitorStructHeightTwips As Long: monitorStructHeightTwips = 0
     Dim resizeProportion As Double: resizeProportion = 0
 
-    On Error GoTo positionRCFormByMonitorSize_Error
+    On Error GoTo resizeLocateRCFormByMoveToNewMonitor_Error
   
-    If gblMonitorCount > 1 And (LTrim$(gblMultiMonitorResize) = "1" Or LTrim$(gblMultiMonitorResize) = "2") Then
+    If glMonitorCount > 1 And (LTrim$(gsMultiMonitorResize) = "1" Or LTrim$(gsMultiMonitorResize) = "2") Then
                     
         ' note the monitor ID at widgetForm form_load and store as the widgetFormMonitorID
-        widgetMonitorStruct = cWidgetFormScreenProperties(fMain.TenShillingsForm, widgetFormMonitorID)
+        gWidgetMonitorStruct = cWidgetFormScreenProperties(fMain.TenShillingsForm, widgetFormMonitorID)
         
-        widgetFormMonitorPrimary = widgetMonitorStruct.IsPrimary
+        widgetFormMonitorPrimary = gWidgetMonitorStruct.IsPrimary
         
         If fMain.TenShillingsForm.Left = oldWidgetLeftPixels Then Exit Sub ' this can only work if the reposition is being performed by the timer
         ' we are also calling it on a mouseUP event, so the comparison to original position is lost to us
     
         ' sample the physical monitor resolution
-        monitorStructWidthTwips = widgetMonitorStruct.Width
-        monitorStructHeightTwips = widgetMonitorStruct.Height
+        monitorStructWidthTwips = gWidgetMonitorStruct.Width
+        monitorStructHeightTwips = gWidgetMonitorStruct.Height
                 
         If oldMonitorStructWidthTwips = 0 Then oldMonitorStructWidthTwips = monitorStructWidthTwips
         If oldMonitorStructHeightTwips = 0 Then oldMonitorStructHeightTwips = monitorStructHeightTwips
         If oldWidgetLeftPixels = 0 Then oldWidgetLeftPixels = fMain.TenShillingsForm.Left
     
-        If gblOldwidgetFormMonitorPrimary <> widgetFormMonitorPrimary Then
+        If glOldWidgetFormMonitorPrimary <> widgetFormMonitorPrimary Then
             
-            ' screenWrite ("Stored monitor primary status = " & CBool(gblOldwidgetFormMonitorPrimary))
+            ' screenWrite ("Stored monitor primary status = " & CBool(glOldwidgetFormMonitorPrimary))
             ' screenWrite ("Current monitor primary status = " & CBool(widgetFormMonitorPrimary))
             
-            If LTrim$(gblMultiMonitorResize) = "1" Then
+            If LTrim$(gsMultiMonitorResize) = "1" Then
                 'if the resolution is different then calculate new size proportion
                 If monitorStructWidthTwips <> oldMonitorStructWidthTwips Or monitorStructHeightTwips <> oldMonitorStructHeightTwips Then
                     ' screenWrite ("Resizing by proportion per monitor ")
                     
                     'now calculate the size of the widget according to the screen HeightTwips.
-                    resizeProportion = widgetMonitorStruct.Height / oldMonitorStructHeightTwips
-                    resizeProportion = (Val(gblWidgetSize) / 100) * resizeProportion
+                    resizeProportion = gWidgetMonitorStruct.Height / oldMonitorStructHeightTwips
+                    resizeProportion = (Val(gsWidgetSize) / 100) * resizeProportion
                     
-                    'if  dragging from right to left then reposition
-                    If fMain.TenShillingsForm.Left > oldWidgetLeftPixels Then
-                        fMain.TenShillingsForm.Left = fMain.TenShillingsForm.Left + fMain.TenShillingsForm.Widgets("maincasingsurround").Widget.Left
-                    Else
-                        fMain.TenShillingsForm.Left = fMain.TenShillingsForm.Left - fMain.TenShillingsForm.Widgets("maincasingsurround").Widget.Left
-                    End If
                     fMain.TenShillingsForm.Refresh
-                    TenShillingsWidget.Zoom = (resizeProportion)
+                    TenShillingsWidget.Zoom = resizeProportion
                 End If
-            ElseIf LTrim$(gblMultiMonitorResize) = "2" Then
+            ElseIf LTrim$(gsMultiMonitorResize) = "2" Then
                 ' screenWrite ("Resizing per monitor stored size ")
-                If widgetMonitorStruct.IsPrimary = True Then
-                    If gblWidgetPrimaryHeightRatio = "" Then gblWidgetPrimaryHeightRatio = "1"
-                    resizeProportion = Val(gblWidgetPrimaryHeightRatio)
+                If gWidgetMonitorStruct.IsPrimary = True Then
+                    If gsWidgetPrimaryHeightRatio = "" Then gsWidgetPrimaryHeightRatio = "1"
+                    resizeProportion = Val(gsWidgetPrimaryHeightRatio)
                 Else
-                    If gblWidgetSecondaryHeightRatio = "" Then gblWidgetSecondaryHeightRatio = "1"
-                    resizeProportion = Val(gblWidgetSecondaryHeightRatio)
+                    If gsWidgetSecondaryHeightRatio = "" Then gsWidgetSecondaryHeightRatio = "1"
+                    resizeProportion = Val(gsWidgetSecondaryHeightRatio)
                 End If
                 
-                                    
-                'if  dragging from right to left then reposition
-                If fMain.TenShillingsForm.Left > oldWidgetLeftPixels Then
-                    fMain.TenShillingsForm.Left = fMain.TenShillingsForm.Left + fMain.TenShillingsForm.Widgets("maincasingsurround").Widget.Left
-                Else
-                    fMain.TenShillingsForm.Left = fMain.TenShillingsForm.Left - fMain.TenShillingsForm.Widgets("maincasingsurround").Widget.Left
-                End If
                 fMain.TenShillingsForm.Refresh
-                TenShillingsWidget.Zoom = (resizeProportion)
+                TenShillingsWidget.Zoom = resizeProportion
             End If
         End If
     
-        gblOldwidgetFormMonitorPrimary = widgetFormMonitorPrimary
+        glOldWidgetFormMonitorPrimary = widgetFormMonitorPrimary
         
         oldMonitorStructWidthTwips = monitorStructWidthTwips
         oldMonitorStructHeightTwips = monitorStructHeightTwips
@@ -726,12 +706,100 @@ Public Sub positionRCFormByMonitorSize()
    On Error GoTo 0
    Exit Sub
 
-positionRCFormByMonitorSize_Error:
+resizeLocateRCFormByMoveToNewMonitor_Error:
 
-    MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure positionRCFormByMonitorSize of Module Module1"
+    MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure resizeLocateRCFormByMoveToNewMonitor of Module Module1"
 
 End Sub
 
 
 
 
+
+'---------------------------------------------------------------------------------------
+' Procedure : glScreenTwipsPerPixelX
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get glScreenTwipsPerPixelX() As Long
+
+    On Error GoTo glScreenTwipsPerPixelX_Error
+
+    glScreenTwipsPerPixelX = m_lglScreenTwipsPerPixelX
+
+    On Error GoTo 0
+    Exit Property
+
+glScreenTwipsPerPixelX_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glScreenTwipsPerPixelX of Module monitorModule"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glScreenTwipsPerPixelX
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let glScreenTwipsPerPixelX(ByVal lglScreenTwipsPerPixelX As Long)
+
+    On Error GoTo glScreenTwipsPerPixelX_Error
+
+    m_lglScreenTwipsPerPixelX = lglScreenTwipsPerPixelX
+
+    On Error GoTo 0
+    Exit Property
+
+glScreenTwipsPerPixelX_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glScreenTwipsPerPixelX of Module monitorModule"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glScreenTwipsPerPixelY
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Get glScreenTwipsPerPixelY() As Long
+
+    On Error GoTo glScreenTwipsPerPixelY_Error
+
+    glScreenTwipsPerPixelY = m_lglScreenTwipsPerPixelY
+
+    On Error GoTo 0
+    Exit Property
+
+glScreenTwipsPerPixelY_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glScreenTwipsPerPixelY of Module monitorModule"
+
+End Property
+
+'---------------------------------------------------------------------------------------
+' Procedure : glScreenTwipsPerPixelY
+' Author    : beededea
+' Date      : 08/10/2025
+' Purpose   :
+'---------------------------------------------------------------------------------------
+'
+Public Property Let glScreenTwipsPerPixelY(ByVal lglScreenTwipsPerPixelY As Long)
+
+    On Error GoTo glScreenTwipsPerPixelY_Error
+
+    m_lglScreenTwipsPerPixelY = lglScreenTwipsPerPixelY
+
+    On Error GoTo 0
+    Exit Property
+
+glScreenTwipsPerPixelY_Error:
+
+     MsgBox "Error " & Err.Number & " (" & Err.Description & ") in procedure glScreenTwipsPerPixelY of Module monitorModule"
+
+End Property
