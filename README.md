@@ -2,8 +2,11 @@
 
 An example of a moveable/resizable single-image, VB6 / TwinBasic program using the RC6 widget framework, complete with right click menu, help, about and licence forms and help CHM.
 
-This program has been superseded by the WidgetWorks version of the program that avoids the use of RichClient. You can find that new version here: https://gitlab.com/yereverluvinunclebert/tenshillings-rc5-widget-vb6
-**This version is retained for research purposes only**
+This program has been superseded by the WidgetWorks version of the program that avoids the use of RichClient. 
+You can find that new version here: https://gitlab.com/yereverluvinunclebert/tenshillings-rc5-widget-vb6
+
+
+**This version is retained for research purposes only, please use the widgetWorks version instead**
 
 The RC6 version here operates on Vista+ to Windows 11+. There is another version on github in my repo. that operates with RC5, the earlier version of RichClient. That change allows the widget to run under Windows XP.
 
